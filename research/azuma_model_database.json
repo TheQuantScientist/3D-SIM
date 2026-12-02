@@ -1,0 +1,1594 @@
+{
+  "metadata": {
+    "title": "Azuma / Hitachi Class 800 and Class 801 engineering model database",
+    "scope": "Consolidated only from files in research/. Historical project statements, variant estimates and image-derived observations remain identified as such.",
+    "manufacturer": "Hitachi",
+    "operator_context": "LNER passenger-facing Azuma layouts are supplied separately from Hitachi's 2014 vehicle-code formations.",
+    "canonical_confidence_scale": {
+      "high": 0.95,
+      "medium": 0.65,
+      "low": 0.3,
+      "unknown": 0.0
+    },
+    "source_precedence": [
+      "Primary technical specification",
+      "Primary engineering article",
+      "Operator passenger layout",
+      "Secondary order/portfolio table",
+      "Photographic estimate"
+    ],
+    "source_comparisons_and_decisions": [
+      {
+        "property": "MTU 12V 1600 R80L rated power",
+        "selected_value": 700,
+        "unit": "kW",
+        "selected_source": "tables/06-mtu-12v1600-rated-variants.md; 32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 1",
+        "confidence": 0.95,
+        "alternates": [
+          {
+            "value": [560, 700],
+            "source": "tables/10-mtu-uk-ireland-project-cards.md; Karte_England_MTU-Bahnprojekte_EN_2018_lay2.pdf, PDF p. 2",
+            "confidence": 0.65,
+            "note": "Portfolio card does not explain the two ratings; retained as application context, not selected over the engine data sheet."
+          }
+        ]
+      },
+      {
+        "property": "Five-car overall length",
+        "selected_value": 125700,
+        "unit": "mm",
+        "selected_source": "tables/02-five-car-formation-and-fittings.md; Develop_of_class_800_801.pdf, PDF p. 2",
+        "confidence": 0.65,
+        "note": "Arithmetic sum of printed car lengths; excludes coupler gaps and is not an explicitly printed overall train dimension."
+      },
+      {
+        "property": "Class 800/0 and 800/3 diesel train power",
+        "selected_value": "2100 kW and 3500 kW",
+        "unit": null,
+        "selected_source": "tables/09-iep-orders.md, PDF p. 1",
+        "confidence": 0.65,
+        "alternates": [
+          {
+            "value": "1680 kW and 2800 kW",
+            "source": "orders table footnote; PDF p. 1",
+            "confidence": 0.65,
+            "note": "The table labels these as original diesel power values; both sets are retained in formations."
+          }
+        ]
+      },
+      {
+        "property": "Class 800/801 2014 contract car count",
+        "selected_value": 866,
+        "unit": "cars",
+        "selected_source": "all_extracted_facts.md; Develop_of_class_800_801.pdf, PDF p. 1",
+        "confidence": 0.95,
+        "corroboration": "The Class 800/801 rows in tables/09-iep-orders.md also sum to 866 cars."
+      }
+    ],
+    "historical_context": {},
+    "mtu_portfolio_context": {
+      "value": {
+        "locomotive_engine_portfolio_max_kW": 3300,
+        "PowerPack_portfolio_max_kW": 700,
+        "Class_168_170_171_6R_183_TD_kW": 315,
+        "Class_172_6H_1800_R83_kW": 360,
+        "Class_43_16V_4000_R41_kW": 1680,
+        "Class_73_8V_4000_R43L_kW": 1200,
+        "Class_800_801_12V_1600_R80L_kW": [560, 700],
+        "Class_802_AT300_12V_1600_R80L_kW": 700,
+        "NIR_Class_4000_6H_1800_R84_kW": 390,
+        "Class_195_6H_1800_R85L_kW": 390,
+        "IE_Class_22000_6H_1800_R83_kW": 360
+      },
+      "unit": "kW unless key/value states otherwise",
+      "source": "Karte_England_MTU-Bahnprojekte_EN_2018_lay2.pdf, PDF p. 1; see tables/10-mtu-uk-ireland-project-cards.md",
+      "confidence": 0.65,
+      "note": "Portfolio/card ratings from a 2018 MTU brochure; 560/700 kW for Class 800/801 is unexplained in the source. Related cards are comparison data."
+    },
+    "provenance_note": "Every imported parameter retains its source file/page, confidence score and source note where supplied. Repeated coach seat rows and redundant engine/portfolio aggregates were consolidated.",
+    "class_802_transpennine_service_start_map": {
+      "value": "December 2019",
+      "unit": null,
+      "source": "Karte_England_MTU-Bahnprojekte_EN_2018_lay2.pdf, PDF p. 2; see tables/10-mtu-uk-ireland-project-cards.md",
+      "confidence": 0.65,
+      "note": "Historical forecast printed on the 2018 map.",
+      "pdf_page": 2
+    },
+    "iep_contract_award_year": {
+      "value": 2012,
+      "unit": "year (July)",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 1",
+      "confidence": 0.95,
+      "pdf_page": 1
+    },
+    "hitachi_article_publication_year": {
+      "value": 2014,
+      "unit": "year",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 1",
+      "confidence": 0.95,
+      "pdf_page": 1
+    },
+    "mtu_engine_spec_edition": {
+      "value": "01/19; footer 2019-08",
+      "unit": null,
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 2",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "mtu_map_status_date": {
+      "value": "09/2018",
+      "unit": null,
+      "source": "Karte_England_MTU-Bahnprojekte_EN_2018_lay2.pdf, PDF p. 1",
+      "confidence": 0.95,
+      "pdf_page": 1
+    },
+    "seat_map_pdf_metadata_date": {
+      "value": "2024-08-27",
+      "unit": "PDF metadata timestamp; not a printed publication date",
+      "source": "LNER2710_Azuma_Seat_Maps_Update_V3.pdf, file metadata / not paginated; see tables/11-lner-coach-layout-and-facility-data.md",
+      "confidence": 0.95
+    },
+    "class_800_801_vtec_map_start_year": {
+      "value": 2018,
+      "unit": "year (beginning of year per map)",
+      "source": "Karte_England_MTU-Bahnprojekte_EN_2018_lay2.pdf, PDF p. 2; see tables/10-mtu-uk-ireland-project-cards.md",
+      "confidence": 0.65,
+      "note": "Historical map annotation.",
+      "pdf_page": 2
+    },
+    "class_800_801_gwr_map_start": {
+      "value": "autumn 2017",
+      "unit": null,
+      "source": "Karte_England_MTU-Bahnprojekte_EN_2018_lay2.pdf, PDF p. 2; see tables/10-mtu-uk-ireland-project-cards.md",
+      "confidence": 0.65,
+      "note": "Historical map annotation.",
+      "pdf_page": 2
+    },
+    "class_802_gwr_map_start_year": {
+      "value": 2018,
+      "unit": "year",
+      "source": "Karte_England_MTU-Bahnprojekte_EN_2018_lay2.pdf, PDF p. 2; see tables/10-mtu-uk-ireland-project-cards.md",
+      "confidence": 0.65,
+      "note": "Historical map annotation.",
+      "pdf_page": 2
+    },
+    "class_195_northern_map_start": {
+      "value": "December 2018",
+      "unit": null,
+      "source": "Karte_England_MTU-Bahnprojekte_EN_2018_lay2.pdf, PDF p. 2; see tables/10-mtu-uk-ireland-project-cards.md",
+      "confidence": 0.65,
+      "note": "Historical map annotation.",
+      "pdf_page": 2
+    },
+    "mtu_map_engine_powerpack_count_in_british_isles": {
+      "value": ">1100",
+      "unit": "engines and PowerPacks in service as of 09/2018",
+      "source": "Karte_England_MTU-Bahnprojekte_EN_2018_lay2.pdf, PDF p. 1",
+      "confidence": 0.65,
+      "note": "MTU portfolio statement, not an Azuma-specific fleet count.",
+      "pdf_page": 1
+    },
+    "mtu_map_projected_engine_powerpack_count_2019": {
+      "value": ">1500",
+      "unit": "engines and PowerPacks projected for service by 2019",
+      "source": "Karte_England_MTU-Bahnprojekte_EN_2018_lay2.pdf, PDF p. 1",
+      "confidence": 0.65,
+      "note": "Historical projection printed on the 2018 map.",
+      "pdf_page": 1
+    },
+    "class_800_801_2014_contract_cars": {
+      "value": 866,
+      "unit": "cars",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 1",
+      "confidence": 0.95,
+      "note": "Contract-era statement in the 2014 Hitachi article.",
+      "pdf_page": 1
+    },
+    "iep_project_stated_value": {
+      "value": 5.8,
+      "unit": "billion pounds",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 1",
+      "confidence": 0.95,
+      "note": "Historical article-era value.",
+      "pdf_page": 1
+    },
+    "article_planned_uk_trials_year": {
+      "value": 2015,
+      "unit": "year",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 1",
+      "confidence": 0.95,
+      "note": "Planned date stated in the 2014 article, not a current date.",
+      "pdf_page": 1
+    },
+    "article_planned_commercial_operation_year": {
+      "value": 2017,
+      "unit": "year",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 1",
+      "confidence": 0.95,
+      "note": "Planned date stated in the 2014 article, not a current date.",
+      "pdf_page": 1
+    },
+    "class800_vs_class801_operation": {
+      "value": {
+        "class_800": "bi-mode; catenary and diesel GU operation described",
+        "class_801": "designed for electrified service; GUs described for auxiliary/emergency traction and special locomotive-hauled/non-electrified use"
+      },
+      "unit": null,
+      "source": "all_extracted_facts.md; Develop_of_class_800_801.pdf, PDF p. 5",
+      "confidence": 0.95,
+      "note": "Do not model Class 801 as routine bi-mode Class 800."
+    },
+    "engine_rating_resolution": {
+      "value": "Use 700 kW as the R80L engine rated output from the primary MTU data sheet. Retain the 2018 map notation 560/700 kW as an unexplained application-level range.",
+      "unit": null,
+      "source": "tables/06-mtu-12v1600-rated-variants.md; tables/10-mtu-uk-ireland-project-cards.md",
+      "confidence": 0.95
+    },
+    "source_parameter_audit": {
+      "value": {
+        "input_record_count": 138,
+        "consolidation": "All distinct source values retained in domain sections or metadata context; repeated coach seat rows and engine/portfolio variant aggregations consolidated.",
+        "excluded_duplicate_keys": [
+          "five_car_dptf_first_class_seats",
+          "five_car_dpts_standard_seats",
+          "five_car_mc_first_class_seats",
+          "five_car_mc_standard_class_seats",
+          "five_car_ms_standard_seats_each",
+          "mtu_class_800_801_powerpack_ratings",
+          "mtu_engine_variant_ratings_complete",
+          "mtu_locomotive_engine_portfolio_max_power",
+          "mtu_portfolio_project_card_power_ratings",
+          "mtu_r70_peak_torque",
+          "mtu_r70_power",
+          "mtu_r70_power_speed",
+          "mtu_r70_r70l_best_point_fuel_consumption",
+          "mtu_r70_r70l_rated_fuel_consumption",
+          "mtu_r70l_peak_torque",
+          "mtu_r70l_power",
+          "mtu_r70l_power_speed",
+          "mtu_r80_peak_torque",
+          "mtu_r80_power",
+          "mtu_r80_power_speed",
+          "mtu_r80_r80l_best_point_fuel_consumption",
+          "mtu_r80_r80l_rated_fuel_consumption",
+          "mtu_r80l_peak_torque",
+          "mtu_r80l_power",
+          "mtu_r80l_power_speed",
+          "published_motor_power_basis_in_order_table"
+        ]
+      },
+      "unit": null,
+      "source": "train_parameters.json and all files in tables/",
+      "confidence": 0.95
+    }
+  },
+  "dimensions": {
+    "five_car_dpts_length": {
+      "value": 25350,
+      "unit": "mm",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 2; see tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "five_car_ms_length_each": {
+      "value": 25000,
+      "unit": "mm",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 2; see tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "five_car_mc_length": {
+      "value": 25000,
+      "unit": "mm",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 2; see tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "five_car_dptf_length": {
+      "value": 25350,
+      "unit": "mm",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 2; see tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "calculated_five_car_length_excluding_coupler_gaps": {
+      "value": 125700,
+      "unit": "mm",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 2; see tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.65,
+      "note": "Sum of the five printed car lengths; not printed as an overall length.",
+      "pdf_page": 2
+    },
+    "track_gauge": {
+      "value": 1435,
+      "unit": "mm",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "mtu_engine_dimensions": {
+      "value": [
+        1500,
+        1250,
+        845
+      ],
+      "unit": "mm (length × width × height), approximate bare-engine dimensions",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 1; see tables/05-mtu-12v1600-engine-general-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 1
+    },
+    "mtu_engine_dimensions_imperial": {
+      "value": [
+        59.1,
+        49.2,
+        33.3
+      ],
+      "unit": "inches (length × width × height), approximate",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 1; see tables/05-mtu-12v1600-engine-general-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 1
+    },
+    "overall_train_width": {
+      "value": null,
+      "unit": "mm",
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "Not stated in supplied research sources."
+    },
+    "overall_train_height": {
+      "value": null,
+      "unit": "mm",
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "Not stated in supplied research sources."
+    },
+    "nine_car_overall_length": {
+      "value": null,
+      "unit": "mm",
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "No 9-car overall length is stated; do not infer by scaling the 5-car formation."
+    },
+    "ten_car_overall_length": {
+      "value": null,
+      "unit": "mm",
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "No 10-car engineering length is stated."
+    },
+    "train_body_cross_section": {
+      "value": null,
+      "unit": null,
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "No dimensioned cross-section supplied."
+    }
+  },
+  "formations": {
+    "car_type_class_800": {
+      "value": "dual-mode",
+      "unit": null,
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "car_type_class_801": {
+      "value": "electric train with auxiliary/emergency diesel generator provision as described in the article",
+      "unit": null,
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "maximum_commercial_train_length": {
+      "value": 12,
+      "unit": "cars",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 2; see tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "maximum_rescue_emergency_coupled_length": {
+      "value": 24,
+      "unit": "cars",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 5",
+      "confidence": 0.95,
+      "pdf_page": 5
+    },
+    "automatic_couple_uncouple_time": {
+      "value": "<2",
+      "unit": "minutes",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "five_car_formation": {
+      "value": [
+        "DPTS",
+        "MS",
+        "MS",
+        "MC",
+        "DPTF"
+      ],
+      "unit": "vehicle sequence",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "nine_car_formation": {
+      "value": [
+        "DPTS",
+        "MS",
+        "MS",
+        "TS",
+        "MS",
+        "TS",
+        "MC",
+        "MF",
+        "DPTF"
+      ],
+      "unit": "vehicle sequence",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "lner_coach_counts": {
+      "value": [
+        5,
+        9,
+        10
+      ],
+      "unit": "coaches per service formation",
+      "source": "LNER2710_Azuma_Seat_Maps_Update_V3.pdf, PDF p. 1; see tables/11-lner-coach-layout-and-facility-data.md",
+      "confidence": 0.95,
+      "pdf_page": 1
+    },
+    "orders_table_variant_rows": {
+      "value": {
+        "800/0": {
+          "cars_per_train": 5,
+          "cars_ordered": 180,
+          "number_of_trains": 36,
+          "electric_power_kW": 2712,
+          "diesel_power_kW": 2100,
+          "tare_mass_t": 243,
+          "electric_kW_per_t": 11.2,
+          "diesel_kW_per_t": 8.6
+        },
+        "800/1": {
+          "cars_per_train": 9,
+          "cars_ordered": 117,
+          "number_of_trains": 13,
+          "electric_power_kW": 4520,
+          "diesel_power_kW": 2800,
+          "tare_mass_t": 438,
+          "electric_kW_per_t": 10.3,
+          "diesel_kW_per_t": 6.4
+        },
+        "800/2": {
+          "cars_per_train": 5,
+          "cars_ordered": 50,
+          "number_of_trains": 10,
+          "electric_power_kW": 2712,
+          "diesel_power_kW": 1680,
+          "tare_mass_t": 243,
+          "electric_kW_per_t": 11.2,
+          "diesel_kW_per_t": 6.9
+        },
+        "800/3*": {
+          "cars_per_train": 9,
+          "cars_ordered": 189,
+          "number_of_trains": 21,
+          "electric_power_kW": 4520,
+          "diesel_power_kW": 3500,
+          "tare_mass_t": 438,
+          "electric_kW_per_t": 10.3,
+          "diesel_kW_per_t": 8.0
+        },
+        "801/1": {
+          "cars_per_train": 5,
+          "cars_ordered": 60,
+          "number_of_trains": 12,
+          "electric_power_kW": 2712,
+          "diesel_power_kW": null,
+          "tare_mass_t": 233,
+          "electric_kW_per_t": 11.6,
+          "diesel_kW_per_t": null
+        },
+        "801/2": {
+          "cars_per_train": 9,
+          "cars_ordered": 270,
+          "number_of_trains": 30,
+          "electric_power_kW": 4520,
+          "diesel_power_kW": null,
+          "tare_mass_t": 420,
+          "electric_kW_per_t": 10.3,
+          "diesel_kW_per_t": null
+        },
+        "802/0": {
+          "cars_per_train": 5,
+          "cars_ordered": 110,
+          "number_of_trains": 22,
+          "electric_power_kW": 2712,
+          "diesel_power_kW": 2100,
+          "tare_mass_t": 243,
+          "electric_kW_per_t": 11.2,
+          "diesel_kW_per_t": 8.6
+        },
+        "802/1": {
+          "cars_per_train": 9,
+          "cars_ordered": 126,
+          "number_of_trains": 14,
+          "electric_power_kW": 4520,
+          "diesel_power_kW": 3500,
+          "tare_mass_t": 438,
+          "electric_kW_per_t": 10.3,
+          "diesel_kW_per_t": 8.0
+        },
+        "802/2": {
+          "cars_per_train": 5,
+          "cars_ordered": 96,
+          "number_of_trains": 19,
+          "electric_power_kW": "assumed as 802/0",
+          "diesel_power_kW": "assumed as 802/0",
+          "tare_mass_t": "assumed as 802/0",
+          "electric_kW_per_t": "assumed as 802/0",
+          "diesel_kW_per_t": "assumed as 802/0"
+        },
+        "802/3": {
+          "cars_per_train": 5,
+          "cars_ordered": 25,
+          "number_of_trains": 5,
+          "electric_power_kW": "assumed as 802/0",
+          "diesel_power_kW": "assumed as 802/0",
+          "tare_mass_t": "assumed as 802/0",
+          "electric_kW_per_t": "assumed as 802/0",
+          "diesel_kW_per_t": "assumed as 802/0"
+        }
+      },
+      "unit": "mixed; keys name fields",
+      "source": "Table-1-Hitachi-800-802-orders-V3-Avenir.pdf, PDF p. 1; see tables/09-iep-orders.md",
+      "confidence": 0.65,
+      "note": "Secondary, dated table. Tare masses are approximate; entries marked # are assumptions per the table footnote. Class 800/0 and 800/3 footnote original diesel powers are 1680 kW and 2800 kW respectively.",
+      "pdf_page": 1
+    },
+    "orders_table_original_diesel_power_800_0": {
+      "value": 1680,
+      "unit": "kW",
+      "source": "Table-1-Hitachi-800-802-orders-V3-Avenir.pdf, PDF p. 1; see tables/09-iep-orders.md",
+      "confidence": 0.65,
+      "note": "Footnote says original value; the row currently shows 2100 kW.",
+      "pdf_page": 1
+    },
+    "orders_table_original_diesel_power_800_3": {
+      "value": 2800,
+      "unit": "kW",
+      "source": "Table-1-Hitachi-800-802-orders-V3-Avenir.pdf, PDF p. 1; see tables/09-iep-orders.md",
+      "confidence": 0.65,
+      "note": "Footnote says original value; the row currently shows 3500 kW.",
+      "pdf_page": 1
+    }
+  },
+  "performance": {
+    "maximum_operating_speed": {
+      "value": 201,
+      "unit": "km/h",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "maximum_design_speed": {
+      "value": 225,
+      "unit": "km/h",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "acceleration": {
+      "value": 0.7,
+      "unit": "m/s^2",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "standard_deceleration": {
+      "value": 1.0,
+      "unit": "m/s^2",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "emergency_deceleration": {
+      "value": 1.2,
+      "unit": "m/s^2",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "maximum_gradient_ratio": {
+      "value": "1:37",
+      "unit": null,
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "maximum_gradient": {
+      "value": 27,
+      "unit": "permille",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "high_speed_airtightness_design_threshold": {
+      "value": 200,
+      "unit": "km/h or more",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "crash_scenario_18_kmh": {
+      "value": [18, 18],
+      "unit": "km/h, paired impact-speed labels",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 7; see tables/04-collision-safety-requirements.md",
+      "confidence": 0.65,
+      "note": "Small collision-requirements graphic; use only the legible stated values.",
+      "pdf_page": 7
+    },
+    "crash_scenario_80_tonne_wagon_speed": {
+      "value": 36,
+      "unit": "km/h",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 7; see tables/04-collision-safety-requirements.md",
+      "confidence": 0.65,
+      "pdf_page": 7
+    },
+    "crash_scenario_80_tonne_wagon_mass": {
+      "value": 80,
+      "unit": "tonnes",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 7; see tables/04-collision-safety-requirements.md",
+      "confidence": 0.65,
+      "pdf_page": 7
+    },
+    "crash_scenario_15_tonne_lorry_speed": {
+      "value": 110,
+      "unit": "km/h",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 7; see tables/04-collision-safety-requirements.md",
+      "confidence": 0.65,
+      "pdf_page": 7
+    },
+    "crash_scenario_lorry_mass": {
+      "value": 15,
+      "unit": "tonnes",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 7; see tables/04-collision-safety-requirements.md",
+      "confidence": 0.65,
+      "pdf_page": 7
+    },
+    "crash_scenario_deceleration_case": {
+      "value": 5.0,
+      "unit": "g or less for listed scenario",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 7; see tables/04-collision-safety-requirements.md",
+      "confidence": 0.65,
+      "pdf_page": 7
+    },
+    "crash_scenario_lorry_deceleration": {
+      "value": 7.5,
+      "unit": "g or less",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 7; see tables/04-collision-safety-requirements.md",
+      "confidence": 0.65,
+      "pdf_page": 7
+    },
+    "validated_crash_simulation_prediction_error": {
+      "value": 1,
+      "unit": "% or less for deformation, crumpling force and energy absorption",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 7; see tables/04-collision-safety-requirements.md",
+      "confidence": 0.95,
+      "pdf_page": 7
+    },
+    "multi_car_crash_analysis_standard_error_requirement": {
+      "value": 10,
+      "unit": "% or less",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 8; see tables/04-collision-safety-requirements.md",
+      "confidence": 0.95,
+      "pdf_page": 8
+    },
+    "multi_car_collision_deceleration": {
+      "value": 5,
+      "unit": "g or less",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 8; see tables/04-collision-safety-requirements.md",
+      "confidence": 0.95,
+      "pdf_page": 8
+    },
+    "crash_vertical_offset": {
+      "value": 40,
+      "unit": "mm",
+      "source": "tables/04-collision-safety-requirements.md; Develop_of_class_800_801.pdf, PDF p. 7",
+      "confidence": 0.65,
+      "note": "Small graphic; collision setup detail is not fully legible."
+    }
+  },
+  "engines": {
+    "gu_engine_cylinder_configuration": {
+      "value": "V12",
+      "unit": null,
+      "source": "Develop_of_class_800_801.pdf, PDF p. 7; see tables/03-generator-unit-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 7
+    },
+    "gu_engine_displacement": {
+      "value": 21.0,
+      "unit": "L",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 7; see tables/03-generator-unit-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 7
+    },
+    "gu_engine_maximum_speed": {
+      "value": 1900,
+      "unit": "rpm",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 7; see tables/03-generator-unit-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 7
+    },
+    "gu_engine_rated_output": {
+      "value": 700,
+      "unit": "kW",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 7; see tables/03-generator-unit-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 7
+    },
+    "mtu_engine_dry_mass": {
+      "value": 2014,
+      "unit": "kg",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 1; see tables/05-mtu-12v1600-engine-general-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 1
+    },
+    "mtu_engine_bore": {
+      "value": 122,
+      "unit": "mm",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 1; see tables/05-mtu-12v1600-engine-general-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 1
+    },
+    "mtu_engine_stroke": {
+      "value": 150,
+      "unit": "mm",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 1; see tables/05-mtu-12v1600-engine-general-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 1
+    },
+    "mtu_engine_cylinders": {
+      "value": 12,
+      "unit": "cylinders, V configuration",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 1; see tables/05-mtu-12v1600-engine-general-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 1
+    },
+    "mtu_displacement_per_cylinder": {
+      "value": 1.75,
+      "unit": "L (107 cu in)",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 1; see tables/05-mtu-12v1600-engine-general-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 1
+    },
+    "mtu_total_displacement": {
+      "value": 21,
+      "unit": "L (1,284 cu in)",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 1; see tables/05-mtu-12v1600-engine-general-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 1
+    },
+    "mtu_engine_dry_mass_imperial": {
+      "value": 4440,
+      "unit": "lb",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 1; see tables/05-mtu-12v1600-engine-general-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 1
+    },
+    "mtu_emissions_directive": {
+      "value": [
+        "97/68/EC",
+        "2004/26/EC amendment"
+      ],
+      "unit": null,
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 1; see tables/05-mtu-12v1600-engine-general-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 1
+    },
+    "mtu_engine_reference_intake_temperature": {
+      "value": 25,
+      "unit": "°C",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 2",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "mtu_engine_reference_ambient_pressure": {
+      "value": 1000,
+      "unit": "mbar",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 2",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "mtu_engine_reference_charge_air_coolant_temperature": {
+      "value": 45,
+      "unit": "°C",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 2",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "mtu_engine_reference_altitude": {
+      "value": 100,
+      "unit": "m above sea level",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 2",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "mtu_standard_starter_voltage": {
+      "value": 24,
+      "unit": "V",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 2; see tables/07-mtu-standard-equipment.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "mtu_optional_battery_charging_generator_voltage": {
+      "value": 28,
+      "unit": "V DC",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 2; see tables/08-mtu-optional-equipment.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "mtu_engine_emissions_stage": {
+      "value": "EU Stage IIIB",
+      "unit": null,
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 1; see tables/05-mtu-12v1600-engine-general-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 1
+    },
+    "mtu_12v1600_variant_ratings": {
+      "value": {
+        "12V 1600 R70": {
+          "rated_power_kW": 565,
+          "rated_power_bhp": 758,
+          "rated_speed_rpm": 2100,
+          "peak_torque_Nm": 3083,
+          "peak_torque_lb_ft": 2274,
+          "torque_speed_rpm": "1200–1575",
+          "rated_fuel_consumption_g_per_kWh": 207,
+          "best_point_fuel_consumption_g_per_kWh": 190
+        },
+        "12V 1600 R70L": {
+          "rated_power_kW": 625,
+          "rated_power_bhp": 838,
+          "rated_speed_rpm": 2100,
+          "peak_torque_Nm": 3410,
+          "peak_torque_lb_ft": 2515,
+          "torque_speed_rpm": "1200–1575",
+          "rated_fuel_consumption_g_per_kWh": 207,
+          "best_point_fuel_consumption_g_per_kWh": 190
+        },
+        "12V 1600 R80": {
+          "rated_power_kW": 660,
+          "rated_power_bhp": 885,
+          "rated_speed_rpm": 1900,
+          "peak_torque_Nm": 3395,
+          "peak_torque_lb_ft": 2504,
+          "torque_speed_rpm": 1800,
+          "rated_fuel_consumption_g_per_kWh": 200,
+          "best_point_fuel_consumption_g_per_kWh": 191
+        },
+        "12V 1600 R80L": {
+          "rated_power_kW": 700,
+          "rated_power_bhp": 939,
+          "rated_speed_rpm": 1900,
+          "peak_torque_Nm": 3601,
+          "peak_torque_lb_ft": 2655,
+          "torque_speed_rpm": 1800,
+          "rated_fuel_consumption_g_per_kWh": 200,
+          "best_point_fuel_consumption_g_per_kWh": 191
+        }
+      },
+      "unit": "mixed; keys specify units",
+      "source": "32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 1; see tables/05-mtu-12v1600-engine-general-specifications.md",
+      "confidence": 0.95,
+      "note": "The same figures also appear in the dedicated engine table extraction."
+    },
+    "generator_unit_location": {
+      "value": "Underfloor package on motor/drive cars; exact vehicle-specific position is not shown.",
+      "unit": null,
+      "source": "all_extracted_facts.md; Develop_of_class_800_801.pdf, PDF pp. 6?7",
+      "confidence": 0.8
+    },
+    "fuel_tank_location": {
+      "value": "Underfloor on drive cars.",
+      "unit": null,
+      "source": "all_extracted_facts.md; Develop_of_class_800_801.pdf, PDF p. 6",
+      "confidence": 0.8
+    },
+    "fuel_tank_capacity": {
+      "value": null,
+      "unit": "L",
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "Not stated in supplied research sources."
+    },
+    "standard_equipment": {
+      "value": [
+        "12-cylinder V diesel engine",
+        "Four-stroke diesel direct injection",
+        "Electronic engine management",
+        "Common-rail injection system",
+        "SCR system with catalyst/silencer function and urea supply/metering",
+        "Turbocharging with air-to-air charge-air cooling",
+        "24 V starter"
+      ],
+      "unit": null,
+      "source": "tables/07-mtu-standard-equipment.md; 32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 2",
+      "confidence": 0.95
+    },
+    "optional_equipment": {
+      "value": [
+        "28 V DC battery-charging generator",
+        "Air compressor",
+        "Resilient engine mountings",
+        "PTO drive for hydrostatic pump",
+        "Coolant-water pump for low-temperature charge-air cooling circuit"
+      ],
+      "unit": null,
+      "source": "tables/08-mtu-optional-equipment.md; 32310481_Rail_spec_12V1600_St3b.pdf, PDF p. 2",
+      "confidence": 0.95,
+      "note": "Optional only; not confirmed fitted on Azuma."
+    },
+    "cooling_system": {
+      "value": "Engine uses air-to-air charge-air cooling; a radiator is labelled in the GU package. Low-temperature charge-air cooling pump is optional.",
+      "unit": null,
+      "source": "tables/03-generator-unit-specifications.md; tables/07-mtu-standard-equipment.md; tables/08-mtu-optional-equipment.md",
+      "confidence": 0.9
+    },
+    "intake_system": {
+      "value": "Turbocharged with air-to-air charge-air cooling.",
+      "unit": null,
+      "source": "tables/07-mtu-standard-equipment.md",
+      "confidence": 0.95
+    },
+    "exhaust_system": {
+      "value": "SCR with catalyst/silencer function and metered urea; Stage IIIB emission designation.",
+      "unit": null,
+      "source": "tables/05-mtu-12v1600-engine-general-specifications.md; tables/07-mtu-standard-equipment.md",
+      "confidence": 0.95
+    },
+    "fuel_system": {
+      "value": "Common-rail direct injection; fuel specification DIN EN 590, Grade No. 1-D/2-D.",
+      "unit": null,
+      "source": "tables/05-mtu-12v1600-engine-general-specifications.md; tables/07-mtu-standard-equipment.md",
+      "confidence": 0.95
+    },
+    "mtu_fuel_consumption_note": {
+      "value": "Variant-specific values are in mtu_12v1600_variant_ratings; no train-duty-cycle consumption is supplied.",
+      "unit": null,
+      "source": "tables/06-mtu-12v1600-rated-variants.md",
+      "confidence": 0.95
+    }
+  },
+  "traction_system": {
+    "traction_motor_continuous_power": {
+      "value": 226,
+      "unit": "kW",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3,
+      "supporting_source": "Table-1-Hitachi-800-802-orders-V3-Avenir.pdf, PDF p. 1 footnote (226 kW published motor rating)"
+    },
+    "traction_motor_group_label": {
+      "value": 4,
+      "unit": "motors per group as drawn in Fig. 7",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 5",
+      "confidence": 0.65,
+      "note": "The figure labels a traction-motor group ×4; it does not establish a per-train total.",
+      "pdf_page": 5
+    },
+    "auxiliary_power_supply_rating": {
+      "value": 240,
+      "unit": "kVA",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "overhead_supply_voltage": {
+      "value": 25,
+      "unit": "kV AC",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "auxiliary_system_output": {
+      "value": 400,
+      "unit": "V AC three-phase",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 5",
+      "confidence": 0.95,
+      "pdf_page": 5
+    },
+    "battery_charger_output": {
+      "value": 110,
+      "unit": "V DC",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 5",
+      "confidence": 0.95,
+      "pdf_page": 5
+    },
+    "class_801_gu_count_5_to_9_car": {
+      "value": 1,
+      "unit": "generator unit",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 5",
+      "confidence": 0.95,
+      "pdf_page": 5
+    },
+    "class_801_gu_count_10_to_12_car": {
+      "value": 2,
+      "unit": "generator units",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 5",
+      "confidence": 0.95,
+      "pdf_page": 5
+    },
+    "main_transformer_location": {
+      "value": null,
+      "unit": null,
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "A main transformer is identified as a catenary power source, but its location/rating are not given."
+    },
+    "transformer_rating": {
+      "value": null,
+      "unit": "kVA",
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "Not stated in supplied research sources."
+    },
+    "traction_converter_location": {
+      "value": "Underfloor on drive cars (converter listed among drive-car underfloor equipment).",
+      "unit": null,
+      "source": "all_extracted_facts.md; Develop_of_class_800_801.pdf, PDF p. 6",
+      "confidence": 0.8
+    },
+    "auxiliary_equipment_location": {
+      "value": "APS is connected to the traction DC stage; detailed physical location is not stated.",
+      "unit": null,
+      "source": "all_extracted_facts.md; Develop_of_class_800_801.pdf, PDF p. 5",
+      "confidence": 0.8
+    }
+  },
+  "pantograph": {
+    "designation": {
+      "value": "P = pantograph in Hitachi vehicle-code key",
+      "unit": null,
+      "source": "tables/02-five-car-formation-and-fittings.md; Develop_of_class_800_801.pdf, PDF p. 2",
+      "confidence": 0.95
+    },
+    "count": {
+      "value": null,
+      "unit": "units per train",
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "Count and exact car/roof position are not stated in the supplied research sources."
+    },
+    "roof_position": {
+      "value": null,
+      "unit": null,
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "No roof arrangement drawing or identifiable pantograph photograph is available."
+    }
+  },
+  "bogies": {
+    "configuration": {
+      "value": "Bolsterless motor and trailer bogies; trailer bogies on intermediate cars in the 9-car arrangement use an inner-frame design.",
+      "unit": null,
+      "source": "all_extracted_facts.md; Develop_of_class_800_801.pdf, PDF pp. 3?4",
+      "confidence": 0.95
+    },
+    "suspension_specification": {
+      "value": null,
+      "unit": null,
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "Suspension type, geometry, rates and damping are not specified."
+    },
+    "bogie_wheelbase": {
+      "value": null,
+      "unit": "mm",
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "Not stated in supplied research sources."
+    },
+    "bogie_centres": {
+      "value": null,
+      "unit": "mm",
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "Not stated in supplied research sources."
+    }
+  },
+  "wheelsets": {
+    "wheel_diameter": {
+      "value": null,
+      "unit": "mm",
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "Not stated in supplied research sources."
+    },
+    "axle_spacing": {
+      "value": null,
+      "unit": "mm",
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "Not stated in supplied research sources."
+    }
+  },
+  "coaches": {
+    "five_car_first_class_seats": {
+      "value": 45,
+      "unit": "seats",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "five_car_standard_class_seats": {
+      "value": 270,
+      "unit": "seats",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "calculated_five_car_total_seats": {
+      "value": 315,
+      "unit": "seats",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.65,
+      "note": "45 first-class + 270 standard-class seats.",
+      "pdf_page": 3
+    },
+    "nine_car_first_class_seats": {
+      "value": 101,
+      "unit": "seats",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "nine_car_standard_class_seats": {
+      "value": 526,
+      "unit": "seats",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.95,
+      "pdf_page": 3
+    },
+    "calculated_nine_car_total_seats": {
+      "value": 627,
+      "unit": "seats",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 3; see tables/01-class-800-main-specifications.md",
+      "confidence": 0.65,
+      "note": "101 first-class + 526 standard-class seats.",
+      "pdf_page": 3
+    },
+    "vehicle_code_key": {
+      "value": {
+        "D": "driving cab",
+        "P": "pantograph",
+        "T": "trailer car",
+        "M": "motor car",
+        "S": "standard class",
+        "C": "composite first/standard class",
+        "F": "first class"
+      },
+      "unit": null,
+      "source": "tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.95
+    },
+    "five_car_vehicle_data": {
+      "value": [
+        {
+          "designation": "DPTS",
+          "role": "driving cab + pantograph + trailer + standard class",
+          "seats": {
+            "standard": 56
+          },
+          "facilities": [
+            "universal-access toilet",
+            "bicycle storage (count not stated)"
+          ],
+          "length_property": "dimensions.five_car_dpts_length"
+        },
+        {
+          "designation": "MS (retail/bicycle car)",
+          "role": "motor car + standard class",
+          "seats": {
+            "standard": 88
+          },
+          "facilities": [
+            "bicycle storage",
+            "onboard retail preparation room"
+          ],
+          "length_property": "dimensions.five_car_ms_length_each"
+        },
+        {
+          "designation": "MS (toilet car)",
+          "role": "motor car + standard class",
+          "seats": {
+            "standard": 88
+          },
+          "facilities": [
+            "space-saver toilets"
+          ],
+          "length_property": "dimensions.five_car_ms_length_each"
+        },
+        {
+          "designation": "MC",
+          "role": "motor car + composite first/standard class",
+          "seats": {
+            "first": 30,
+            "standard": 38
+          },
+          "facilities": [
+            "space-saver toilet",
+            "bicycle storage"
+          ],
+          "length_property": "dimensions.five_car_mc_length"
+        },
+        {
+          "designation": "DPTF",
+          "role": "driving cab + pantograph + trailer + first class",
+          "seats": {
+            "first": 15
+          },
+          "facilities": [
+            "universal-access toilet",
+            "kitchen"
+          ],
+          "length_property": "dimensions.five_car_dptf_length"
+        }
+      ],
+      "unit": null,
+      "source": "tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.95
+    },
+    "lner_letter_sequences": {
+      "value": {
+        "5_coach": [
+          "E",
+          "D",
+          "C",
+          "B",
+          "A"
+        ],
+        "9_coach": [
+          "M",
+          "L",
+          "K",
+          "J",
+          "H",
+          "G",
+          "C",
+          "B",
+          "A"
+        ],
+        "10_coach": [
+          "M",
+          "K",
+          "H",
+          "G",
+          "F",
+          "E",
+          "D",
+          "C",
+          "B",
+          "A"
+        ]
+      },
+      "unit": "coach sequence",
+      "source": "tables/11-lner-coach-layout-and-facility-data.md; LNER2710_Azuma_Seat_Maps_Update_V3.pdf, PDF p. 5",
+      "confidence": 0.95,
+      "note": "Passenger map coach letters are kept separate from Hitachi vehicle codes."
+    },
+    "nine_car_per_coach_seat_counts": {
+      "value": null,
+      "unit": "seats",
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "LNER diagrams label seat positions but do not publish per-coach numeric totals in tabular text; Hitachi article gives only whole-train totals."
+    }
+  },
+  "passenger_facilities": {
+    "five_car_dpts_universal_access_toilets": {
+      "value": 1,
+      "unit": "toilet",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 2; see tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "five_car_ms_bicycle_storage": {
+      "value": 1,
+      "unit": "storage space",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 2; see tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "five_car_ms_onboard_retail_preparation_room": {
+      "value": 1,
+      "unit": "room",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 2; see tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "five_car_second_ms_space_saver_toilets": {
+      "value": 2,
+      "unit": "toilets",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 2; see tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "five_car_mc_space_saver_toilet": {
+      "value": 1,
+      "unit": "toilet",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 2; see tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "five_car_mc_bicycle_storage": {
+      "value": 1,
+      "unit": "storage space",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 2; see tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "five_car_dptf_universal_access_toilet": {
+      "value": 1,
+      "unit": "toilet",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 2; see tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "five_car_dptf_kitchen": {
+      "value": 1,
+      "unit": "kitchen",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 2; see tables/02-five-car-formation-and-fittings.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "wheelchair_companion_seats_per_space": {
+      "value": 1,
+      "unit": "adjoining companion seat",
+      "source": "LNER2710_Azuma_Seat_Maps_Update_V3.pdf, PDF p. 2; see tables/11-lner-coach-layout-and-facility-data.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "lner_quieter_coach_count": {
+      "value": 1,
+      "unit": "coach, Coach H on 9-coach service only",
+      "source": "LNER2710_Azuma_Seat_Maps_Update_V3.pdf, PDF p. 2; see tables/11-lner-coach-layout-and-facility-data.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "wheelchair_spaces_five_coach": {
+      "value": 2,
+      "unit": "spaces in Coach E",
+      "source": "LNER2710_Azuma_Seat_Maps_Update_V3.pdf, PDF p. 2; see tables/11-lner-coach-layout-and-facility-data.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "wheelchair_spaces_nine_coach": {
+      "value": 2,
+      "unit": "spaces each in Coaches A and M",
+      "source": "LNER2710_Azuma_Seat_Maps_Update_V3.pdf, PDF p. 2; see tables/11-lner-coach-layout-and-facility-data.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "wheelchair_spaces_ten_coach": {
+      "value": 2,
+      "unit": "spaces each in Coaches E and M",
+      "source": "LNER2710_Azuma_Seat_Maps_Update_V3.pdf, PDF p. 2; see tables/11-lner-coach-layout-and-facility-data.md",
+      "confidence": 0.95,
+      "pdf_page": 2
+    },
+    "lner_door_lock_early_time": {
+      "value": 1,
+      "unit": "minute before advertised departure, up to",
+      "source": "LNER2710_Azuma_Seat_Maps_Update_V3.pdf, PDF p. 4; see tables/11-lner-coach-layout-and-facility-data.md",
+      "confidence": 0.95,
+      "pdf_page": 4
+    },
+    "seat_reservation_indicators": {
+      "value": {
+        "red": "currently reserved",
+        "amber": "available now, reserved later",
+        "green": "available for whole journey"
+      },
+      "unit": null,
+      "source": "tables/11-lner-coach-layout-and-facility-data.md; LNER2710_Azuma_Seat_Maps_Update_V3.pdf, PDF p. 2",
+      "confidence": 0.95
+    },
+    "luggage_rules": {
+      "value": {
+        "small": "under seats or overhead rack",
+        "medium": "between seats or overhead rack",
+        "large": "end-of-coach luggage rack",
+        "very_large": "ask station staff before boarding"
+      },
+      "unit": null,
+      "source": "all_extracted_facts.md; LNER2710_Azuma_Seat_Maps_Update_V3.pdf, PDF p. 3",
+      "confidence": 0.95
+    },
+    "pushchair_rule": {
+      "value": "Fold and store in designated luggage areas.",
+      "unit": null,
+      "source": "all_extracted_facts.md; LNER2710_Azuma_Seat_Maps_Update_V3.pdf, PDF p. 2",
+      "confidence": 0.95
+    },
+    "bicycle_rule": {
+      "value": "Non-folding bikes require a reservation.",
+      "unit": null,
+      "source": "all_extracted_facts.md; LNER2710_Azuma_Seat_Maps_Update_V3.pdf, PDF p. 2",
+      "confidence": 0.95
+    }
+  },
+  "cab": {
+    "tcms_ethernet_standard": {
+      "value": "IEC 61375",
+      "unit": null,
+      "source": "Develop_of_class_800_801.pdf, PDF p. 4",
+      "confidence": 0.95,
+      "pdf_page": 4
+    },
+    "tcms_safety_integrity_level": {
+      "value": 2,
+      "unit": "SIL",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 4",
+      "confidence": 0.95,
+      "pdf_page": 4
+    },
+    "tcms_safety_standard": {
+      "value": "EN 50128",
+      "unit": null,
+      "source": "Develop_of_class_800_801.pdf, PDF p. 4",
+      "confidence": 0.95,
+      "pdf_page": 4
+    },
+    "etcs_level": {
+      "value": 2,
+      "unit": "ETCS level as described in article",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 5",
+      "confidence": 0.95,
+      "pdf_page": 5
+    },
+    "hitachi_etcs_safety_integrity_level": {
+      "value": 4,
+      "unit": "SIL",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 6",
+      "confidence": 0.95,
+      "pdf_page": 6
+    },
+    "etcs_audit_series_as_printed": {
+      "value": "EN012x",
+      "unit": null,
+      "source": "Develop_of_class_800_801.pdf, PDF p. 6",
+      "confidence": 0.65,
+      "note": "Transcribed as printed; verify source text before using as a standard identifier.",
+      "pdf_page": 6
+    },
+    "onboard_mobile_communications": {
+      "value": [
+        "3G",
+        "Wi-Fi; optional 4G/WiMAX"
+      ],
+      "unit": null,
+      "source": "Develop_of_class_800_801.pdf, PDF p. 4",
+      "confidence": 0.95,
+      "pdf_page": 4
+    },
+    "driver_controls": {
+      "value": "Driver seat surrounded by master controller, switches and monitors; driver/human-factors feedback informed switch visibility and usability.",
+      "unit": null,
+      "source": "all_extracted_facts.md; Develop_of_class_800_801.pdf, PDF p. 3",
+      "confidence": 0.95
+    },
+    "control_and_safety_systems": {
+      "value": [
+        "TCMS/E-ATI",
+        "TPWS",
+        "AWS",
+        "BR-ATP (GWML)",
+        "ETCS Level 2 (described as planned in the 2014 article)",
+        "GSM-R"
+      ],
+      "unit": null,
+      "source": "all_extracted_facts.md; Develop_of_class_800_801.pdf, PDF pp. 4?6",
+      "confidence": 0.9,
+      "note": "Historical deployment descriptions are not current configuration verification."
+    }
+  },
+  "maintenance": {
+    "inspection_intervals": {
+      "value": null,
+      "unit": null,
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "No maintenance schedule or inspection intervals supplied."
+    },
+    "access_panels_and_service_clearances": {
+      "value": null,
+      "unit": null,
+      "source": "missing_information.md",
+      "confidence": 0.0,
+      "note": "No complete access-panel or service-clearance plan supplied."
+    },
+    "maintenance_contract_duration": {
+      "value": 27.5,
+      "unit": "years",
+      "source": "Develop_of_class_800_801.pdf, PDF p. 1",
+      "confidence": 0.95,
+      "note": "Historical IEP contract-era statement."
+    }
+  },
+  "visual_characteristics": {
+    "image_Azuma_train_1_native_dimensions": {
+      "value": [
+        258,
+        180
+      ],
+      "unit": "pixels (width × height)",
+      "source": "images/Azuma_train_1.webp, file metadata / not paginated; see image_analysis.md",
+      "confidence": 0.95
+    },
+    "image_Azuma_train_2_native_dimensions": {
+      "value": [
+        302,
+        180
+      ],
+      "unit": "pixels (width × height)",
+      "source": "images/Azuma_train_2.webp, file metadata / not paginated; see image_analysis.md",
+      "confidence": 0.95
+    },
+    "image_Azuma_train_3_native_dimensions": {
+      "value": [
+        265,
+        150
+      ],
+      "unit": "pixels (width × height)",
+      "source": "images/Azuma_train_3.webp, file metadata / not paginated; see image_analysis.md",
+      "confidence": 0.95
+    },
+    "image_Azuma_train_4_native_dimensions": {
+      "value": [
+        218,
+        180
+      ],
+      "unit": "pixels (width × height)",
+      "source": "images/Azuma_train_4.webp, file metadata / not paginated; see image_analysis.md",
+      "confidence": 0.95
+    },
+    "livery": {
+      "value": "Pale silver/white body, dark window band, red graphics and yellow cab nose; lighting/reflections vary by image.",
+      "unit": null,
+      "source": "image_analysis.md; images/Azuma_train_1.webp, Azuma_train_2.webp and Azuma_train_4.webp",
+      "confidence": 0.65
+    },
+    "nose_shape": {
+      "value": "Rounded, tapered wedge with swept dark windscreen and yellow front face; visual estimate, not dimensioned.",
+      "unit": null,
+      "source": "image_analysis.md; images/Azuma_train_1.webp and Azuma_train_2.webp; Develop_of_class_800_801.pdf, PDF p. 3",
+      "confidence": 0.65
+    },
+    "window_and_door_rhythm": {
+      "value": "Repeated passenger windows in a dark side band; door/window spacing not measurable from supplied low-resolution images.",
+      "unit": null,
+      "source": "image_analysis.md; images/Azuma_train_1.webp and Azuma_train_4.webp",
+      "confidence": 0.5
+    },
+    "roof_equipment_visual_evidence": {
+      "value": null,
+      "unit": null,
+      "source": "image_analysis.md",
+      "confidence": 0.0,
+      "note": "Pantograph count and roof layout cannot be identified confidently in supplied images."
+    },
+    "rear_end_visual_evidence": {
+      "value": null,
+      "unit": null,
+      "source": "image_analysis.md",
+      "confidence": 0.0,
+      "note": "No supplied image shows the rear cab/head end."
+    }
+  }
+}
