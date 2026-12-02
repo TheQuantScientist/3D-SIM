@@ -1,0 +1,31 @@
+// Inline stroke icons (24x24 grid), drawn for this demo.
+const s = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
+
+export const ICON = {
+  overview: s('<path d="M3 15c0-3 2.5-6 7-6h6.5c2.5 0 4.5 1.6 4.5 3.6V15H3z"/><path d="M5 18h14"/><circle cx="7" cy="18" r="1.2"/><circle cx="17" cy="18" r="1.2"/><path d="M9 12h3"/>'),
+  vehicles: s('<rect x="2" y="8" width="6" height="8" rx="1.5"/><rect x="9" y="8" width="6" height="8" rx="1"/><rect x="16" y="8" width="6" height="8" rx="1.5"/><path d="M4 19h16"/>'),
+  systems: s('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'),
+  devices: s('<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>'),
+  monitoring: s('<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>'),
+  stations: s('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/>'),
+  specs: s('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),
+  play: s('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>'),
+  pause: s('<rect x="7" y="5" width="3.4" height="14" rx="1" fill="currentColor"/><rect x="13.6" y="5" width="3.4" height="14" rx="1" fill="currentColor"/>'),
+  stop: s('<rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/>'),
+  resume: s('<path d="M5 12a7 7 0 1 0 2-5"/><path d="M5 4v4h4"/>'),
+  estop: s('<path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z"/><path d="M12 8v5M12 16.2v.1"/>'),
+  skip: s('<path d="M5 6l7 6-7 6zM13 6l7 6-7 6z" fill="currentColor"/>'),
+  tour: s('<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/>'),
+  info: s('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/>'),
+  full: s('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
+  train: s('<path d="M5 16V8a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v8z" fill="currentColor"/><path d="M8 20l2-3M16 20l-2-3"/>'),
+  panto: s('<path d="M4 20h16M8 20l4-8 4 8M12 12l-3-5h8" />'),
+  motor: s('<circle cx="12" cy="12" r="7"/><path d="M12 8v8M9 10l3-2 3 2"/>'),
+  cab: s('<path d="M4 17c0-6 4-10 10-10h6v10z"/>'),
+  explode: s('<rect x="3" y="9" width="5" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="16" y="9" width="5" height="6" rx="1"/><path d="M2 5l3 2M22 5l-3 2"/>'),
+  xray: s('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  sound: s('<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
+  mute: s('<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/>'),
+  close: s('<path d="M6 6l12 12M18 6L6 18"/>'),
+  target: s('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'),
+};
