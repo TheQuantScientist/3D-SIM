@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "units": {
+    "length": "mm",
+    "mass": "kg",
+    "speed": "km/h",
+    "acceleration": "m/s^2",
+    "power": "kW",
+    "torque": "Nm",
+    "rotational_speed": "rpm",
+    "voltage": "kV AC"
+  },
+  "motion": {
+    "max_speed_kph": 201,
+    "design_speed_kph": 225,
+    "acceleration_mps2": 0.7,
+    "service_deceleration_mps2": 1.0,
+    "emergency_deceleration_mps2": 1.2,
+    "maximum_gradient_ratio": "1:37",
+    "maximum_gradient_permille": 27
+  },
+  "geometry": {
+    "track_gauge_mm": 1435,
+    "five_car_lengths_mm": [25350, 25000, 25000, 25000, 25350],
+    "five_car_body_length_sum_mm": 125700,
+    "five_car_length_excludes_coupler_gaps": true,
+    "wheel_diameter_mm": null,
+    "wheel_rotation_requires_diameter": true
+  },
+  "engine": {
+    "configuration": "V12",
+    "displacement_l": 21.0,
+    "rated_power_kw": 700,
+    "rated_speed_rpm": 1900,
+    "maximum_speed_rpm": 1900,
+    "peak_torque_nm": 3601,
+    "peak_torque_speed_rpm": 1800,
+    "idle_speed_rpm": null,
+    "generator_electrical_output_kw": null
+  },
+  "traction": {
+    "electric_supply_kv_ac": 25,
+    "motor_continuous_power_kw": 226,
+    "motors_per_diagram_group": 4,
+    "motor_group_is_train_total": false,
+    "auxiliary_power_kva": 240,
+    "auxiliary_output_v_ac_three_phase": 400,
+    "battery_charger_output_v_dc": 110,
+    "class_801_generator_units": {
+      "5_to_9_cars": 1,
+      "10_to_12_cars": 2
+    }
+  },
+  "train_variants": {
+    "800/0": {
+      "cars": 5,
+      "tare_mass_kg": 243000,
+      "electric_power_kw": 2712,
+      "diesel_power_kw": 2100
+    },
+    "800/1": {
+      "cars": 9,
+      "tare_mass_kg": 438000,
+      "electric_power_kw": 4520,
+      "diesel_power_kw": 2800
+    },
+    "800/2": {
+      "cars": 5,
+      "tare_mass_kg": 243000,
+      "electric_power_kw": 2712,
+      "diesel_power_kw": 1680
+    },
+    "800/3": {
+      "cars": 9,
+      "tare_mass_kg": 438000,
+      "electric_power_kw": 4520,
+      "diesel_power_kw": 3500
+    },
+    "801/1": {
+      "cars": 5,
+      "tare_mass_kg": 233000,
+      "electric_power_kw": 2712,
+      "diesel_power_kw": null,
+      "generator_units": 1
+    },
+    "801/2": {
+      "cars": 9,
+      "tare_mass_kg": 420000,
+      "electric_power_kw": 4520,
+      "diesel_power_kw": null,
+      "generator_units": 1
+    }
+  },
+  "runtime_guards": {
+    "mass_values_are_approximate": true,
+    "train_variant_must_be_selected_before_using_mass": true,
+    "do_not_infer_generator_electrical_output_from_engine_rated_power": true,
+    "do_not_physically_constrain_wheel_rotation_without_wheel_diameter": true,
+    "do_not_assume_engine_idle_rpm": true,
+    "class_801_is_not_routine_diesel_bimode": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fps": 60,
+  "duration": 240,
+  "beats": [
+    {"t": 0, "title": "TRAIN OVERVIEW", "subtitle": "Class 800 bi-mode · electric and onboard diesel power", "mode": "overview", "camera": "Hero Side", "panel": "Overview", "action": "mode:overview", "preset": "overview"},
+    {"t": 24, "title": "FORMATION LAYOUT", "subtitle": "Coach sequence, capacity and sourced five-car dimensions", "mode": "formation", "camera": "Aerial", "panel": "Facilities", "action": "mode:formation", "preset": "formation"},
+    {"t": 48, "title": "PASSENGER FACILITIES", "subtitle": "First class, standard seating and mapped facilities", "mode": "interior", "camera": "Hero Side", "panel": "Facilities", "action": "mode:interior", "preset": "interior"},
+    {"t": 72, "title": "MTU POWERPACK", "subtitle": "12-cylinder engine · 700 kW at 1,900 rpm · schematic teardown", "mode": "powerpack", "camera": "Hero Side", "panel": "Powertrain", "action": "mode:powerpack", "preset": "powerpack"},
+    {"t": 96, "title": "TRACTION CHAIN", "subtitle": "Pantograph or engine-generator feed the motor-driven wheelsets", "mode": "traction", "camera": "Roof Inspection", "panel": "Traction", "action": "mode:traction", "preset": "traction"},
+    {"t": 120, "title": "BOGIE EXPLORER", "subtitle": "Wheelsets, suspension and braking · schematic where dimensions are absent", "mode": "bogie", "camera": "Bogie Inspection", "panel": "Bogies", "action": "mode:bogie", "preset": "bogie"},
+    {"t": 144, "title": "PANTOGRAPH SYSTEM", "subtitle": "25 kV AC collection · articulation and contact state", "mode": "pantograph", "camera": "Roof Inspection", "panel": "Traction", "action": "mode:pantograph", "preset": "pantograph"},
+    {"t": 168, "title": "DRIVER CAB", "subtitle": "Representative cab view · controls remain linked to train state", "mode": "cab", "camera": "Driver Eye", "panel": "Performance", "action": "mode:cab", "preset": "cab"},
+    {"t": 192, "title": "MAINTENANCE VIEW", "subtitle": "Exploded hierarchy communicates access relationships, not dimensions", "mode": "maintenance", "camera": "Hero Side", "panel": "Maintenance", "action": "mode:maintenance", "preset": "maintenance"},
+    {"t": 216, "title": "SYSTEM SUMMARY", "subtitle": "A single train state drives motion, power paths and instrument readouts", "mode": "overview", "camera": "Hero Front", "panel": "Overview", "action": "mode:overview", "preset": "summary"}
+  ]
+}
