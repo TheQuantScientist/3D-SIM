@@ -1,2 +1,6 @@
 .venv/
 .venv-1/
+
+node_modules/
+www.lumo.co.uk.har
+www.lumo.co.uk1.har

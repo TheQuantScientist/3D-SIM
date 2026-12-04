@@ -1,0 +1,6081 @@
+{
+  "generated": "2026-12-04T06:03:21.705Z",
+  "sources": {
+    "S1": {
+      "title": "Development of Class 800/801 High-speed Rolling Stock for UK Intercity Express Programme",
+      "detail": "Hitachi Review Vol. 63 (2014) No. 10, pp. 646-654",
+      "file": "materials/docs/Develop_of_class_800_801.pdf"
+    },
+    "S2": {
+      "title": "British Rail Class 801 - Wikipedia (saved copy)",
+      "detail": "Infobox, fleet details, operations, named units",
+      "file": "materials/wiki/British Rail Class 801 - Wikipedia.html"
+    },
+    "S3": {
+      "title": "LNER Azuma Coach Layouts (5, 9 and 10 coach trains)",
+      "detail": "LNER2710 seat maps, update V3",
+      "file": "materials/docs/LNER2710_Azuma_Seat_Maps_Update_V3.pdf"
+    },
+    "S4": {
+      "title": "Table 1: Inter City Express classes 800, 801 and 802",
+      "detail": "Orders, power, tare mass, power-to-weight",
+      "file": "materials/docs/Table-1-Hitachi-800-802-orders-V3-Avenir.pdf"
+    },
+    "S5": {
+      "title": "MTU 12V 1600 rail diesel engine, EU Stage IIIB",
+      "detail": "Rolls-Royce / MTU spec sheet 32310481",
+      "file": "materials/docs/32310481_Rail_spec_12V1600_St3b.pdf"
+    },
+    "S6": {
+      "title": "MTU Rail Power for the UK & Ireland (map, 2018)",
+      "detail": "UK network map and PowerPack applications",
+      "file": "materials/docs/Karte_England_MTU-Bahnprojekte_EN_2018_lay2.pdf"
+    },
+    "S7": {
+      "title": "Reference photographs and side elevations",
+      "detail": "h1.jpg / h3.jpg (exterior), h2.jpg (saloon), h4.png (5-car elevation), LNER_Class_801_2.png (9-car elevation)",
+      "file": "materials/images/"
+    },
+    "S8": {
+      "title": "Project brief",
+      "detail": "Example vehicle ids, systems and devices supplied with the request",
+      "file": "(prompt)"
+    },
+    "S9": {
+      "title": "Lumo Class 810 Aurora visual reference images",
+      "detail": "Image-1, Image-3 and Image-4; exterior appearance only, not a source for Class 801 specifications",
+      "file": "materials/images/"
+    },
+    "S10": {
+      "title": "Train interior walkthrough reference images",
+      "detail": "Interior appearance only; 180 images across the supplied tour folders",
+      "file": "tour/"
+    }
+  },
+  "confidence": {
+    "confirmed": {
+      "label": "Confirmed",
+      "hint": "Stated in repository materials"
+    },
+    "inferred": {
+      "label": "Inferred",
+      "hint": "Reasoned approximation, not stated in materials"
+    },
+    "demo": {
+      "label": "Demo value",
+      "hint": "Simulated or placeholder for demonstration"
+    },
+    "brief": {
+      "label": "From brief",
+      "hint": "Given in the project brief, not in materials"
+    }
+  },
+  "train": {
+    "id": "azuma-801-1",
+    "name": "Azuma",
+    "className": "British Rail Class 801/1",
+    "family": {
+      "v": "Hitachi AT300 (A-train concept)",
+      "src": [
+        "S1",
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    "builder": {
+      "v": "Hitachi Rail - Kasado Works (Japan) and Newton Aycliffe (England)",
+      "src": [
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    "operator": {
+      "v": "London North Eastern Railway (LNER)",
+      "src": [
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    "owner": {
+      "v": "Agility Trains",
+      "src": [
+        "S2",
+        "S4"
+      ],
+      "conf": "confirmed"
+    },
+    "programme": {
+      "v": "UK Intercity Express Programme (IEP), contract awarded July 2012",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed"
+    },
+    "route": {
+      "v": "East Coast Main Line (ECML)",
+      "src": [
+        "S1",
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    "inService": {
+      "v": "16 September 2019 (first 801 service, Leeds - London King's Cross)",
+      "src": [
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    "replaced": {
+      "v": "InterCity 225",
+      "src": [
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    "fleet": {
+      "v": "12 x 801/1 (5-car, 801101-801112) and 30 x 801/2 (9-car, 801201-801230)",
+      "src": [
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    "demoUnit": {
+      "v": "801 1xx (generic 5-car Class 801/1)",
+      "src": [
+        "S2"
+      ],
+      "conf": "inferred",
+      "note": "The demo shows a generic 801/1 set; it is not a specific unit."
+    }
+  },
+  "specs": [
+    {
+      "group": "Formation",
+      "label": "5-car formation",
+      "v": "DPTS + MS + MS + MC + DPTF",
+      "src": [
+        "S1",
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Formation",
+      "label": "9-car formation (801/2)",
+      "v": "DPTS + MS + MS + TS + MS + TS + MC + MF + DPTF",
+      "src": [
+        "S1",
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Formation",
+      "label": "Max. configuration",
+      "v": "12 cars (two sets coupled); 24 cars in rescue mode",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Formation",
+      "label": "LNER coach-letter layouts",
+      "v": "5-car: E–D–C–B–A; 9-car: M–L–K–J–H–G–C–B–A; 10-car: M–K–H–G–F–E–D–C–B–A",
+      "src": [
+        "S3"
+      ],
+      "conf": "confirmed",
+      "note": "Passenger coach letters; distinct from the 2014 Hitachi vehicle-code formations."
+    },
+    {
+      "group": "Formation",
+      "label": "Wheel arrangement (5-car)",
+      "v": "2'2' + Bo'Bo' + Bo'Bo' + Bo'Bo' + 2'2'",
+      "src": [
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Dimensions",
+      "label": "Train length (5-car, over couplers)",
+      "v": "129.7 m",
+      "src": [
+        "S2"
+      ],
+      "conf": "confirmed",
+      "note": "Different measurement scope from the 125.7 m sum of carbody lengths below."
+    },
+    {
+      "group": "Dimensions",
+      "label": "5-car carbody-length sum",
+      "v": "125.7 m",
+      "src": [
+        "S1"
+      ],
+      "conf": "inferred",
+      "note": "Calculated from the five printed car lengths; excludes coupler gaps and is not a separately published overall train length."
+    },
+    {
+      "group": "Dimensions",
+      "label": "Car body length",
+      "v": "Driving 25.35 m, intermediate 25.0 m (body)",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed",
+      "note": "Over couplers: 25.85 m / 26.0 m (S2)"
+    },
+    {
+      "group": "Dimensions",
+      "label": "Width",
+      "v": "2.7 m",
+      "src": [
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Dimensions",
+      "label": "Height above rail",
+      "v": "~3.62 m",
+      "src": [
+        "S7"
+      ],
+      "conf": "inferred",
+      "note": "Not stated in the materials; scaled from the side elevation and wheel size."
+    },
+    {
+      "group": "Dimensions",
+      "label": "Track gauge",
+      "v": "1,435 mm",
+      "src": [
+        "S1",
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Performance",
+      "label": "Max. operating speed",
+      "v": "201 km/h / 125 mph (design 225 km/h)",
+      "src": [
+        "S1",
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Performance",
+      "label": "Acceleration",
+      "v": "0.70 m/s²",
+      "src": [
+        "S1",
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Performance",
+      "label": "Deceleration",
+      "v": "Service 1.0 m/s², emergency 1.20 m/s²",
+      "src": [
+        "S1",
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Performance",
+      "label": "Max. gradient",
+      "v": "1 in 37 (27 ‰)",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Performance",
+      "label": "Mass (5-car)",
+      "v": "233 t",
+      "src": [
+        "S2",
+        "S4"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Performance",
+      "label": "Traction power (5-car)",
+      "v": "2,712 kW train-level electric power",
+      "src": [
+        "S4"
+      ],
+      "conf": "confirmed",
+      "note": "The order table bases this on 226 kW motor ratings. Dividing gives 12 motor-equivalents arithmetically; Fig. 7’s ×4 label is a group, not a confirmed train total."
+    },
+    {
+      "group": "Performance",
+      "label": "Power to weight",
+      "v": "11.6 kW/t",
+      "src": [
+        "S4"
+      ],
+      "conf": "confirmed",
+      "note": "Order-table figure using the approximate 233 t tare mass."
+    },
+    {
+      "group": "Electrical",
+      "label": "Supply",
+      "v": "25 kV 50 Hz AC overhead, pantograph",
+      "src": [
+        "S1",
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Electrical",
+      "label": "Traction converter",
+      "v": "Hitachi IGBT converter/inverter + brake chopper",
+      "src": [
+        "S1",
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Electrical",
+      "label": "Traction motors",
+      "v": "226 kW continuous each",
+      "src": [
+        "S1",
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Electrical",
+      "label": "Motor group shown in diagram",
+      "v": "×4 motors per illustrated group",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed",
+      "note": "The block diagram does not establish the total motor count per train."
+    },
+    {
+      "group": "Electrical",
+      "label": "Auxiliary power supply",
+      "v": "240 kVA; AC 400 V 3-phase, DC 110 V battery charger",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Electrical",
+      "label": "Class 801 generator units",
+      "v": "1 GU for 5–9 cars; 2 GUs for 10–12 cars",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed",
+      "note": "Auxiliary/emergency traction and locomotive-hauled support; not routine Class 800-style bi-mode operation."
+    },
+    {
+      "group": "Electrical",
+      "label": "GU engine (MTU 12V 1600 R80L)",
+      "v": "V12, 21.0 L; 700 kW rated at 1,900 rpm",
+      "src": [
+        "S1",
+        "S5",
+        "S6"
+      ],
+      "conf": "confirmed",
+      "note": "Engine rating, not generator electrical output. The 2018 MTU map lists 560/700 kW for Class 800/801 without explaining the distinction."
+    },
+    {
+      "group": "Electrical",
+      "label": "R80L peak torque / fuel consumption",
+      "v": "3,601 Nm at 1,800 rpm; 200 g/kWh rated, 191 g/kWh best point",
+      "src": [
+        "S5"
+      ],
+      "conf": "confirmed",
+      "note": "Engine data-sheet figures; not train-level or duty-cycle consumption."
+    },
+    {
+      "group": "Electrical",
+      "label": "Bare engine dimensions / dry mass",
+      "v": "Approx. 1,500 × 1,250 × 845 mm; 2,014 kg",
+      "src": [
+        "S5"
+      ],
+      "conf": "confirmed",
+      "note": "Bare engine only; not the complete underfloor generator unit."
+    },
+    {
+      "group": "Electrical",
+      "label": "Engine bore / stroke",
+      "v": "122 mm / 150 mm",
+      "src": [
+        "S5"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Mechanical",
+      "label": "Car body",
+      "v": "Aluminium double-skin, friction stir welded, air-tight",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Mechanical",
+      "label": "Air conditioning",
+      "v": "Heater/cooler with internal ventilation fan",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Mechanical",
+      "label": "Bogies",
+      "v": "Bolsterless (inner-frame trailer bogies on 9-car TS)",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Mechanical",
+      "label": "Brakes",
+      "v": "Electro-pneumatic disc + regenerative",
+      "src": [
+        "S1",
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Mechanical",
+      "label": "Coupler",
+      "v": "Dellner 10 automatic coupler behind an opening nose cover, < 2 min to couple",
+      "src": [
+        "S1",
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Mechanical",
+      "label": "Doors",
+      "v": "Single-leaf pocket sliding, 2 per side per car",
+      "src": [
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Safety & control",
+      "label": "Train protection",
+      "v": "AWS, TPWS, ETCS Level 2 (BR-ATP on GWML only)",
+      "src": [
+        "S1",
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Safety & control",
+      "label": "TCMS",
+      "v": "Hitachi E-ATI Ethernet backbone, dual routing, IEC 61375, SIL2",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Safety & control",
+      "label": "Recorders",
+      "v": "OTDR (on-train data recorder) + JRU, energy meter",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Safety & control",
+      "label": "Crashworthiness",
+      "v": "EN 15227 / GM/RT2100 aluminium crumple zone",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Safety & control",
+      "label": "Crash simulation results",
+      "v": "Multi-car analysis retained survival spaces and reported deceleration ≤5 g",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed",
+      "note": "The article reports ≤1% agreement with tests for deformation, crumpling force and energy absorption; this is not a complete crash-model specification."
+    },
+    {
+      "group": "Passenger",
+      "label": "Seats (5-car, in service)",
+      "v": "302: 48 first, 254 standard",
+      "src": [
+        "S2"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Passenger",
+      "label": "Seats (5-car, 2014 design)",
+      "v": "315: 45 first, 270 standard",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Passenger",
+      "label": "Seats (9-car, 2014 design)",
+      "v": "627: 101 first, 526 standard",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Passenger",
+      "label": "Wheelchair spaces (LNER layouts)",
+      "v": "5-car: 2 in E; 9-car: 2 each in A and M; 10-car: 2 each in E and M",
+      "src": [
+        "S3"
+      ],
+      "conf": "confirmed",
+      "note": "Each space has an adjoining companion seat."
+    },
+    {
+      "group": "Passenger",
+      "label": "Quieter coach",
+      "v": "Coach H on 9-car trains only; none on 5- or 10-car trains",
+      "src": [
+        "S3"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Passenger",
+      "label": "Toilet baby-changing facilities",
+      "v": "Available in every toilet",
+      "src": [
+        "S3"
+      ],
+      "conf": "confirmed"
+    },
+    {
+      "group": "Programme",
+      "label": "IEP contract scope (2014 article)",
+      "v": "866 Class 800/801 cars; 27.5 years of maintenance; stated project value £5.8 billion",
+      "src": [
+        "S1"
+      ],
+      "conf": "confirmed",
+      "note": "Contract-era programme figures, not a per-train specification."
+    }
+  ],
+  "geometry": {
+    "drivingLen": 25.35,
+    "interLen": 25,
+    "pitchDriving": 25.85,
+    "pitchInter": 26,
+    "width": 2.7,
+    "roof": 3.62,
+    "bodyBottom": 0.98,
+    "wheelD": 0.86,
+    "wheelbase": 2.7,
+    "gauge": 1.435,
+    "bogieInset": 4.5,
+    "drivingBogies": [
+      4.9,
+      20.8
+    ],
+    "doorW": 0.95,
+    "interDoors": [
+      2.3,
+      22.7
+    ],
+    "drivingDoors": [
+      7.85,
+      22.2
+    ],
+    "cabDoor": 4.5,
+    "pantograph": 23,
+    "windowPitch": 1.97,
+    "windowW": 1.5,
+    "band": [
+      2,
+      2.82
+    ],
+    "win": [
+      2.1,
+      2.72
+    ]
+  },
+  "vehicles": [
+    {
+      "id": "852005",
+      "coach": "E",
+      "type": "DPTF",
+      "idConf": "brief",
+      "name": "Driving Pantograph Trailer First",
+      "role": "Leading driving car (as shown), first class, kitchen",
+      "driving": true,
+      "motored": false,
+      "pantograph": true,
+      "bogies": "2' 2' (trailer)",
+      "seats": {
+        "first": 15,
+        "standard": 0,
+        "src": [
+          "S1"
+        ],
+        "note": "S1 design layout"
+      },
+      "facilities": [
+        "First class saloon",
+        "Kitchen (catering)",
+        "Universally accessible toilet",
+        "Two wheelchair spaces with companion seats",
+        "Crew-only area"
+      ],
+      "facilitiesSrc": [
+        "S1",
+        "S3"
+      ],
+      "underframe": "Main transformer (inferred position)"
+    },
+    {
+      "id": "852004",
+      "coach": "D",
+      "type": "MC",
+      "idConf": "brief",
+      "name": "Motor Composite",
+      "role": "First and standard class, traction + APS",
+      "driving": false,
+      "motored": true,
+      "pantograph": false,
+      "bogies": "Bo'Bo' (motor)",
+      "seats": {
+        "first": 30,
+        "standard": 38,
+        "src": [
+          "S1"
+        ]
+      },
+      "facilities": [
+        "First class (part)",
+        "Standard class (part)",
+        "Toilet",
+        "Luggage racks",
+        "Bike storage"
+      ],
+      "facilitiesSrc": [
+        "S1",
+        "S3"
+      ],
+      "underframe": "Traction converter, auxiliary power supply (APS)"
+    },
+    {
+      "id": "852003",
+      "coach": "C",
+      "type": "MS",
+      "idConf": "brief",
+      "name": "Motor Standard",
+      "role": "Standard class, traction, emergency generator unit",
+      "driving": false,
+      "motored": true,
+      "pantograph": false,
+      "bogies": "Bo'Bo' (motor)",
+      "seats": {
+        "first": 0,
+        "standard": 88,
+        "src": [
+          "S1"
+        ]
+      },
+      "facilities": [
+        "Standard class",
+        "Two toilets",
+        "Luggage racks"
+      ],
+      "facilitiesSrc": [
+        "S1",
+        "S3"
+      ],
+      "underframe": "Traction converter, generator unit (GU) - car position inferred",
+      "gu": true
+    },
+    {
+      "id": "852002",
+      "coach": "B",
+      "type": "MS",
+      "idConf": "brief",
+      "name": "Motor Standard",
+      "role": "Standard class, café bar",
+      "driving": false,
+      "motored": true,
+      "pantograph": false,
+      "bogies": "Bo'Bo' (motor)",
+      "seats": {
+        "first": 0,
+        "standard": 88,
+        "src": [
+          "S1"
+        ]
+      },
+      "facilities": [
+        "Standard class",
+        "Café bar (preparation room for on-board retail)",
+        "Luggage racks"
+      ],
+      "facilitiesSrc": [
+        "S1",
+        "S3"
+      ],
+      "underframe": "Traction converter"
+    },
+    {
+      "id": "852001",
+      "coach": "A",
+      "type": "DPTS",
+      "idConf": "brief",
+      "name": "Driving Pantograph Trailer Standard",
+      "role": "Rear driving car (as shown), standard class",
+      "driving": true,
+      "motored": false,
+      "pantograph": true,
+      "bogies": "2' 2' (trailer)",
+      "seats": {
+        "first": 0,
+        "standard": 56,
+        "src": [
+          "S1"
+        ]
+      },
+      "facilities": [
+        "Standard class",
+        "Universally accessible toilet",
+        "Bicycle storage (count not stated)",
+        "Crew-only area"
+      ],
+      "facilitiesSrc": [
+        "S1",
+        "S3"
+      ],
+      "underframe": "Main transformer (inferred position)"
+    }
+  ],
+  "systems": [
+    {
+      "id": "brakes",
+      "name": "Brakes",
+      "short": "BRK",
+      "inBrief": true,
+      "summary": "Electro-pneumatic disc brakes blended with regenerative braking from the traction motors.",
+      "facts": [
+        {
+          "t": "Brake control: electrically actuated pneumatic brake",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Regenerative braking on motor cars; energy meter records regeneration",
+          "src": [
+            "S1",
+            "S2"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Deceleration: 1.0 m/s² service, 1.20 m/s² emergency",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Blend: regen first, friction brake tops up; friction only below ~10 km/h",
+          "src": [],
+          "conf": "inferred"
+        }
+      ],
+      "parts": [
+        "bogie",
+        "disc"
+      ],
+      "monitoring": "Brake cylinder pressure per bogie, regen vs friction share, brake test results, pad wear trend."
+    },
+    {
+      "id": "doors",
+      "name": "Passenger Doors",
+      "short": "DOR",
+      "inBrief": true,
+      "summary": "Two single-leaf pocket sliding doors per side per car, with selective door operation at short platforms.",
+      "facts": [
+        {
+          "t": "Single-leaf pocket sliding, 2 per side per car",
+          "src": [
+            "S2"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Selective door operation (SDO) from GPS train location",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Doors may close and lock up to one minute before departure",
+          "src": [
+            "S3"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "External display next to each door shows coach letter and destination",
+          "src": [
+            "S3"
+          ],
+          "conf": "confirmed"
+        }
+      ],
+      "parts": [
+        "door"
+      ],
+      "monitoring": "Closed-and-locked status, open/close cycle time, obstruction events, SDO enablement."
+    },
+    {
+      "id": "gangway",
+      "name": "Gangway Doors",
+      "short": "GWY",
+      "inBrief": true,
+      "summary": "Interior doors between saloon and vestibule/gangway, with a sealed gangway between cars.",
+      "facts": [
+        {
+          "t": "Glazed interior saloon doors (visible in the saloon photo)",
+          "src": [
+            "S7"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Automatic opening and a per-door controller",
+          "src": [],
+          "conf": "inferred"
+        }
+      ],
+      "parts": [
+        "gangway"
+      ],
+      "monitoring": "Cycle count, stuck-open/closed faults, motor current."
+    },
+    {
+      "id": "hvac",
+      "name": "Saloon HVAC",
+      "short": "HVC",
+      "inBrief": true,
+      "summary": "Roof-mounted heating/cooling units with internal ventilation fans; air-tight body limits pressure waves.",
+      "facts": [
+        {
+          "t": "Air conditioning: heater/cooler with internal ventilation fan",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Car bodies are air-tight; airtightness control interlocked with TCMS/ETCS",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Roof units sit at the car ends (roof fairings in the elevation)",
+          "src": [
+            "S7"
+          ],
+          "conf": "inferred"
+        }
+      ],
+      "parts": [
+        "hvac"
+      ],
+      "monitoring": "Saloon temperature vs set-point, supply air temperature, compressor state, CO₂ / occupancy."
+    },
+    {
+      "id": "aps",
+      "name": "APS",
+      "short": "APS",
+      "inBrief": true,
+      "longName": "Auxiliary Power Supply",
+      "summary": "Static converters fed from the traction DC link supply 400 V AC and the 110 V DC battery charger.",
+      "facts": [
+        {
+          "t": "Rated 240 kVA",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Draws from the DC stage of the traction system",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Outputs AC 400 V 3-phase and DC 110 V via battery charger",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Several APS units run in parallel for redundancy",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        }
+      ],
+      "parts": [
+        "aps"
+      ],
+      "monitoring": "Output load (kVA), 400 V bus voltage, battery voltage and charge current, converter temperature."
+    },
+    {
+      "id": "otmr",
+      "name": "OTMR",
+      "short": "OTMR",
+      "inBrief": true,
+      "longName": "On-Train Monitoring Recorder",
+      "summary": "The on-train data recorder (OTDR) and juridical recording unit (JRU) log speed, controls, brakes and doors.",
+      "facts": [
+        {
+          "t": "RGS-compliant integrated OTDR and JRU fitted",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Recorded data can be sent to wayside systems on demand",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "\"OTMR\" is the UK term; S1 calls the device OTDR",
+          "src": [
+            "S1",
+            "S8"
+          ],
+          "conf": "inferred"
+        }
+      ],
+      "parts": [
+        "otmr"
+      ],
+      "monitoring": "Recorder health, storage, last download, event markers (emergency brake, AWS, TPWS)."
+    },
+    {
+      "id": "catering",
+      "name": "Catering",
+      "short": "CAT",
+      "inBrief": true,
+      "summary": "Kitchen in the first-class driving car and a café bar / retail preparation room in standard class.",
+      "facts": [
+        {
+          "t": "Kitchen in DPTF; preparation room for on-board retail in MS",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Café bar in coach B on 5-car Azuma",
+          "src": [
+            "S3"
+          ],
+          "conf": "confirmed"
+        }
+      ],
+      "parts": [
+        "catering"
+      ],
+      "monitoring": "Fridge/chiller temperatures, boiler and oven power, galley isolation status."
+    },
+    {
+      "id": "traction",
+      "name": "Traction",
+      "short": "TRC",
+      "summary": "IGBT converter/inverters use 226 kW continuous-rated motors; the order table lists 2,712 kW electric power for the 5-car variant.",
+      "facts": [
+        {
+          "t": "IGBT converter/inverter + brake chopper",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "226 kW continuous motor rating; 2,712 kW 5-car train-level electric power in the order table",
+          "src": [
+            "S1",
+            "S4"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Figure 7 labels one traction-motor group ×4; it does not establish the total count per train",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        }
+      ],
+      "parts": [
+        "traction"
+      ],
+      "monitoring": "Tractive effort, motor current, converter temperature, wheel-slip/slide events."
+    },
+    {
+      "id": "power",
+      "name": "Pantograph & HV",
+      "short": "HV",
+      "summary": "Pantograph, vacuum circuit breaker and main transformer take 25 kV 50 Hz from the overhead line.",
+      "facts": [
+        {
+          "t": "25 kV 50 Hz AC overhead, pantograph current collection",
+          "src": [
+            "S1",
+            "S2"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "VCB switching controlled automatically for neutral sections",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Pantographs on both driving cars (DPTS/DPTF)",
+          "src": [
+            "S1",
+            "S7"
+          ],
+          "conf": "confirmed"
+        }
+      ],
+      "parts": [
+        "pantograph"
+      ],
+      "monitoring": "Line voltage, VCB state, pantograph up/down, contact force and arcing."
+    },
+    {
+      "id": "gu",
+      "name": "Generator Unit",
+      "short": "GU",
+      "summary": "Class 801 has one GU in 5–9-car formations and two in 10–12-car formations for auxiliary/emergency capability.",
+      "facts": [
+        {
+          "t": "Class 801: one GU for 5–9 cars; two GUs for 10–12 cars; not routine bi-mode traction",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "MTU 12V 1600 R80L engine: V12, 21 L, 700 kW at 1,900 rpm; 560/700 kW map notation is unexplained",
+          "src": [
+            "S1",
+            "S5",
+            "S6"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Automatic fire-fighting system (high-pressure nitrogen + water)",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Placed under coach C in this demo",
+          "src": [],
+          "conf": "inferred"
+        }
+      ],
+      "parts": [
+        "gu"
+      ],
+      "monitoring": "Engine state, fuel level, coolant temperature, urea (SCR) level, fire system readiness."
+    },
+    {
+      "id": "tcms",
+      "name": "TCMS & Data",
+      "short": "TCMS",
+      "summary": "The E-ATI Ethernet backbone links every car; on-board servers talk to wayside systems over 3G/Wi-Fi.",
+      "facts": [
+        {
+          "t": "E-ATI: Ethernet backbone with fully independent dual routing, SIL2",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Real-time status to wayside; daily timetables and seat data downloaded",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Counts passengers per car and announces less-crowded cars",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "GPS location drives PIS, SDO, seat reservation display and driver advisory",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        }
+      ],
+      "parts": [
+        "tcms"
+      ],
+      "monitoring": "Network ring health, server status, data link quality, passenger load per car."
+    },
+    {
+      "id": "safety",
+      "name": "Train Protection",
+      "short": "ATP",
+      "summary": "AWS and TPWS for legacy signalling and on-board ETCS Level 2, linked to TCMS and GSM-R.",
+      "facts": [
+        {
+          "t": "AWS / TPWS fitted; ETCS Level 2 (Hitachi, SIL4)",
+          "src": [
+            "S1",
+            "S2"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Train data shared between ETCS, TCMS and GSM-R radio",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        }
+      ],
+      "parts": [
+        "safety"
+      ],
+      "monitoring": "ETCS mode and level, intervention events, AWS/TPWS isolation status, radio link."
+    },
+    {
+      "id": "running",
+      "name": "Bogies & Running Gear",
+      "short": "BOG",
+      "summary": "Bolsterless bogies: motor bogies on MS/MC, trailer bogies under the driving cars.",
+      "facts": [
+        {
+          "t": "Bolsterless bogies designed for stability and low track damage",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Inner-frame trailer bogies on 9-car TS cars (not used in the 5-car set)",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        }
+      ],
+      "parts": [
+        "bogie"
+      ],
+      "monitoring": "Axle-box temperature, bogie vibration / ride quality, wheel-flat detection, air-spring pressure."
+    }
+  ],
+  "deviceTypes": {
+    "switch": {
+      "name": "Switch",
+      "category": "network",
+      "system": "tcms",
+      "inBrief": true,
+      "conf": "brief",
+      "desc": "E-ATI Ethernet network switch on the TCMS backbone (one per car, dual-routed).",
+      "why": "Network health: link state on both rings, packet loss.",
+      "signals": [
+        "linkA",
+        "linkB"
+      ]
+    },
+    "doorCtrl": {
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "inBrief": true,
+      "conf": "brief",
+      "desc": "Local controller for one passenger door leaf: drive motor, lock and obstruction detection.",
+      "why": "Door cycle time, obstruction events, locked status.",
+      "signals": [
+        "door",
+        "cycle"
+      ]
+    },
+    "hvacCtrl": {
+      "name": "HVAC Controller",
+      "category": "controller",
+      "system": "hvac",
+      "inBrief": true,
+      "conf": "brief",
+      "desc": "Saloon climate controller for one car: set-point, fans, compressor staging.",
+      "why": "Comfort compliance and early compressor faults.",
+      "signals": [
+        "saloonT",
+        "setT"
+      ]
+    },
+    "gangwayCtrl": {
+      "name": "Gangway Door Controller",
+      "category": "controller",
+      "system": "gangway",
+      "inBrief": true,
+      "conf": "inferred",
+      "desc": "Controller for the automatic interior gangway door at this car end.",
+      "why": "Stuck doors and motor wear.",
+      "signals": [
+        "gangway"
+      ]
+    },
+    "masterCtrl": {
+      "name": "Master Controller",
+      "category": "controller",
+      "system": "traction",
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ],
+      "desc": "Combined power/brake handle at the driving desk.",
+      "why": "Driver demand recorded by the OTMR.",
+      "signals": [
+        "notch"
+      ]
+    },
+    "doorAccess": {
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "inBrief": true,
+      "conf": "brief",
+      "desc": "Exterior \"open\" push-button beside the door, enabled by the crew when released.",
+      "why": "Use counts and button faults.",
+      "signals": [
+        "enabled"
+      ]
+    },
+    "doorEgress": {
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "inBrief": true,
+      "conf": "brief",
+      "desc": "Interior emergency door release handle (egress device) at the vestibule.",
+      "why": "Any operation is a safety event for the OTMR.",
+      "signals": [
+        "egress"
+      ]
+    },
+    "doorSensor": {
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "conf": "inferred",
+      "desc": "Proves the leaf is closed and locked; feeds the door interlock loop.",
+      "why": "Traction interlock and departure readiness.",
+      "signals": [
+        "door"
+      ]
+    },
+    "extDisplay": {
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ],
+      "desc": "Digital screen next to each external door showing coach letter, destination and next station.",
+      "why": "PIS content and display health.",
+      "signals": [
+        "pis"
+      ]
+    },
+    "hvacUnit": {
+      "name": "Roof HVAC Unit",
+      "category": "equipment",
+      "system": "hvac",
+      "conf": "inferred",
+      "desc": "Heater/cooler unit with internal ventilation fan (S1), placed at the roof end fairing.",
+      "why": "Supply air temperature and compressor state.",
+      "signals": [
+        "supplyT",
+        "comp"
+      ]
+    },
+    "tempSensor": {
+      "name": "Saloon Temperature Sensor",
+      "category": "sensor",
+      "system": "hvac",
+      "conf": "inferred",
+      "desc": "Saloon return-air temperature sensor.",
+      "why": "Passenger comfort KPI.",
+      "signals": [
+        "saloonT"
+      ]
+    },
+    "axleTemp": {
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "conf": "inferred",
+      "desc": "On-board axle-box bearing temperature probe.",
+      "why": "Hot-axle detection before a wayside detector trips.",
+      "signals": [
+        "axleT"
+      ]
+    },
+    "vibration": {
+      "name": "Bogie Vibration Sensor",
+      "category": "sensor",
+      "system": "running",
+      "conf": "inferred",
+      "desc": "Accelerometer on the bogie frame for ride quality and instability detection.",
+      "why": "Bogie instability, wheel flats, track quality.",
+      "signals": [
+        "vib"
+      ]
+    },
+    "brakePress": {
+      "name": "Brake Cylinder Pressure Sensor",
+      "category": "sensor",
+      "system": "brakes",
+      "conf": "inferred",
+      "desc": "Measures friction-brake cylinder pressure on this bogie.",
+      "why": "Dragging brakes and brake-test evidence.",
+      "signals": [
+        "bcp"
+      ]
+    },
+    "mainRes": {
+      "name": "Main Reservoir Pressure Sensor",
+      "category": "sensor",
+      "system": "brakes",
+      "conf": "inferred",
+      "desc": "Main air reservoir pressure (compressor supply).",
+      "why": "Compressor duty cycle and air leaks.",
+      "signals": [
+        "mrp"
+      ]
+    },
+    "pantograph": {
+      "name": "Pantograph",
+      "category": "equipment",
+      "system": "power",
+      "conf": "confirmed",
+      "src": [
+        "S1",
+        "S7"
+      ],
+      "desc": "Single-arm pantograph collecting 25 kV AC from the overhead contact wire.",
+      "why": "Contact force, uplift, arcing and carbon wear.",
+      "signals": [
+        "panto",
+        "lineV"
+      ]
+    },
+    "vcb": {
+      "name": "Vacuum Circuit Breaker",
+      "category": "equipment",
+      "system": "power",
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ],
+      "desc": "Main HV breaker; switched automatically through neutral sections.",
+      "why": "Trip events and operation counts.",
+      "signals": [
+        "vcb"
+      ]
+    },
+    "converter": {
+      "name": "Traction Converter",
+      "category": "equipment",
+      "system": "traction",
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ],
+      "desc": "IGBT converter/inverter + brake chopper supplying traction motors rated at 226 kW continuous.",
+      "why": "Tractive effort, temperatures, faults.",
+      "signals": [
+        "tractionKW",
+        "convT"
+      ]
+    },
+    "aps": {
+      "name": "Auxiliary Power Supply",
+      "category": "equipment",
+      "system": "aps",
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ],
+      "desc": "APS converter, 240 kVA, fed from the traction DC link; 400 V AC + 110 V DC.",
+      "why": "Hotel load and battery health.",
+      "signals": [
+        "apsKVA",
+        "batV"
+      ]
+    },
+    "otmr": {
+      "name": "OTMR (OTDR / JRU)",
+      "category": "equipment",
+      "system": "otmr",
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ],
+      "desc": "On-train data recorder and juridical recording unit.",
+      "why": "Incident evidence and remote download.",
+      "signals": [
+        "otmr"
+      ]
+    },
+    "energy": {
+      "name": "Energy Meter",
+      "category": "sensor",
+      "system": "power",
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ],
+      "desc": "EN-compliant meter recording energy consumed and regenerated.",
+      "why": "Energy KPIs, regen efficiency.",
+      "signals": [
+        "kwhIn",
+        "kwhRegen"
+      ]
+    },
+    "gu": {
+      "name": "Generator Unit (MTU 12V1600)",
+      "category": "equipment",
+      "system": "gu",
+      "conf": "confirmed",
+      "src": [
+        "S1",
+        "S2",
+        "S5"
+      ],
+      "desc": "Underfloor V12 diesel generator pack with SCR; emergency traction and hotel power only.",
+      "why": "Standby readiness, fuel and urea levels.",
+      "signals": [
+        "guState",
+        "fuel"
+      ]
+    },
+    "gps": {
+      "name": "GPS / Comms Antenna",
+      "category": "network",
+      "system": "tcms",
+      "conf": "inferred",
+      "desc": "Roof antenna for GPS location and 3G/Wi-Fi wayside data link (functions confirmed in S1, location inferred).",
+      "why": "Position feed and data link quality.",
+      "signals": [
+        "gpsFix",
+        "rssi"
+      ]
+    },
+    "etcs": {
+      "name": "ETCS / AWS / TPWS Antennas",
+      "category": "equipment",
+      "system": "safety",
+      "conf": "inferred",
+      "desc": "Under-cab balise antenna and AWS/TPWS receivers (fitment confirmed in S1, position inferred).",
+      "why": "Interventions and isolation status.",
+      "signals": [
+        "etcs"
+      ]
+    },
+    "kitchen": {
+      "name": "Catering Galley Controller",
+      "category": "controller",
+      "system": "catering",
+      "conf": "inferred",
+      "desc": "Power and temperature control for kitchen / café bar equipment.",
+      "why": "Chiller temperatures, galley isolation.",
+      "signals": [
+        "chillT"
+      ]
+    },
+    "paxCount": {
+      "name": "Passenger Counter",
+      "category": "sensor",
+      "system": "tcms",
+      "conf": "inferred",
+      "desc": "Door-mounted passenger counting sensor (counting function confirmed in S1, method inferred).",
+      "why": "Load per car for crowding announcements.",
+      "signals": [
+        "load"
+      ]
+    }
+  },
+  "categories": {
+    "network": {
+      "label": "Network",
+      "hint": "TCMS / E-ATI communication"
+    },
+    "controller": {
+      "label": "Controllers",
+      "hint": "Local control units"
+    },
+    "access": {
+      "label": "Door devices",
+      "hint": "Passenger door access and egress"
+    },
+    "sensor": {
+      "label": "Sensors",
+      "hint": "Measured signals for monitoring"
+    },
+    "equipment": {
+      "label": "Major equipment",
+      "hint": "Converters, recorders, roof and underframe equipment"
+    }
+  },
+  "devices": [
+    {
+      "id": "852005-switch",
+      "type": "switch",
+      "name": "Switch",
+      "category": "network",
+      "system": "tcms",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Switch · Coach E",
+      "pos": {
+        "x": 9.6,
+        "y": 2.95,
+        "z": 1.05,
+        "zone": "interior"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852005-hvacCtrl",
+      "type": "hvacCtrl",
+      "name": "HVAC Controller",
+      "category": "controller",
+      "system": "hvac",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "HVAC Controller · Coach E",
+      "pos": {
+        "x": 14.675,
+        "y": 3.22,
+        "z": 0,
+        "zone": "interior"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852005-tempSensor",
+      "type": "tempSensor",
+      "name": "Saloon Temperature Sensor",
+      "category": "sensor",
+      "system": "hvac",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Saloon Temperature Sensor · Coach E",
+      "pos": {
+        "x": 11.175,
+        "y": 2.55,
+        "z": 1.25,
+        "zone": "interior"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-hvacUnit",
+      "type": "hvacUnit",
+      "name": "Roof HVAC Unit",
+      "category": "equipment",
+      "system": "hvac",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Roof HVAC Unit · Coach E",
+      "pos": {
+        "x": 12,
+        "y": 3.85,
+        "z": 0,
+        "zone": "roof"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-gangwayCtrl",
+      "type": "gangwayCtrl",
+      "name": "Gangway Door Controller",
+      "category": "controller",
+      "system": "gangway",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Gangway Door Controller · Coach E",
+      "pos": {
+        "x": 24.85,
+        "y": 3.15,
+        "z": 0,
+        "zone": "interior"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-doorCtrl-1R",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Controller 1R · Coach E",
+      "pos": {
+        "x": 7.85,
+        "y": 2.95,
+        "z": 1.1560000000000001,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852005-doorAccess-1R",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Access Device 1R · Coach E",
+      "pos": {
+        "x": 8.57,
+        "y": 1.55,
+        "z": 1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852005-doorEgress-1R",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Egress Device 1R · Coach E",
+      "pos": {
+        "x": 7.17,
+        "y": 1.75,
+        "z": 1.2648000000000001,
+        "zone": "interior",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852005-doorSensor-1R",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Closed & Locked Sensor 1R · Coach E",
+      "pos": {
+        "x": 7.85,
+        "y": 2.55,
+        "z": 1.36,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-extDisplay-1R",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "External Door Display 1R · Coach E",
+      "pos": {
+        "x": 7.069999999999999,
+        "y": 2.38,
+        "z": 1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852005-doorCtrl-1L",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Controller 1L · Coach E",
+      "pos": {
+        "x": 7.85,
+        "y": 2.95,
+        "z": -1.1560000000000001,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852005-doorAccess-1L",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Access Device 1L · Coach E",
+      "pos": {
+        "x": 8.57,
+        "y": 1.55,
+        "z": -1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852005-doorEgress-1L",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Egress Device 1L · Coach E",
+      "pos": {
+        "x": 7.17,
+        "y": 1.75,
+        "z": -1.2648000000000001,
+        "zone": "interior",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852005-doorSensor-1L",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Closed & Locked Sensor 1L · Coach E",
+      "pos": {
+        "x": 7.85,
+        "y": 2.55,
+        "z": -1.36,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-extDisplay-1L",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "External Door Display 1L · Coach E",
+      "pos": {
+        "x": 7.069999999999999,
+        "y": 2.38,
+        "z": -1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852005-paxCount-1",
+      "type": "paxCount",
+      "name": "Passenger Counter",
+      "category": "sensor",
+      "system": "tcms",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Passenger Counter 1 · Coach E",
+      "pos": {
+        "x": 7.85,
+        "y": 2.7,
+        "z": -1.2512,
+        "zone": "interior",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-doorCtrl-2R",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Controller 2R · Coach E",
+      "pos": {
+        "x": 22.2,
+        "y": 2.95,
+        "z": 1.1560000000000001,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852005-doorAccess-2R",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Access Device 2R · Coach E",
+      "pos": {
+        "x": 22.919999999999998,
+        "y": 1.55,
+        "z": 1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852005-doorEgress-2R",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Egress Device 2R · Coach E",
+      "pos": {
+        "x": 21.52,
+        "y": 1.75,
+        "z": 1.2648000000000001,
+        "zone": "interior",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852005-doorSensor-2R",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Closed & Locked Sensor 2R · Coach E",
+      "pos": {
+        "x": 22.2,
+        "y": 2.55,
+        "z": 1.36,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-extDisplay-2R",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "External Door Display 2R · Coach E",
+      "pos": {
+        "x": 21.419999999999998,
+        "y": 2.38,
+        "z": 1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852005-doorCtrl-2L",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Controller 2L · Coach E",
+      "pos": {
+        "x": 22.2,
+        "y": 2.95,
+        "z": -1.1560000000000001,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852005-doorAccess-2L",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Access Device 2L · Coach E",
+      "pos": {
+        "x": 22.919999999999998,
+        "y": 1.55,
+        "z": -1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852005-doorEgress-2L",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Egress Device 2L · Coach E",
+      "pos": {
+        "x": 21.52,
+        "y": 1.75,
+        "z": -1.2648000000000001,
+        "zone": "interior",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852005-doorSensor-2L",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Door Closed & Locked Sensor 2L · Coach E",
+      "pos": {
+        "x": 22.2,
+        "y": 2.55,
+        "z": -1.36,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-extDisplay-2L",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "External Door Display 2L · Coach E",
+      "pos": {
+        "x": 21.419999999999998,
+        "y": 2.38,
+        "z": -1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852005-paxCount-2",
+      "type": "paxCount",
+      "name": "Passenger Counter",
+      "category": "sensor",
+      "system": "tcms",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Passenger Counter 2 · Coach E",
+      "pos": {
+        "x": 22.2,
+        "y": 2.7,
+        "z": -1.2512,
+        "zone": "interior",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-brakePress-B1",
+      "type": "brakePress",
+      "name": "Brake Cylinder Pressure Sensor",
+      "category": "sensor",
+      "system": "brakes",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Brake Cylinder Pressure Sensor B1 · Coach E",
+      "pos": {
+        "x": 4.4,
+        "y": 0.45,
+        "z": 0.85,
+        "zone": "bogie",
+        "bogie": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-vibration-B1",
+      "type": "vibration",
+      "name": "Bogie Vibration Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Bogie Vibration Sensor B1 · Coach E",
+      "pos": {
+        "x": 5.2,
+        "y": 0.66,
+        "z": 1.08,
+        "zone": "bogie",
+        "bogie": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-axleTemp-B1-A1",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Axle-box Temperature Sensor B1-A1 · Coach E",
+      "pos": {
+        "x": 3.5500000000000003,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 0,
+        "axle": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-axleTemp-B1-A2",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Axle-box Temperature Sensor B1-A2 · Coach E",
+      "pos": {
+        "x": 6.25,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 0,
+        "axle": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-brakePress-B2",
+      "type": "brakePress",
+      "name": "Brake Cylinder Pressure Sensor",
+      "category": "sensor",
+      "system": "brakes",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Brake Cylinder Pressure Sensor B2 · Coach E",
+      "pos": {
+        "x": 20.3,
+        "y": 0.45,
+        "z": 0.85,
+        "zone": "bogie",
+        "bogie": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-vibration-B2",
+      "type": "vibration",
+      "name": "Bogie Vibration Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Bogie Vibration Sensor B2 · Coach E",
+      "pos": {
+        "x": 21.1,
+        "y": 0.66,
+        "z": 1.08,
+        "zone": "bogie",
+        "bogie": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-axleTemp-B2-A1",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Axle-box Temperature Sensor B2-A1 · Coach E",
+      "pos": {
+        "x": 19.45,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 1,
+        "axle": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-axleTemp-B2-A2",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Axle-box Temperature Sensor B2-A2 · Coach E",
+      "pos": {
+        "x": 22.150000000000002,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 1,
+        "axle": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-masterCtrl",
+      "type": "masterCtrl",
+      "name": "Master Controller",
+      "category": "controller",
+      "system": "traction",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Master Controller · Coach E",
+      "pos": {
+        "x": 3.2,
+        "y": 2.2,
+        "z": -0.35,
+        "zone": "cab"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "852005-otmr",
+      "type": "otmr",
+      "name": "OTMR (OTDR / JRU)",
+      "category": "equipment",
+      "system": "otmr",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "OTMR (OTDR / JRU) · Coach E",
+      "pos": {
+        "x": 5.4,
+        "y": 1.9,
+        "z": 0.6,
+        "zone": "cab"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "852005-etcs",
+      "type": "etcs",
+      "name": "ETCS / AWS / TPWS Antennas",
+      "category": "equipment",
+      "system": "safety",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "ETCS / AWS / TPWS Antennas · Coach E",
+      "pos": {
+        "x": 2.9,
+        "y": 0.35,
+        "z": 0,
+        "zone": "underframe"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-gps",
+      "type": "gps",
+      "name": "GPS / Comms Antenna",
+      "category": "network",
+      "system": "tcms",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "GPS / Comms Antenna · Coach E",
+      "pos": {
+        "x": 7,
+        "y": 3.72,
+        "z": 0,
+        "zone": "roof"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-pantograph",
+      "type": "pantograph",
+      "name": "Pantograph",
+      "category": "equipment",
+      "system": "power",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Pantograph · Coach E",
+      "pos": {
+        "x": 23,
+        "y": 4.4,
+        "z": 0,
+        "zone": "roof"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1",
+        "S7"
+      ]
+    },
+    {
+      "id": "852005-vcb",
+      "type": "vcb",
+      "name": "Vacuum Circuit Breaker",
+      "category": "equipment",
+      "system": "power",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Vacuum Circuit Breaker · Coach E",
+      "pos": {
+        "x": 20.8,
+        "y": 3.8,
+        "z": 0.3,
+        "zone": "roof"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "852005-energy",
+      "type": "energy",
+      "name": "Energy Meter",
+      "category": "sensor",
+      "system": "power",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Energy Meter · Coach E",
+      "pos": {
+        "x": 19.4,
+        "y": 3.78,
+        "z": -0.3,
+        "zone": "roof"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "852005-mainRes",
+      "type": "mainRes",
+      "name": "Main Reservoir Pressure Sensor",
+      "category": "sensor",
+      "system": "brakes",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Main Reservoir Pressure Sensor · Coach E",
+      "pos": {
+        "x": 12.675,
+        "y": 0.7,
+        "z": 1.2,
+        "zone": "underframe"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852005-kitchen",
+      "type": "kitchen",
+      "name": "Catering Galley Controller",
+      "category": "controller",
+      "system": "catering",
+      "vehicle": "852005",
+      "coach": "E",
+      "label": "Catering Galley Controller · Coach E",
+      "pos": {
+        "x": 19.6,
+        "y": 2.45,
+        "z": 1.2,
+        "zone": "interior"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-switch",
+      "type": "switch",
+      "name": "Switch",
+      "category": "network",
+      "system": "tcms",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Switch · Coach D",
+      "pos": {
+        "x": 3.9,
+        "y": 2.95,
+        "z": 1.05,
+        "zone": "interior"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852004-hvacCtrl",
+      "type": "hvacCtrl",
+      "name": "HVAC Controller",
+      "category": "controller",
+      "system": "hvac",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "HVAC Controller · Coach D",
+      "pos": {
+        "x": 14.5,
+        "y": 3.22,
+        "z": 0,
+        "zone": "interior"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852004-tempSensor",
+      "type": "tempSensor",
+      "name": "Saloon Temperature Sensor",
+      "category": "sensor",
+      "system": "hvac",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Saloon Temperature Sensor · Coach D",
+      "pos": {
+        "x": 11,
+        "y": 2.55,
+        "z": 1.25,
+        "zone": "interior"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-hvacUnit",
+      "type": "hvacUnit",
+      "name": "Roof HVAC Unit",
+      "category": "equipment",
+      "system": "hvac",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Roof HVAC Unit · Coach D",
+      "pos": {
+        "x": 2.4,
+        "y": 3.85,
+        "z": 0,
+        "zone": "roof"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-hvacUnit-2",
+      "type": "hvacUnit",
+      "name": "Roof HVAC Unit",
+      "category": "equipment",
+      "system": "hvac",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Roof HVAC Unit 2 · Coach D",
+      "pos": {
+        "x": 22.6,
+        "y": 3.85,
+        "z": 0,
+        "zone": "roof"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-gangwayCtrl",
+      "type": "gangwayCtrl",
+      "name": "Gangway Door Controller",
+      "category": "controller",
+      "system": "gangway",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Gangway Door Controller · Coach D",
+      "pos": {
+        "x": 0.5,
+        "y": 3.15,
+        "z": 0,
+        "zone": "interior"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-doorCtrl-1R",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Controller 1R · Coach D",
+      "pos": {
+        "x": 2.3,
+        "y": 2.95,
+        "z": 1.1560000000000001,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852004-doorAccess-1R",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Access Device 1R · Coach D",
+      "pos": {
+        "x": 3.0199999999999996,
+        "y": 1.55,
+        "z": 1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852004-doorEgress-1R",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Egress Device 1R · Coach D",
+      "pos": {
+        "x": 1.6199999999999997,
+        "y": 1.75,
+        "z": 1.2648000000000001,
+        "zone": "interior",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852004-doorSensor-1R",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Closed & Locked Sensor 1R · Coach D",
+      "pos": {
+        "x": 2.3,
+        "y": 2.55,
+        "z": 1.36,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-extDisplay-1R",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "External Door Display 1R · Coach D",
+      "pos": {
+        "x": 1.5199999999999998,
+        "y": 2.38,
+        "z": 1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852004-doorCtrl-1L",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Controller 1L · Coach D",
+      "pos": {
+        "x": 2.3,
+        "y": 2.95,
+        "z": -1.1560000000000001,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852004-doorAccess-1L",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Access Device 1L · Coach D",
+      "pos": {
+        "x": 3.0199999999999996,
+        "y": 1.55,
+        "z": -1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852004-doorEgress-1L",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Egress Device 1L · Coach D",
+      "pos": {
+        "x": 1.6199999999999997,
+        "y": 1.75,
+        "z": -1.2648000000000001,
+        "zone": "interior",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852004-doorSensor-1L",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Closed & Locked Sensor 1L · Coach D",
+      "pos": {
+        "x": 2.3,
+        "y": 2.55,
+        "z": -1.36,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-extDisplay-1L",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "External Door Display 1L · Coach D",
+      "pos": {
+        "x": 1.5199999999999998,
+        "y": 2.38,
+        "z": -1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852004-paxCount-1",
+      "type": "paxCount",
+      "name": "Passenger Counter",
+      "category": "sensor",
+      "system": "tcms",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Passenger Counter 1 · Coach D",
+      "pos": {
+        "x": 2.3,
+        "y": 2.7,
+        "z": -1.2512,
+        "zone": "interior",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-doorCtrl-2R",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Controller 2R · Coach D",
+      "pos": {
+        "x": 22.7,
+        "y": 2.95,
+        "z": 1.1560000000000001,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852004-doorAccess-2R",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Access Device 2R · Coach D",
+      "pos": {
+        "x": 23.419999999999998,
+        "y": 1.55,
+        "z": 1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852004-doorEgress-2R",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Egress Device 2R · Coach D",
+      "pos": {
+        "x": 22.02,
+        "y": 1.75,
+        "z": 1.2648000000000001,
+        "zone": "interior",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852004-doorSensor-2R",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Closed & Locked Sensor 2R · Coach D",
+      "pos": {
+        "x": 22.7,
+        "y": 2.55,
+        "z": 1.36,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-extDisplay-2R",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "External Door Display 2R · Coach D",
+      "pos": {
+        "x": 21.919999999999998,
+        "y": 2.38,
+        "z": 1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852004-doorCtrl-2L",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Controller 2L · Coach D",
+      "pos": {
+        "x": 22.7,
+        "y": 2.95,
+        "z": -1.1560000000000001,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852004-doorAccess-2L",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Access Device 2L · Coach D",
+      "pos": {
+        "x": 23.419999999999998,
+        "y": 1.55,
+        "z": -1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852004-doorEgress-2L",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Egress Device 2L · Coach D",
+      "pos": {
+        "x": 22.02,
+        "y": 1.75,
+        "z": -1.2648000000000001,
+        "zone": "interior",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852004-doorSensor-2L",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Door Closed & Locked Sensor 2L · Coach D",
+      "pos": {
+        "x": 22.7,
+        "y": 2.55,
+        "z": -1.36,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-extDisplay-2L",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "External Door Display 2L · Coach D",
+      "pos": {
+        "x": 21.919999999999998,
+        "y": 2.38,
+        "z": -1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852004-paxCount-2",
+      "type": "paxCount",
+      "name": "Passenger Counter",
+      "category": "sensor",
+      "system": "tcms",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Passenger Counter 2 · Coach D",
+      "pos": {
+        "x": 22.7,
+        "y": 2.7,
+        "z": -1.2512,
+        "zone": "interior",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-brakePress-B1",
+      "type": "brakePress",
+      "name": "Brake Cylinder Pressure Sensor",
+      "category": "sensor",
+      "system": "brakes",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Brake Cylinder Pressure Sensor B1 · Coach D",
+      "pos": {
+        "x": 4,
+        "y": 0.45,
+        "z": 0.85,
+        "zone": "bogie",
+        "bogie": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-vibration-B1",
+      "type": "vibration",
+      "name": "Bogie Vibration Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Bogie Vibration Sensor B1 · Coach D",
+      "pos": {
+        "x": 4.8,
+        "y": 0.66,
+        "z": 1.08,
+        "zone": "bogie",
+        "bogie": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-axleTemp-B1-A1",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Axle-box Temperature Sensor B1-A1 · Coach D",
+      "pos": {
+        "x": 3.15,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 0,
+        "axle": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-axleTemp-B1-A2",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Axle-box Temperature Sensor B1-A2 · Coach D",
+      "pos": {
+        "x": 5.85,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 0,
+        "axle": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-brakePress-B2",
+      "type": "brakePress",
+      "name": "Brake Cylinder Pressure Sensor",
+      "category": "sensor",
+      "system": "brakes",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Brake Cylinder Pressure Sensor B2 · Coach D",
+      "pos": {
+        "x": 20,
+        "y": 0.45,
+        "z": 0.85,
+        "zone": "bogie",
+        "bogie": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-vibration-B2",
+      "type": "vibration",
+      "name": "Bogie Vibration Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Bogie Vibration Sensor B2 · Coach D",
+      "pos": {
+        "x": 20.8,
+        "y": 0.66,
+        "z": 1.08,
+        "zone": "bogie",
+        "bogie": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-axleTemp-B2-A1",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Axle-box Temperature Sensor B2-A1 · Coach D",
+      "pos": {
+        "x": 19.15,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 1,
+        "axle": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-axleTemp-B2-A2",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Axle-box Temperature Sensor B2-A2 · Coach D",
+      "pos": {
+        "x": 21.85,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 1,
+        "axle": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852004-converter",
+      "type": "converter",
+      "name": "Traction Converter",
+      "category": "equipment",
+      "system": "traction",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Traction Converter · Coach D",
+      "pos": {
+        "x": 9,
+        "y": 0.7,
+        "z": 1.2,
+        "zone": "underframe"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "852004-aps",
+      "type": "aps",
+      "name": "Auxiliary Power Supply",
+      "category": "equipment",
+      "system": "aps",
+      "vehicle": "852004",
+      "coach": "D",
+      "label": "Auxiliary Power Supply · Coach D",
+      "pos": {
+        "x": 16.5,
+        "y": 0.7,
+        "z": 1.2,
+        "zone": "underframe"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "852003-switch",
+      "type": "switch",
+      "name": "Switch",
+      "category": "network",
+      "system": "tcms",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Switch · Coach C",
+      "pos": {
+        "x": 3.9,
+        "y": 2.95,
+        "z": 1.05,
+        "zone": "interior"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852003-hvacCtrl",
+      "type": "hvacCtrl",
+      "name": "HVAC Controller",
+      "category": "controller",
+      "system": "hvac",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "HVAC Controller · Coach C",
+      "pos": {
+        "x": 14.5,
+        "y": 3.22,
+        "z": 0,
+        "zone": "interior"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852003-tempSensor",
+      "type": "tempSensor",
+      "name": "Saloon Temperature Sensor",
+      "category": "sensor",
+      "system": "hvac",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Saloon Temperature Sensor · Coach C",
+      "pos": {
+        "x": 11,
+        "y": 2.55,
+        "z": 1.25,
+        "zone": "interior"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-hvacUnit",
+      "type": "hvacUnit",
+      "name": "Roof HVAC Unit",
+      "category": "equipment",
+      "system": "hvac",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Roof HVAC Unit · Coach C",
+      "pos": {
+        "x": 2.4,
+        "y": 3.85,
+        "z": 0,
+        "zone": "roof"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-hvacUnit-2",
+      "type": "hvacUnit",
+      "name": "Roof HVAC Unit",
+      "category": "equipment",
+      "system": "hvac",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Roof HVAC Unit 2 · Coach C",
+      "pos": {
+        "x": 22.6,
+        "y": 3.85,
+        "z": 0,
+        "zone": "roof"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-gangwayCtrl",
+      "type": "gangwayCtrl",
+      "name": "Gangway Door Controller",
+      "category": "controller",
+      "system": "gangway",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Gangway Door Controller · Coach C",
+      "pos": {
+        "x": 0.5,
+        "y": 3.15,
+        "z": 0,
+        "zone": "interior"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-doorCtrl-1R",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Controller 1R · Coach C",
+      "pos": {
+        "x": 2.3,
+        "y": 2.95,
+        "z": 1.1560000000000001,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852003-doorAccess-1R",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Access Device 1R · Coach C",
+      "pos": {
+        "x": 3.0199999999999996,
+        "y": 1.55,
+        "z": 1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852003-doorEgress-1R",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Egress Device 1R · Coach C",
+      "pos": {
+        "x": 1.6199999999999997,
+        "y": 1.75,
+        "z": 1.2648000000000001,
+        "zone": "interior",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852003-doorSensor-1R",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Closed & Locked Sensor 1R · Coach C",
+      "pos": {
+        "x": 2.3,
+        "y": 2.55,
+        "z": 1.36,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-extDisplay-1R",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "External Door Display 1R · Coach C",
+      "pos": {
+        "x": 1.5199999999999998,
+        "y": 2.38,
+        "z": 1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852003-doorCtrl-1L",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Controller 1L · Coach C",
+      "pos": {
+        "x": 2.3,
+        "y": 2.95,
+        "z": -1.1560000000000001,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852003-doorAccess-1L",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Access Device 1L · Coach C",
+      "pos": {
+        "x": 3.0199999999999996,
+        "y": 1.55,
+        "z": -1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852003-doorEgress-1L",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Egress Device 1L · Coach C",
+      "pos": {
+        "x": 1.6199999999999997,
+        "y": 1.75,
+        "z": -1.2648000000000001,
+        "zone": "interior",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852003-doorSensor-1L",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Closed & Locked Sensor 1L · Coach C",
+      "pos": {
+        "x": 2.3,
+        "y": 2.55,
+        "z": -1.36,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-extDisplay-1L",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "External Door Display 1L · Coach C",
+      "pos": {
+        "x": 1.5199999999999998,
+        "y": 2.38,
+        "z": -1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852003-paxCount-1",
+      "type": "paxCount",
+      "name": "Passenger Counter",
+      "category": "sensor",
+      "system": "tcms",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Passenger Counter 1 · Coach C",
+      "pos": {
+        "x": 2.3,
+        "y": 2.7,
+        "z": -1.2512,
+        "zone": "interior",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-doorCtrl-2R",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Controller 2R · Coach C",
+      "pos": {
+        "x": 22.7,
+        "y": 2.95,
+        "z": 1.1560000000000001,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852003-doorAccess-2R",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Access Device 2R · Coach C",
+      "pos": {
+        "x": 23.419999999999998,
+        "y": 1.55,
+        "z": 1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852003-doorEgress-2R",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Egress Device 2R · Coach C",
+      "pos": {
+        "x": 22.02,
+        "y": 1.75,
+        "z": 1.2648000000000001,
+        "zone": "interior",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852003-doorSensor-2R",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Closed & Locked Sensor 2R · Coach C",
+      "pos": {
+        "x": 22.7,
+        "y": 2.55,
+        "z": 1.36,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-extDisplay-2R",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "External Door Display 2R · Coach C",
+      "pos": {
+        "x": 21.919999999999998,
+        "y": 2.38,
+        "z": 1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852003-doorCtrl-2L",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Controller 2L · Coach C",
+      "pos": {
+        "x": 22.7,
+        "y": 2.95,
+        "z": -1.1560000000000001,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852003-doorAccess-2L",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Access Device 2L · Coach C",
+      "pos": {
+        "x": 23.419999999999998,
+        "y": 1.55,
+        "z": -1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852003-doorEgress-2L",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Egress Device 2L · Coach C",
+      "pos": {
+        "x": 22.02,
+        "y": 1.75,
+        "z": -1.2648000000000001,
+        "zone": "interior",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852003-doorSensor-2L",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Door Closed & Locked Sensor 2L · Coach C",
+      "pos": {
+        "x": 22.7,
+        "y": 2.55,
+        "z": -1.36,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-extDisplay-2L",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "External Door Display 2L · Coach C",
+      "pos": {
+        "x": 21.919999999999998,
+        "y": 2.38,
+        "z": -1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852003-paxCount-2",
+      "type": "paxCount",
+      "name": "Passenger Counter",
+      "category": "sensor",
+      "system": "tcms",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Passenger Counter 2 · Coach C",
+      "pos": {
+        "x": 22.7,
+        "y": 2.7,
+        "z": -1.2512,
+        "zone": "interior",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-brakePress-B1",
+      "type": "brakePress",
+      "name": "Brake Cylinder Pressure Sensor",
+      "category": "sensor",
+      "system": "brakes",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Brake Cylinder Pressure Sensor B1 · Coach C",
+      "pos": {
+        "x": 4,
+        "y": 0.45,
+        "z": 0.85,
+        "zone": "bogie",
+        "bogie": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-vibration-B1",
+      "type": "vibration",
+      "name": "Bogie Vibration Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Bogie Vibration Sensor B1 · Coach C",
+      "pos": {
+        "x": 4.8,
+        "y": 0.66,
+        "z": 1.08,
+        "zone": "bogie",
+        "bogie": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-axleTemp-B1-A1",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Axle-box Temperature Sensor B1-A1 · Coach C",
+      "pos": {
+        "x": 3.15,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 0,
+        "axle": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-axleTemp-B1-A2",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Axle-box Temperature Sensor B1-A2 · Coach C",
+      "pos": {
+        "x": 5.85,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 0,
+        "axle": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-brakePress-B2",
+      "type": "brakePress",
+      "name": "Brake Cylinder Pressure Sensor",
+      "category": "sensor",
+      "system": "brakes",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Brake Cylinder Pressure Sensor B2 · Coach C",
+      "pos": {
+        "x": 20,
+        "y": 0.45,
+        "z": 0.85,
+        "zone": "bogie",
+        "bogie": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-vibration-B2",
+      "type": "vibration",
+      "name": "Bogie Vibration Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Bogie Vibration Sensor B2 · Coach C",
+      "pos": {
+        "x": 20.8,
+        "y": 0.66,
+        "z": 1.08,
+        "zone": "bogie",
+        "bogie": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-axleTemp-B2-A1",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Axle-box Temperature Sensor B2-A1 · Coach C",
+      "pos": {
+        "x": 19.15,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 1,
+        "axle": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-axleTemp-B2-A2",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Axle-box Temperature Sensor B2-A2 · Coach C",
+      "pos": {
+        "x": 21.85,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 1,
+        "axle": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852003-converter",
+      "type": "converter",
+      "name": "Traction Converter",
+      "category": "equipment",
+      "system": "traction",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Traction Converter · Coach C",
+      "pos": {
+        "x": 9,
+        "y": 0.7,
+        "z": 1.2,
+        "zone": "underframe"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "852003-gu",
+      "type": "gu",
+      "name": "Generator Unit (MTU 12V1600)",
+      "category": "equipment",
+      "system": "gu",
+      "vehicle": "852003",
+      "coach": "C",
+      "label": "Generator Unit (MTU 12V1600) · Coach C",
+      "pos": {
+        "x": 16,
+        "y": 0.65,
+        "z": 1.2,
+        "zone": "underframe"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1",
+        "S2",
+        "S5"
+      ]
+    },
+    {
+      "id": "852002-switch",
+      "type": "switch",
+      "name": "Switch",
+      "category": "network",
+      "system": "tcms",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Switch · Coach B",
+      "pos": {
+        "x": 3.9,
+        "y": 2.95,
+        "z": 1.05,
+        "zone": "interior"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852002-hvacCtrl",
+      "type": "hvacCtrl",
+      "name": "HVAC Controller",
+      "category": "controller",
+      "system": "hvac",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "HVAC Controller · Coach B",
+      "pos": {
+        "x": 14.5,
+        "y": 3.22,
+        "z": 0,
+        "zone": "interior"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852002-tempSensor",
+      "type": "tempSensor",
+      "name": "Saloon Temperature Sensor",
+      "category": "sensor",
+      "system": "hvac",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Saloon Temperature Sensor · Coach B",
+      "pos": {
+        "x": 11,
+        "y": 2.55,
+        "z": 1.25,
+        "zone": "interior"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-hvacUnit",
+      "type": "hvacUnit",
+      "name": "Roof HVAC Unit",
+      "category": "equipment",
+      "system": "hvac",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Roof HVAC Unit · Coach B",
+      "pos": {
+        "x": 2.4,
+        "y": 3.85,
+        "z": 0,
+        "zone": "roof"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-hvacUnit-2",
+      "type": "hvacUnit",
+      "name": "Roof HVAC Unit",
+      "category": "equipment",
+      "system": "hvac",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Roof HVAC Unit 2 · Coach B",
+      "pos": {
+        "x": 22.6,
+        "y": 3.85,
+        "z": 0,
+        "zone": "roof"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-gangwayCtrl",
+      "type": "gangwayCtrl",
+      "name": "Gangway Door Controller",
+      "category": "controller",
+      "system": "gangway",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Gangway Door Controller · Coach B",
+      "pos": {
+        "x": 0.5,
+        "y": 3.15,
+        "z": 0,
+        "zone": "interior"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-doorCtrl-1R",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Controller 1R · Coach B",
+      "pos": {
+        "x": 2.3,
+        "y": 2.95,
+        "z": 1.1560000000000001,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852002-doorAccess-1R",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Access Device 1R · Coach B",
+      "pos": {
+        "x": 3.0199999999999996,
+        "y": 1.55,
+        "z": 1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852002-doorEgress-1R",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Egress Device 1R · Coach B",
+      "pos": {
+        "x": 1.6199999999999997,
+        "y": 1.75,
+        "z": 1.2648000000000001,
+        "zone": "interior",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852002-doorSensor-1R",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Closed & Locked Sensor 1R · Coach B",
+      "pos": {
+        "x": 2.3,
+        "y": 2.55,
+        "z": 1.36,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-extDisplay-1R",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "External Door Display 1R · Coach B",
+      "pos": {
+        "x": 1.5199999999999998,
+        "y": 2.38,
+        "z": 1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852002-doorCtrl-1L",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Controller 1L · Coach B",
+      "pos": {
+        "x": 2.3,
+        "y": 2.95,
+        "z": -1.1560000000000001,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852002-doorAccess-1L",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Access Device 1L · Coach B",
+      "pos": {
+        "x": 3.0199999999999996,
+        "y": 1.55,
+        "z": -1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852002-doorEgress-1L",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Egress Device 1L · Coach B",
+      "pos": {
+        "x": 1.6199999999999997,
+        "y": 1.75,
+        "z": -1.2648000000000001,
+        "zone": "interior",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852002-doorSensor-1L",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Closed & Locked Sensor 1L · Coach B",
+      "pos": {
+        "x": 2.3,
+        "y": 2.55,
+        "z": -1.36,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-extDisplay-1L",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "External Door Display 1L · Coach B",
+      "pos": {
+        "x": 1.5199999999999998,
+        "y": 2.38,
+        "z": -1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852002-paxCount-1",
+      "type": "paxCount",
+      "name": "Passenger Counter",
+      "category": "sensor",
+      "system": "tcms",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Passenger Counter 1 · Coach B",
+      "pos": {
+        "x": 2.3,
+        "y": 2.7,
+        "z": -1.2512,
+        "zone": "interior",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-doorCtrl-2R",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Controller 2R · Coach B",
+      "pos": {
+        "x": 22.7,
+        "y": 2.95,
+        "z": 1.1560000000000001,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852002-doorAccess-2R",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Access Device 2R · Coach B",
+      "pos": {
+        "x": 23.419999999999998,
+        "y": 1.55,
+        "z": 1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852002-doorEgress-2R",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Egress Device 2R · Coach B",
+      "pos": {
+        "x": 22.02,
+        "y": 1.75,
+        "z": 1.2648000000000001,
+        "zone": "interior",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852002-doorSensor-2R",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Closed & Locked Sensor 2R · Coach B",
+      "pos": {
+        "x": 22.7,
+        "y": 2.55,
+        "z": 1.36,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-extDisplay-2R",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "External Door Display 2R · Coach B",
+      "pos": {
+        "x": 21.919999999999998,
+        "y": 2.38,
+        "z": 1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852002-doorCtrl-2L",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Controller 2L · Coach B",
+      "pos": {
+        "x": 22.7,
+        "y": 2.95,
+        "z": -1.1560000000000001,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852002-doorAccess-2L",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Access Device 2L · Coach B",
+      "pos": {
+        "x": 23.419999999999998,
+        "y": 1.55,
+        "z": -1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852002-doorEgress-2L",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Egress Device 2L · Coach B",
+      "pos": {
+        "x": 22.02,
+        "y": 1.75,
+        "z": -1.2648000000000001,
+        "zone": "interior",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852002-doorSensor-2L",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Door Closed & Locked Sensor 2L · Coach B",
+      "pos": {
+        "x": 22.7,
+        "y": 2.55,
+        "z": -1.36,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-extDisplay-2L",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "External Door Display 2L · Coach B",
+      "pos": {
+        "x": 21.919999999999998,
+        "y": 2.38,
+        "z": -1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852002-paxCount-2",
+      "type": "paxCount",
+      "name": "Passenger Counter",
+      "category": "sensor",
+      "system": "tcms",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Passenger Counter 2 · Coach B",
+      "pos": {
+        "x": 22.7,
+        "y": 2.7,
+        "z": -1.2512,
+        "zone": "interior",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-brakePress-B1",
+      "type": "brakePress",
+      "name": "Brake Cylinder Pressure Sensor",
+      "category": "sensor",
+      "system": "brakes",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Brake Cylinder Pressure Sensor B1 · Coach B",
+      "pos": {
+        "x": 4,
+        "y": 0.45,
+        "z": 0.85,
+        "zone": "bogie",
+        "bogie": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-vibration-B1",
+      "type": "vibration",
+      "name": "Bogie Vibration Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Bogie Vibration Sensor B1 · Coach B",
+      "pos": {
+        "x": 4.8,
+        "y": 0.66,
+        "z": 1.08,
+        "zone": "bogie",
+        "bogie": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-axleTemp-B1-A1",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Axle-box Temperature Sensor B1-A1 · Coach B",
+      "pos": {
+        "x": 3.15,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 0,
+        "axle": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-axleTemp-B1-A2",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Axle-box Temperature Sensor B1-A2 · Coach B",
+      "pos": {
+        "x": 5.85,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 0,
+        "axle": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-brakePress-B2",
+      "type": "brakePress",
+      "name": "Brake Cylinder Pressure Sensor",
+      "category": "sensor",
+      "system": "brakes",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Brake Cylinder Pressure Sensor B2 · Coach B",
+      "pos": {
+        "x": 20,
+        "y": 0.45,
+        "z": 0.85,
+        "zone": "bogie",
+        "bogie": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-vibration-B2",
+      "type": "vibration",
+      "name": "Bogie Vibration Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Bogie Vibration Sensor B2 · Coach B",
+      "pos": {
+        "x": 20.8,
+        "y": 0.66,
+        "z": 1.08,
+        "zone": "bogie",
+        "bogie": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-axleTemp-B2-A1",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Axle-box Temperature Sensor B2-A1 · Coach B",
+      "pos": {
+        "x": 19.15,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 1,
+        "axle": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-axleTemp-B2-A2",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Axle-box Temperature Sensor B2-A2 · Coach B",
+      "pos": {
+        "x": 21.85,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 1,
+        "axle": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852002-converter",
+      "type": "converter",
+      "name": "Traction Converter",
+      "category": "equipment",
+      "system": "traction",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Traction Converter · Coach B",
+      "pos": {
+        "x": 9,
+        "y": 0.7,
+        "z": 1.2,
+        "zone": "underframe"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "852002-kitchen",
+      "type": "kitchen",
+      "name": "Catering Galley Controller",
+      "category": "controller",
+      "system": "catering",
+      "vehicle": "852002",
+      "coach": "B",
+      "label": "Catering Galley Controller · Coach B",
+      "pos": {
+        "x": 12.5,
+        "y": 2.45,
+        "z": 1.2,
+        "zone": "interior"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-switch",
+      "type": "switch",
+      "name": "Switch",
+      "category": "network",
+      "system": "tcms",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Switch · Coach A",
+      "pos": {
+        "x": 15.750000000000002,
+        "y": 2.95,
+        "z": 1.05,
+        "zone": "interior"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852001-hvacCtrl",
+      "type": "hvacCtrl",
+      "name": "HVAC Controller",
+      "category": "controller",
+      "system": "hvac",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "HVAC Controller · Coach A",
+      "pos": {
+        "x": 14.675,
+        "y": 3.22,
+        "z": 0,
+        "zone": "interior"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852001-tempSensor",
+      "type": "tempSensor",
+      "name": "Saloon Temperature Sensor",
+      "category": "sensor",
+      "system": "hvac",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Saloon Temperature Sensor · Coach A",
+      "pos": {
+        "x": 11.175,
+        "y": 2.55,
+        "z": 1.25,
+        "zone": "interior"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-hvacUnit",
+      "type": "hvacUnit",
+      "name": "Roof HVAC Unit",
+      "category": "equipment",
+      "system": "hvac",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Roof HVAC Unit · Coach A",
+      "pos": {
+        "x": 13.350000000000001,
+        "y": 3.85,
+        "z": 0,
+        "zone": "roof"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-gangwayCtrl",
+      "type": "gangwayCtrl",
+      "name": "Gangway Door Controller",
+      "category": "controller",
+      "system": "gangway",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Gangway Door Controller · Coach A",
+      "pos": {
+        "x": 0.5,
+        "y": 3.15,
+        "z": 0,
+        "zone": "interior"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-doorCtrl-1R",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Controller 1R · Coach A",
+      "pos": {
+        "x": 3.150000000000002,
+        "y": 2.95,
+        "z": 1.1560000000000001,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852001-doorAccess-1R",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Access Device 1R · Coach A",
+      "pos": {
+        "x": 3.870000000000002,
+        "y": 1.55,
+        "z": 1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852001-doorEgress-1R",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Egress Device 1R · Coach A",
+      "pos": {
+        "x": 2.470000000000002,
+        "y": 1.75,
+        "z": 1.2648000000000001,
+        "zone": "interior",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852001-doorSensor-1R",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Closed & Locked Sensor 1R · Coach A",
+      "pos": {
+        "x": 3.150000000000002,
+        "y": 2.55,
+        "z": 1.36,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-extDisplay-1R",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "External Door Display 1R · Coach A",
+      "pos": {
+        "x": 2.370000000000002,
+        "y": 2.38,
+        "z": 1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "R"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852001-doorCtrl-1L",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Controller 1L · Coach A",
+      "pos": {
+        "x": 3.150000000000002,
+        "y": 2.95,
+        "z": -1.1560000000000001,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852001-doorAccess-1L",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Access Device 1L · Coach A",
+      "pos": {
+        "x": 3.870000000000002,
+        "y": 1.55,
+        "z": -1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852001-doorEgress-1L",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Egress Device 1L · Coach A",
+      "pos": {
+        "x": 2.470000000000002,
+        "y": 1.75,
+        "z": -1.2648000000000001,
+        "zone": "interior",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852001-doorSensor-1L",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Closed & Locked Sensor 1L · Coach A",
+      "pos": {
+        "x": 3.150000000000002,
+        "y": 2.55,
+        "z": -1.36,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-extDisplay-1L",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "External Door Display 1L · Coach A",
+      "pos": {
+        "x": 2.370000000000002,
+        "y": 2.38,
+        "z": -1.37,
+        "zone": "body",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852001-paxCount-1",
+      "type": "paxCount",
+      "name": "Passenger Counter",
+      "category": "sensor",
+      "system": "tcms",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Passenger Counter 1 · Coach A",
+      "pos": {
+        "x": 3.150000000000002,
+        "y": 2.7,
+        "z": -1.2512,
+        "zone": "interior",
+        "door": 0,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-doorCtrl-2R",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Controller 2R · Coach A",
+      "pos": {
+        "x": 17.5,
+        "y": 2.95,
+        "z": 1.1560000000000001,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852001-doorAccess-2R",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Access Device 2R · Coach A",
+      "pos": {
+        "x": 18.22,
+        "y": 1.55,
+        "z": 1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852001-doorEgress-2R",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Egress Device 2R · Coach A",
+      "pos": {
+        "x": 16.82,
+        "y": 1.75,
+        "z": 1.2648000000000001,
+        "zone": "interior",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852001-doorSensor-2R",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Closed & Locked Sensor 2R · Coach A",
+      "pos": {
+        "x": 17.5,
+        "y": 2.55,
+        "z": 1.36,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-extDisplay-2R",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "External Door Display 2R · Coach A",
+      "pos": {
+        "x": 16.72,
+        "y": 2.38,
+        "z": 1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "R"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852001-doorCtrl-2L",
+      "type": "doorCtrl",
+      "name": "Door Controller",
+      "category": "controller",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Controller 2L · Coach A",
+      "pos": {
+        "x": 17.5,
+        "y": 2.95,
+        "z": -1.1560000000000001,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852001-doorAccess-2L",
+      "type": "doorAccess",
+      "name": "Door Access Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Access Device 2L · Coach A",
+      "pos": {
+        "x": 18.22,
+        "y": 1.55,
+        "z": -1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852001-doorEgress-2L",
+      "type": "doorEgress",
+      "name": "Door Egress Device",
+      "category": "access",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Egress Device 2L · Coach A",
+      "pos": {
+        "x": 16.82,
+        "y": 1.75,
+        "z": -1.2648000000000001,
+        "zone": "interior",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "brief",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "852001-doorSensor-2L",
+      "type": "doorSensor",
+      "name": "Door Closed & Locked Sensor",
+      "category": "sensor",
+      "system": "doors",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Door Closed & Locked Sensor 2L · Coach A",
+      "pos": {
+        "x": 17.5,
+        "y": 2.55,
+        "z": -1.36,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-extDisplay-2L",
+      "type": "extDisplay",
+      "name": "External Door Display",
+      "category": "equipment",
+      "system": "tcms",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "External Door Display 2L · Coach A",
+      "pos": {
+        "x": 16.72,
+        "y": 2.38,
+        "z": -1.37,
+        "zone": "body",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "852001-paxCount-2",
+      "type": "paxCount",
+      "name": "Passenger Counter",
+      "category": "sensor",
+      "system": "tcms",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Passenger Counter 2 · Coach A",
+      "pos": {
+        "x": 17.5,
+        "y": 2.7,
+        "z": -1.2512,
+        "zone": "interior",
+        "door": 1,
+        "side": "L"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-brakePress-B1",
+      "type": "brakePress",
+      "name": "Brake Cylinder Pressure Sensor",
+      "category": "sensor",
+      "system": "brakes",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Brake Cylinder Pressure Sensor B1 · Coach A",
+      "pos": {
+        "x": 4.050000000000001,
+        "y": 0.45,
+        "z": 0.85,
+        "zone": "bogie",
+        "bogie": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-vibration-B1",
+      "type": "vibration",
+      "name": "Bogie Vibration Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Bogie Vibration Sensor B1 · Coach A",
+      "pos": {
+        "x": 4.8500000000000005,
+        "y": 0.66,
+        "z": 1.08,
+        "zone": "bogie",
+        "bogie": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-axleTemp-B1-A1",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Axle-box Temperature Sensor B1-A1 · Coach A",
+      "pos": {
+        "x": 3.2000000000000006,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 0,
+        "axle": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-axleTemp-B1-A2",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Axle-box Temperature Sensor B1-A2 · Coach A",
+      "pos": {
+        "x": 5.9,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 0,
+        "axle": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-brakePress-B2",
+      "type": "brakePress",
+      "name": "Brake Cylinder Pressure Sensor",
+      "category": "sensor",
+      "system": "brakes",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Brake Cylinder Pressure Sensor B2 · Coach A",
+      "pos": {
+        "x": 19.950000000000003,
+        "y": 0.45,
+        "z": 0.85,
+        "zone": "bogie",
+        "bogie": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-vibration-B2",
+      "type": "vibration",
+      "name": "Bogie Vibration Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Bogie Vibration Sensor B2 · Coach A",
+      "pos": {
+        "x": 20.750000000000004,
+        "y": 0.66,
+        "z": 1.08,
+        "zone": "bogie",
+        "bogie": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-axleTemp-B2-A1",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Axle-box Temperature Sensor B2-A1 · Coach A",
+      "pos": {
+        "x": 19.1,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 1,
+        "axle": 0
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-axleTemp-B2-A2",
+      "type": "axleTemp",
+      "name": "Axle-box Temperature Sensor",
+      "category": "sensor",
+      "system": "running",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Axle-box Temperature Sensor B2-A2 · Coach A",
+      "pos": {
+        "x": 21.800000000000004,
+        "y": 0.43,
+        "z": 1.13,
+        "zone": "bogie",
+        "bogie": 1,
+        "axle": 1
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-masterCtrl",
+      "type": "masterCtrl",
+      "name": "Master Controller",
+      "category": "controller",
+      "system": "traction",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Master Controller · Coach A",
+      "pos": {
+        "x": 22.150000000000002,
+        "y": 2.2,
+        "z": -0.35,
+        "zone": "cab"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "852001-otmr",
+      "type": "otmr",
+      "name": "OTMR (OTDR / JRU)",
+      "category": "equipment",
+      "system": "otmr",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "OTMR (OTDR / JRU) · Coach A",
+      "pos": {
+        "x": 19.950000000000003,
+        "y": 1.9,
+        "z": 0.6,
+        "zone": "cab"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "852001-etcs",
+      "type": "etcs",
+      "name": "ETCS / AWS / TPWS Antennas",
+      "category": "equipment",
+      "system": "safety",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "ETCS / AWS / TPWS Antennas · Coach A",
+      "pos": {
+        "x": 22.450000000000003,
+        "y": 0.35,
+        "z": 0,
+        "zone": "underframe"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-gps",
+      "type": "gps",
+      "name": "GPS / Comms Antenna",
+      "category": "network",
+      "system": "tcms",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "GPS / Comms Antenna · Coach A",
+      "pos": {
+        "x": 18.35,
+        "y": 3.72,
+        "z": 0,
+        "zone": "roof"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-pantograph",
+      "type": "pantograph",
+      "name": "Pantograph",
+      "category": "equipment",
+      "system": "power",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Pantograph · Coach A",
+      "pos": {
+        "x": 2.3500000000000014,
+        "y": 4.4,
+        "z": 0,
+        "zone": "roof"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1",
+        "S7"
+      ]
+    },
+    {
+      "id": "852001-vcb",
+      "type": "vcb",
+      "name": "Vacuum Circuit Breaker",
+      "category": "equipment",
+      "system": "power",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Vacuum Circuit Breaker · Coach A",
+      "pos": {
+        "x": 4.550000000000002,
+        "y": 3.8,
+        "z": 0.3,
+        "zone": "roof"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "852001-energy",
+      "type": "energy",
+      "name": "Energy Meter",
+      "category": "sensor",
+      "system": "power",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Energy Meter · Coach A",
+      "pos": {
+        "x": 5.950000000000001,
+        "y": 3.78,
+        "z": -0.3,
+        "zone": "roof"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "852001-mainRes",
+      "type": "mainRes",
+      "name": "Main Reservoir Pressure Sensor",
+      "category": "sensor",
+      "system": "brakes",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Main Reservoir Pressure Sensor · Coach A",
+      "pos": {
+        "x": 12.675,
+        "y": 0.7,
+        "z": 1.2,
+        "zone": "underframe"
+      },
+      "conf": "inferred",
+      "src": []
+    },
+    {
+      "id": "852001-aps-2",
+      "type": "aps",
+      "name": "Auxiliary Power Supply",
+      "category": "equipment",
+      "system": "aps",
+      "vehicle": "852001",
+      "coach": "A",
+      "label": "Auxiliary Power Supply 2 · Coach A",
+      "pos": {
+        "x": 10.675,
+        "y": 0.7,
+        "z": 1.2,
+        "zone": "underframe"
+      },
+      "conf": "confirmed",
+      "src": [
+        "S1"
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "KGX",
+      "name": "London King's Cross",
+      "short": "King's Cross",
+      "km": 0,
+      "stop": true,
+      "lat": 51.532,
+      "lon": -0.123,
+      "region": "London",
+      "role": "Southern terminus of the ECML and LNER hub",
+      "facts": [
+        {
+          "t": "First Class 801 services ran Leeds - King's Cross on 16 Sep 2019",
+          "src": [
+            "S2"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "9-car 801/2 entered service King's Cross - Edinburgh on 18 Nov 2019",
+          "src": [
+            "S2"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Bounds Green depot serves the London end",
+          "src": [
+            "S2"
+          ],
+          "conf": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "SVG",
+      "name": "Stevenage",
+      "km": 44.5,
+      "stop": false,
+      "lat": 51.902,
+      "lon": -0.207,
+      "region": "Hertfordshire",
+      "role": "Commuter interchange, passed non-stop in the demo",
+      "facts": []
+    },
+    {
+      "id": "PBO",
+      "name": "Peterborough",
+      "km": 122.9,
+      "stop": true,
+      "lat": 52.575,
+      "lon": -0.25,
+      "region": "Cambridgeshire",
+      "role": "Major ECML junction station",
+      "facts": [
+        {
+          "t": "Infobox photo: LNER Class 801 passing through Peterborough",
+          "src": [
+            "S2"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "801229 filmed at speed on the Down Fast between platforms 3 and 4",
+          "src": [
+            "S2"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "801225 \"Eleanor\" photographed at Peterborough",
+          "src": [
+            "S2"
+          ],
+          "conf": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "GRA",
+      "name": "Grantham",
+      "km": 169.9,
+      "stop": false,
+      "lat": 52.906,
+      "lon": -0.642,
+      "region": "Lincolnshire",
+      "role": "Passed non-stop in the demo",
+      "facts": []
+    },
+    {
+      "id": "NNG",
+      "name": "Newark North Gate",
+      "km": 193.3,
+      "stop": false,
+      "lat": 53.081,
+      "lon": -0.8,
+      "region": "Nottinghamshire",
+      "role": "Passed non-stop in the demo",
+      "facts": [
+        {
+          "t": "Opening day included a King's Cross - Newark Northgate return trip",
+          "src": [
+            "S2"
+          ],
+          "conf": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "RET",
+      "name": "Retford",
+      "km": 222.9,
+      "stop": false,
+      "lat": 53.315,
+      "lon": -0.948,
+      "region": "Nottinghamshire",
+      "role": "Passed non-stop in the demo",
+      "facts": []
+    },
+    {
+      "id": "DON",
+      "name": "Doncaster",
+      "km": 251.2,
+      "stop": false,
+      "lat": 53.522,
+      "lon": -1.14,
+      "region": "South Yorkshire",
+      "role": "Junction for Leeds; passed non-stop in the demo",
+      "facts": [
+        {
+          "t": "Doncaster Carr is one of the four Azuma depots",
+          "src": [
+            "S2"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Shown on the MTU UK rail map",
+          "src": [
+            "S6"
+          ],
+          "conf": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "YRK",
+      "name": "York",
+      "km": 303.4,
+      "stop": true,
+      "lat": 53.958,
+      "lon": -1.093,
+      "region": "North Yorkshire",
+      "role": "Principal ECML interchange",
+      "facts": [
+        {
+          "t": "On the ECML route shown in the MTU UK rail map",
+          "src": [
+            "S6"
+          ],
+          "conf": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "NTR",
+      "name": "Northallerton",
+      "km": 351.5,
+      "stop": false,
+      "lat": 54.333,
+      "lon": -1.441,
+      "region": "North Yorkshire",
+      "role": "Passed non-stop in the demo",
+      "facts": [
+        {
+          "t": "Wikipedia photo: five-car Class 801/1 at Northallerton",
+          "src": [
+            "S2"
+          ],
+          "conf": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "DAR",
+      "name": "Darlington",
+      "km": 373.5,
+      "stop": true,
+      "lat": 54.52,
+      "lon": -1.547,
+      "region": "County Durham",
+      "role": "Birthplace of the passenger railway",
+      "facts": [
+        {
+          "t": "Unit 801207 named \"Darlington\" (Jan 2025) for 200 years of the Stockton & Darlington Railway",
+          "src": [
+            "S2"
+          ],
+          "conf": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "DHM",
+      "name": "Durham",
+      "km": 409.4,
+      "stop": false,
+      "lat": 54.779,
+      "lon": -1.582,
+      "region": "County Durham",
+      "role": "Passed non-stop in the demo",
+      "facts": []
+    },
+    {
+      "id": "NCL",
+      "name": "Newcastle",
+      "km": 431.7,
+      "stop": true,
+      "lat": 54.968,
+      "lon": -1.617,
+      "region": "Tyne and Wear",
+      "role": "Major ECML city station",
+      "facts": [
+        {
+          "t": "Units 801204, 801226 and 801228 \"Century\" photographed at Newcastle",
+          "src": [
+            "S2"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Listed on the IEP route and MTU UK map",
+          "src": [
+            "S1",
+            "S6"
+          ],
+          "conf": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "ALM",
+      "name": "Alnmouth",
+      "km": 489.6,
+      "stop": false,
+      "lat": 55.393,
+      "lon": -1.637,
+      "region": "Northumberland",
+      "role": "Passed non-stop in the demo",
+      "facts": []
+    },
+    {
+      "id": "BWK",
+      "name": "Berwick-upon-Tweed",
+      "km": 539.2,
+      "stop": false,
+      "lat": 55.774,
+      "lon": -2.011,
+      "region": "Northumberland",
+      "role": "Last English station on the ECML",
+      "facts": []
+    },
+    {
+      "id": "EDB",
+      "name": "Edinburgh Waverley",
+      "short": "Edinburgh",
+      "km": 632.6,
+      "stop": true,
+      "lat": 55.952,
+      "lon": -3.189,
+      "region": "City of Edinburgh",
+      "role": "Northern terminus of the ECML",
+      "facts": [
+        {
+          "t": "801/2 services King's Cross - Edinburgh since 18 Nov 2019",
+          "src": [
+            "S2"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Craigentinny depot serves the Edinburgh end",
+          "src": [
+            "S2"
+          ],
+          "conf": "confirmed"
+        },
+        {
+          "t": "Edinburgh, Glasgow, Aberdeen and Inverness shown as IEP destinations",
+          "src": [
+            "S1"
+          ],
+          "conf": "confirmed"
+        }
+      ]
+    }
+  ],
+  "contextPlaces": [
+    {
+      "id": "LDS",
+      "name": "Leeds",
+      "lat": 53.795,
+      "lon": -1.548,
+      "note": "First 801 service (Leeds - King's Cross); Neville Hill depot",
+      "src": [
+        "S2"
+      ]
+    },
+    {
+      "id": "ABD",
+      "name": "Aberdeen",
+      "lat": 57.144,
+      "lon": -2.099,
+      "note": "IEP destination (S1); 800/1 cascade to Aberdeen services (S2)",
+      "src": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "INV",
+      "name": "Inverness",
+      "lat": 57.48,
+      "lon": -4.224,
+      "note": "IEP destination",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "GLC",
+      "name": "Glasgow",
+      "lat": 55.858,
+      "lon": -4.258,
+      "note": "IEP destination",
+      "src": [
+        "S1"
+      ]
+    }
+  ],
+  "route": {
+    "name": "East Coast Main Line",
+    "src": [
+      "S1",
+      "S2"
+    ],
+    "lineSpeedKmh": 201,
+    "platformLen": 300,
+    "note": "Distances and line speed profile are simplified; the demo runs at the train's max operating speed between stations."
+  }
+}
