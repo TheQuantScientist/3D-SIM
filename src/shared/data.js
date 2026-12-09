@@ -1,5 +1,5 @@
-import model from '../research/azuma_model_database.json';
-import simulation from '../research/simulation_parameters.json';
+import model from '../materials/research/azuma_model_database.json';
+import simulation from '../materials/research/simulation_parameters.json';
 
 export const MODEL_DATABASE = model;
 export const SIMULATION_PARAMETERS = simulation;
