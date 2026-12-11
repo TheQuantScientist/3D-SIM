@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>window.__azumaWalkthroughEnabled=true;</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Azuma · Class 801 Interactive Product Demo</title>
@@ -5208,7 +5209,7 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
     vec3 col = vec3(0.62, 0.61, 0.58) * (0.85 + 0.2 * fbm(p * 2.0));
     col *= 1.0 - 0.6 * boxCov(p.x, 1.0, 0.035, uBlur + fwidth(p.x));
     return col;
-  }`,ce=new Ee(new ye(3e3,.22,.5),Al(ht,{scrollUniform:t,roughness:.9,taps:1}));ce.position.set(0,-.42,3.05),ce.receiveShadow=!0,ce.castShadow=!0,e.add(ce);let fe=3,ge=new ft,ve=Math.ceil(900/fe),Me=fn(new ye(.11,1.35,.11),qd(new Pe({color:"#6b5440",roughness:.9}),.11),ve);for(let _=0;_<ve;_++)c(Me,_,-450+_*fe,-.95+.67,9.2);Me.castShadow=!0,ge.add(Me),e.add(ge);let ze=new Pe({color:"#8d9196",roughness:.5,metalness:.6});for(let _ of[.35,.75,1.15]){let N=new Ee(new ye(3e3,.012,.012),ze);N.position.set(0,-.95+_,9.2),e.add(N)}let Le=new ft;{let _=ch(911),N=new Is(1,1),O=260,G=fn(N,new Pe({color:"#ffffff",roughness:.9,flatShading:!0}),O*3),j=new Ge,de=new Pe({color:"#a9a69f",roughness:.85}),K=new Pe({color:"#1d1f22",roughness:.6}),A=[];for(let F=0;F<O;F++){let $=_()<.55?6.2+_()*2.6:10+_()*40;A.push([_()*He,$,.35+_()*.9,_()])}for(let F=0;F<3;F++){let $=(F-1)*He;A.forEach(([ie,_e,pe,ae],Ae)=>{c(G,F*O+Ae,ie+$,-.95+pe*.45,_e,pe*1.3,pe*.8,pe,ae*6),G.setColorAt(F*O+Ae,j.setHSL(.22+.08*ae,.45,.16+.1*ae))});let Z=$+1150,ee=new Ee(new ye(9,.9,30),de);ee.position.set(Z,8.6,-1.5);for(let ie of[-4.3,4.3]){let _e=new Ee(new ye(.35,1.1,30),de);_e.position.set(Z+ie,9.6,-1.5),Le.add(_e)}for(let ie of[12.5,-15.5]){let _e=new Ee(new ye(10,10,3),de);_e.position.set(Z,3.6,ie),Le.add(_e)}Le.add(ee);let he=$+520,ne=new Ee(new pt(.09,.11,4.4,10),new Pe({color:"#c9ccd0",roughness:.5,metalness:.4}));ne.position.set(he,1.25,2.7);let le=new Ee(new ye(.42,1.25,.32),K);le.position.set(he,3.2,2.7);let U=new Ee(new Ds(.09,12,8),new Pe({color:"#103a1a",emissive:"#22ff66",emissiveIntensity:2.2}));U.position.set(he+.17,2.85,2.7);let xe=new Ee(new ye(.06,1.6,.9),K);xe.position.set(he+.2,3.2,2.7),Le.add(ne,le,U,xe)}Le.traverse(F=>{F.isMesh&&(F.castShadow=!0,F.receiveShadow=!0)}),Le.add(G),G.castShadow=!0}e.add(Le);let Qe=1609.344/4,k=[];{let _=new Pe({color:"#f2f2ee",roughness:.6});for(let N=0;N<6;N++){let O=new ft,G=new Ee(new ye(.1,1.6,.1),_);G.position.y=.5;let j=document.createElement("canvas");j.width=256,j.height=192;let de=new wn(j);de.colorSpace=Pt,de.wrapS=Fn,de.repeat.x=-1,de.anisotropy=8;let K=new Ee(new Tn(.75,.56),new Pe({map:de,roughness:.5}));K.position.set(0,1.25,.06);let A=new Ee(new ye(.79,.6,.05),_);A.position.y=1.25,O.add(G,K,A),O.position.z=3.7,O.traverse(F=>F.isMesh&&(F.castShadow=!0)),e.add(O),k.push({g:O,can:j,tex:de,k:-1})}}let at=(_,N)=>{let O=_.can.getContext("2d");O.fillStyle="#fbfbf7",O.fillRect(0,0,256,192),O.strokeStyle="#111",O.lineWidth=8,O.strokeRect(6,6,244,180),O.fillStyle="#111",O.textAlign="center",O.textBaseline="middle";let G=Math.floor(N/4),j=N%4;O.font="800 112px Inter, Arial, sans-serif",O.fillText(String(G),j?104:128,100),j&&(O.font="700 64px Inter, Arial, sans-serif",O.fillText(["","\xBC","\xBD","\xBE"][j],200,108)),_.tex.needsUpdate=!0},Ke=p_();Ke.group.visible=!1,e.add(Ke.group);let I=({dist:_,s:N,stations:O,eff:G,blur:j=0})=>{t.value=_%2e4,hh.value=j;let de=1-Ut.smoothstep(j,.03,.12);M.opacity=de,v.opacity=de,b.visible=de>.01,b.position.x=-(_%mt.sleeper),S.position.x=-(_%mt.span),Se.position.x=-(_%He),Le.position.x=-(_%He),ge.position.x=-(_%fe);let K=Math.floor((N-400)/Qe);k.forEach(($,Z)=>{let ee=K+Z;$.g.visible=G<1.25&&ee>=0,$.k!==ee&&($.k=ee,ee>=0&&at($,ee)),$.g.position.x=Rt+(ee*Qe-N)});let A=null;for(let $ of O){let Z=$.pos-N;Z>-500&&Z<1800&&(!A||Math.abs(Z)<Math.abs(A.pos-N))&&(A=$)}let F=A&&(G<1.6||A.stop);return Ke.group.visible=!!F,F&&(Ke.setName(A),Ke.group.position.x=Rt+(A.pos-N)+12),F?A:null};return e.scale.z=-1,{root:e,update:I,station:Ke,scroll:t}}function p_(){let i=new ft,e=310,t=-e+20,n=mt.platformH,s=mt.platformEdge,r=(M,w,v,b,S)=>{let T=new Ee(M,w);return T.position.set(v,b,S),T.castShadow=!0,T.receiveShadow=!0,i.add(T),T},a=Al(f_,{roughness:.85}),o=new Pe({color:"#6b5a4f",roughness:.9}),c=new Pe({color:"#e9e6df",roughness:.5,metalness:.2}),l=new Pe({color:"#3c4148",roughness:.6,metalness:.3}),u=new Pe({color:"#f1efe9",roughness:.5}),d=new Pe({color:"#2d3136",roughness:.5,metalness:.5});for(let M of[1,-1]){let w=M>0?s:mt.otherZ-s,v=M>0?6:9,b=w+M*v/2;r(new ye(e,.12,v),a,t+e/2,n-.06,b),r(new ye(e,n+.95,v-.1),o,t+e/2,(n-.95)/2-.06,b+M*.05);let S=w+M*(v-.6);for(let T=t+12;T<15;T+=24)M>0||(r(new pt(.06,.08,4.6,8),d,T,n+2.3,S),r(new ye(.7,.12,.25),d,T,n+4.55,S-M*.2));if(M<0)for(let T=t+30;T<-10;T+=34)r(new ye(1.8,.45,.5),d,T,n+.25,S-M*.7);if(M<0){let T=w-4.6;for(let E=-200;E<=-20;E+=10)r(new pt(.12,.14,3.6,10),c,E,n+1.8,T),r(new ye(.16,.18,6.4),c,E,n+3.55,T+.6);let x=r(new ye(186,.14,7.2),l,-110,n+3.8,T+.3);x.rotation.x=.06,r(new ye(186,.55,.08),u,-110,n+3.62,w-.95)}}let h=document.createElement("canvas");h.width=1024,h.height=192;let f=new wn(h);f.colorSpace=Pt,f.anisotropy=8,f.wrapS=Fn,f.repeat.x=-1;let p=new Pe({map:f,roughness:.5}),y=new Pe({color:"#25324d",roughness:.5});for(let M=t+22;M<0;M+=46)for(let w of[1,-1]){let v=w>0?mt.platformEdge+4.6:mt.otherZ-mt.platformEdge-3;if(!(w>0&&M>-150)){for(let b of[0,Math.PI]){let S=r(new Tn(3.6,.68),p,M,n+2.75,v+(b?-.03:.03));S.rotation.y=b,S.castShadow=!1}r(new ye(.08,2.4,.08),y,M-1.6,n+1.2,v),r(new ye(.08,2.4,.08),y,M+1.6,n+1.2,v)}}{let M=new Pe({color:"#8a5440",roughness:.9}),w=new Pe({color:"#3b3f46",roughness:.7}),v=new Pe({color:"#1d2a33",roughness:.15,metalness:.3});r(new ye(70,7,10),M,-110,n+3.5,-21);let b=r(new pt(.1,7.5,3,4,1),w,-110,n+8.5,-21);b.rotation.y=Math.PI/4,b.scale.set(6.6,1,.95);for(let S=-140;S<=-80;S+=6)r(new ye(2.2,2.6,.1),v,S,n+3.6,-15.95)}{let M=new Pe({color:"#5b8fbf",roughness:.55,metalness:.4}),w=46,v=7.6;r(new ye(3,.3,26),M,w,v,-2);for(let b of[-1.35,1.35]){r(new ye(.15,.15,26),M,w+b,v+2.3,-2);for(let S=-14;S<=10;S+=2){let T=r(new ye(.1,2.9,.1),M,w+b,v+1.2,S+.5);T.rotation.x=(S/2%2?1:-1)*.6}}r(new ye(3.4,v+3,3.4),M,w,(v+3)/2-.9,11.4),r(new ye(3.4,v+3,3.4),M,w,(v+3)/2-.9,-15.4)}{let M=ch(7),w=new vr(.22,.95,4,8),v=new Ds(.13,10,8),b=["#2f3b52","#5a3d36","#3e4a3a","#7a6a58","#222428","#8b2f2f","#4d5b6e","#c2b59b"],S=46,T=new vn(w,new Pe({color:"#ffffff",roughness:.8}),S),x=new vn(v,new Pe({color:"#c9a088",roughness:.7}),S),E=new lt,P=new Ge;for(let C=0;C<S;C++){let L=C%4===0?1:-1,H=L>0?-285+M()*120:-250+M()*240,B=L>0?mt.platformEdge+2+M()*3.2:mt.otherZ-mt.platformEdge-2.2-M()*5.5,z=.9+M()*.2;E.makeScale(z,z,z).setPosition(H,n+.72*z,B),T.setMatrixAt(C,E),E.makeScale(z,z,z).setPosition(H,n+1.52*z,B),x.setMatrixAt(C,E),T.setColorAt(C,P.set(b[Math.floor(M()*b.length)]))}T.castShadow=!0,i.add(T,x)}let g="";return{group:i,setName:M=>{if(M.id===g)return;g=M.id;let w=h.getContext("2d");w.fillStyle="#1f2b46",w.fillRect(0,0,1024,192),w.fillStyle="#ffffff",w.fillRect(0,168,1024,6),w.font="700 92px Inter, 'Helvetica Neue', Arial, sans-serif",w.textAlign="center",w.textBaseline="middle";let v=M.name,b=w.measureText(v).width;w.save(),w.translate(512,92),b>960&&w.scale(960/b,1),w.fillText(v,0,0),w.restore(),f.needsUpdate=!0}}}var qs=Math.PI/180,Rl=typeof location<"u"&&new URLSearchParams(location.search).has("snap"),m_=Rt-Tl+23,Cl={tx:4,ty:1.6,tz:0,az:128,el:12,d:118,fov:34},ia={hero:{label:"Hero",key:"1",tx:Rt-8,ty:1.9,tz:0,az:132,el:6,d:40,fov:34},side:{label:"Side",key:"2",tx:0,ty:2.4,tz:0,az:180,el:3.5,d:205,fov:30},front:{label:"Front",key:"3",tx:Rt,ty:2.1,tz:0,az:92,el:4,d:21,fov:34},top:{label:"Top",key:"4",tx:0,ty:0,tz:0,az:180,el:86,d:200,fov:34},follow:{label:"Follow",key:"5",tx:Rt-45,ty:2.5,tz:0,az:-118,el:13,d:92,fov:34},trackside:{label:"Trackside",key:"6",tx:0,ty:2,tz:0,az:0,el:0,d:0,fov:30,special:"trackside"},cab:{label:"Cab",key:"7",tx:Rt-3.5,ty:2.6,tz:0,az:116,el:9,d:10.5,fov:34},bogie:{label:"Bogie",key:"8",tx:Rt-4.9,ty:.55,tz:.8,az:-52,el:6,d:5.6,fov:38},panto:{label:"Pantograph",key:"9",tx:m_,ty:4.3,tz:0,az:142,el:7,d:17,fov:34},speed:{label:"Speed",key:"0",tx:Rt+6,ty:1.55,tz:-1.2,az:-95,el:-.6,d:52,fov:52}};function Zd(i){let e={tx:0,ty:2,tz:0,az:124,el:6,d:40,fov:34},t={az:0,el:0,k:1},n="hero",s=null,r=0,a=null,o=new Set,c={x:0},l=0,u=v=>{n=v,s=null,a=null,o.clear(),t.az=0,t.el=0,t.k=1,v==="trackside"&&(c.x=-1)},d=v=>{s={...ia.hero,...v},a=null,o.clear(),t.az=0,t.el=0,t.k=1},h=({x:v,minX:b,maxX:S})=>{n="interior",s=null,a={x:Ut.clamp(v-4.5,b,S),y:1.72,z:0,minX:b,maxX:S,yaw:0,pitch:0,fov:72},o.clear(),t.az=0,t.el=0,t.k=1},f=(v,b)=>{if(a){a.yaw+=v*.003,a.pitch=Ut.clamp(a.pitch-b*.003,-1.05,1.05);return}t.az-=v*.25,t.el=Ut.clamp(t.el+b*.18,-8,80)},p=v=>{if(a){a.fov=Ut.clamp(a.fov+v*.04,52,82);return}t.k=Ut.clamp(t.k*Math.exp(v*.0012),.25,3.5)},y=(v,b)=>!a||!"wasd".includes(v)?!1:(b?o.add(v):o.delete(v),!0),g=()=>o.clear(),m=v=>((v+180)%360+360)%360-180,M={x:0,t:0};return{update:(v,b,S,T=!1,x=0)=>{if(l=b,M.t+=v,a){let be=Number(o.has("w"))-Number(o.has("s")),He=Number(o.has("d"))-Number(o.has("a")),Ve=Math.hypot(be,He)||1,We=Math.min(v,.1)*1.8/Ve,te=Math.cos(a.yaw),oe=Math.sin(a.yaw);a.x=Ut.clamp(a.x+(be*te-He*oe)*We,a.minX,a.maxX),a.z=Ut.clamp(a.z+(be*oe+He*te)*We,-.38,.38),i.position.set(a.x,a.y,a.z);let Se=Math.cos(a.pitch);return i.lookAt(a.x+Math.cos(a.yaw)*Se,a.y+Math.sin(a.pitch),a.z+Math.sin(a.yaw)*Se),e.tx=a.x,e.ty=a.y,e.tz=a.z,e.az=a.yaw/qs,e.el=a.pitch/qs,e.d=0,e.fov=a.fov,Math.abs(i.fov-a.fov)>.01&&(i.fov=a.fov,i.updateProjectionMatrix()),e}M.x+=(-x*3.2-M.x)*(1-Math.exp(-v/.9));let E,P=!1;if(!s&&n==="trackside"){let be=c.x-b;(c.x<0||be<-Tl-25)&&(c.x=S<1?b-18:b+Math.max(90,S*6),P=!0);let He=Rt+(c.x-b),Ve=new D(He,1.45,-4.4),We=new D(He-42,1.6,-.6),te=Ve.distanceTo(We),oe=Math.atan2(Ve.x-We.x,Ve.z-We.z)/qs+t.az,Se=Math.asin((Ve.y-We.y)/te)/qs+t.el*.3;E={tx:We.x,ty:We.y,tz:We.z,az:oe,el:Se,d:te,fov:56}}else{let be=s||ia[n];r=n==="top"?0:r,E={...be,az:be.az+t.az,el:Ut.clamp(be.el+t.el,-6,88),d:be.d*t.k}}let C=T||Rl||P||n==="trackside"&&!s?1:1-Math.exp(-v/.42);e.az+=m(E.az-e.az)*C;for(let be of["tx","ty","tz","el","d","fov"])e[be]+=(E[be]-e[be])*C;let L=e.el*qs,H=e.az*qs,B=s||n!=="trackside",z=B&&!Rl?M.x:0,X=Math.min(1,S/56),W=M.t,ue=B&&!Rl?X*X*.018*Math.min(1,40/Math.max(e.d,1)):0,J=ue*(Math.sin(W*17.3)*.6+Math.sin(W*29.1+1.3)*.4),se=ue*.5*Math.sin(W*11.7+.4),re=e.tx-z;i.position.set(re+e.d*Math.cos(L)*Math.sin(H),e.ty+J+e.d*Math.sin(L),e.tz+se+e.d*Math.cos(L)*Math.cos(H)),i.position.y<.4&&(i.position.y=.4),i.lookAt(re,e.ty+J*.5,e.tz);let Ie=e.fov+(B&&!Rl?5*X*X:0);return Math.abs(i.fov-Ie)>.01&&(i.fov=Ie,i.updateProjectionMatrix()),e},setView:u,focus:d,enterInterior:h,drag:f,zoom:p,setMoveKey:y,clearMoveKeys:g,cur:e,off:t,get view(){return n},get interiorActive(){return!!a},get custom(){return s},spin:v=>r=v}}var ti=[{id:"KGX",name:"London King's Cross",short:"King's Cross",km:0,stop:!0,lat:51.532,lon:-.123,region:"London",role:"Southern terminus of the ECML and LNER hub",facts:[{t:"First Class 801 services ran Leeds - King's Cross on 16 Sep 2019",src:["S2"],conf:"confirmed"},{t:"9-car 801/2 entered service King's Cross - Edinburgh on 18 Nov 2019",src:["S2"],conf:"confirmed"},{t:"Bounds Green depot serves the London end",src:["S2"],conf:"confirmed"}]},{id:"SVG",name:"Stevenage",km:44.5,stop:!1,lat:51.902,lon:-.207,region:"Hertfordshire",role:"Commuter interchange, passed non-stop in the demo",facts:[]},{id:"PBO",name:"Peterborough",km:122.9,stop:!0,lat:52.575,lon:-.25,region:"Cambridgeshire",role:"Major ECML junction station",facts:[{t:"Infobox photo: LNER Class 801 passing through Peterborough",src:["S2"],conf:"confirmed"},{t:"801229 filmed at speed on the Down Fast between platforms 3 and 4",src:["S2"],conf:"confirmed"},{t:'801225 "Eleanor" photographed at Peterborough',src:["S2"],conf:"confirmed"}]},{id:"GRA",name:"Grantham",km:169.9,stop:!1,lat:52.906,lon:-.642,region:"Lincolnshire",role:"Passed non-stop in the demo",facts:[]},{id:"NNG",name:"Newark North Gate",km:193.3,stop:!1,lat:53.081,lon:-.8,region:"Nottinghamshire",role:"Passed non-stop in the demo",facts:[{t:"Opening day included a King's Cross - Newark Northgate return trip",src:["S2"],conf:"confirmed"}]},{id:"RET",name:"Retford",km:222.9,stop:!1,lat:53.315,lon:-.948,region:"Nottinghamshire",role:"Passed non-stop in the demo",facts:[]},{id:"DON",name:"Doncaster",km:251.2,stop:!1,lat:53.522,lon:-1.14,region:"South Yorkshire",role:"Junction for Leeds; passed non-stop in the demo",facts:[{t:"Doncaster Carr is one of the four Azuma depots",src:["S2"],conf:"confirmed"},{t:"Shown on the MTU UK rail map",src:["S6"],conf:"confirmed"}]},{id:"YRK",name:"York",km:303.4,stop:!0,lat:53.958,lon:-1.093,region:"North Yorkshire",role:"Principal ECML interchange",facts:[{t:"On the ECML route shown in the MTU UK rail map",src:["S6"],conf:"confirmed"}]},{id:"NTR",name:"Northallerton",km:351.5,stop:!1,lat:54.333,lon:-1.441,region:"North Yorkshire",role:"Passed non-stop in the demo",facts:[{t:"Wikipedia photo: five-car Class 801/1 at Northallerton",src:["S2"],conf:"confirmed"}]},{id:"DAR",name:"Darlington",km:373.5,stop:!0,lat:54.52,lon:-1.547,region:"County Durham",role:"Birthplace of the passenger railway",facts:[{t:'Unit 801207 named "Darlington" (Jan 2025) for 200 years of the Stockton & Darlington Railway',src:["S2"],conf:"confirmed"}]},{id:"DHM",name:"Durham",km:409.4,stop:!1,lat:54.779,lon:-1.582,region:"County Durham",role:"Passed non-stop in the demo",facts:[]},{id:"NCL",name:"Newcastle",km:431.7,stop:!0,lat:54.968,lon:-1.617,region:"Tyne and Wear",role:"Major ECML city station",facts:[{t:'Units 801204, 801226 and 801228 "Century" photographed at Newcastle',src:["S2"],conf:"confirmed"},{t:"Listed on the IEP route and MTU UK map",src:["S1","S6"],conf:"confirmed"}]},{id:"ALM",name:"Alnmouth",km:489.6,stop:!1,lat:55.393,lon:-1.637,region:"Northumberland",role:"Passed non-stop in the demo",facts:[]},{id:"BWK",name:"Berwick-upon-Tweed",km:539.2,stop:!1,lat:55.774,lon:-2.011,region:"Northumberland",role:"Last English station on the ECML",facts:[]},{id:"EDB",name:"Edinburgh Waverley",short:"Edinburgh",km:632.6,stop:!0,lat:55.952,lon:-3.189,region:"City of Edinburgh",role:"Northern terminus of the ECML",facts:[{t:"801/2 services King's Cross - Edinburgh since 18 Nov 2019",src:["S2"],conf:"confirmed"},{t:"Craigentinny depot serves the Edinburgh end",src:["S2"],conf:"confirmed"},{t:"Edinburgh, Glasgow, Aberdeen and Inverness shown as IEP destinations",src:["S1"],conf:"confirmed"}]}],Kd=[{id:"LDS",name:"Leeds",lat:53.795,lon:-1.548,note:"First 801 service (Leeds - King's Cross); Neville Hill depot",src:["S2"]},{id:"ABD",name:"Aberdeen",lat:57.144,lon:-2.099,note:"IEP destination (S1); 800/1 cascade to Aberdeen services (S2)",src:["S1","S2"]},{id:"INV",name:"Inverness",lat:57.48,lon:-4.224,note:"IEP destination",src:["S1"]},{id:"GLC",name:"Glasgow",lat:55.858,lon:-4.258,note:"IEP destination",src:["S1"]}],uh={name:"East Coast Main Line",src:["S1","S2"],lineSpeedKmh:201,platformLen:300,note:"Distances and line speed profile are simplified; the demo runs at the train's max operating speed between stations."};var yt={tare:233e3,paxMass:80,seats:302,rotFactor:1.06,power:2712e3*.94,aMax:.7,bService:1,bEmergency:1.2,vMax:201/3.6,davis:[2600,42,5.6],regenPower:2712e3,regenShare:.62,regenFade:[2,4],jerk:.55,auxLoad:14e4},Hn={stations:ti.map(i=>({...i,pos:i.km*1e3})),vLine:uh.lineSpeedKmh/3.6,platformLen:uh.platformLen},pn=Hn.stations.filter(i=>i.stop),Jd=i=>yt.tare+i*yt.seats*yt.paxMass,g_=i=>yt.davis[0]*Math.sign(i)+yt.davis[1]*i+yt.davis[2]*i*i;function v_(i,e,t=1){return Math.min(yt.aMax*e*yt.rotFactor,yt.power*t/Math.max(i,.1))}function x_(i,e){return Math.min(1,Math.max(0,(i-yt.regenFade[0])/(yt.regenFade[1]-yt.regenFade[0])))*Math.min(yt.bService*e*yt.regenShare,yt.regenPower/Math.max(i,.1))}var Bi={release:2,open:3.2,dwell:22,close:3.2,interlock:2.2};function jd({load:i=.55}={}){let e={t:0,s:0,v:0,a:0,load:i,mass:Jd(i),mode:"dwell",stopIdx:0,next:1,doorT:8,door:1,doorPhase:"open",tractionF:0,regenF:0,frictionF:0,powerW:0,kwhIn:0,kwhRegen:0,rate:30,eff:1,notch:0,auto:!0,hold:!1,estop:!1,paused:!1,events:[],dist:0,arrivedAt:0,powerScale:1,regenOK:!0},t=(o,c)=>{e.events.unshift({t:e.t,kind:o,text:c}),e.events.length>40&&(e.events.length=40)};e.log=t,e.stopPos=()=>pn[Math.min(e.next,pn.length-1)].pos,e.lastPos=()=>pn[e.stopIdx].pos,e.distToStop=()=>e.stopPos()-e.s,e.nextStop=()=>pn[Math.min(e.next,pn.length-1)],e.lastStop=()=>pn[e.stopIdx],e.s=pn[0].pos;let n=(o,c)=>o*o/(2*c),s=o=>{let c=e.mass,l=c*yt.rotFactor,u=e.v,d=0,h=e.distToStop();if(e.estop)d=-yt.bEmergency;else if(e.mode==="dwell")d=-yt.bService*.3;else if(e.hold)d=u>.05?-.8:-.2;else if(!e.auto)d=e.notch>=0?e.notch*yt.aMax:e.notch*yt.bService;else{let x=Math.sqrt(Math.max(0,1.7*(h-.8))),E=Math.min(Hn.vLine,x);d=Math.max(-yt.bService,Math.min(yt.aMax,(E-u)*.6)),h<25&&u<3&&(d=Math.max(-yt.bService,-(u*u)/(2*Math.max(.3,h))-.02)),E<u-.3&&x<Hn.vLine&&(d=Math.max(-yt.bService,Math.min(d,-(u*u)/(2*Math.max(1,h-.8))))),e.notch=d>=0?d/yt.aMax:d/yt.bService}let f=e.estop?4:yt.jerk,p=d,y=e.aCmd??0,g=y+Math.max(-f*o,Math.min(f*o,p-y));e.aCmd=g;let m=g_(u),M=0,w=0,v=0;if(g>=0)M=Math.min(v_(u,c,e.powerScale),g*l+m),M=Math.max(0,M);else{let T=-g*l-m;T>0&&(w=e.estop||!e.regenOK?0:Math.min(x_(u,c),T),v=T-w)}let b=(M-w-v-m)/l,S=u+b*o;S<=0&&(S=0,u===0&&(b=0)),e.s+=(u+S)/2*o,e.v=S,e.a=S===0&&u===0?0:b,e.tractionF=M,e.regenF=w,e.frictionF=v,e.powerW=M*u/.88-w*u*.8+yt.auxLoad,e.powerW>0?e.kwhIn+=e.powerW*o/36e5:e.kwhRegen+=-e.powerW*o/36e5,e.t+=o},r=o=>{if(e.mode==="dwell"){e.doorT+=o;let c=Bi,l=e.doorT,u=c.release,d=u+c.open,h=d+c.dwell,f=h+c.close,p=f+c.interlock;l<u?e.door=0:l<d?e.door=(l-u)/c.open:l<h?e.door=1:l<f?e.door=1-(l-h)/c.close:e.door=0;let y=l<u?"released":l<d?"opening":l<h?"open":l<f?"closing":"locked";if(y!==e.doorPhase&&(e.doorPhase=y,y==="opening"&&t("door",`Doors released and opening at ${e.lastStop().name}`),y==="closing"&&t("door","Doors closing"),y==="locked"&&t("door","All doors closed and locked - traction interlock made")),l>=p&&!e.hold){if(e.next>=pn.length){e.stopIdx=0,e.next=1,e.s=pn[0].pos,e.doorT=0,t("info","Journey complete - restarting from London King's Cross");return}e.mode="run",t("depart",`Departed ${e.lastStop().name} for ${e.nextStop().name}`)}}else!e.estop&&!e.hold&&e.v===0&&e.auto&&e.distToStop()<3&&(e.mode="dwell",e.doorT=0,e.door=0,e.doorPhase="released",e.stopIdx=e.next,e.next=e.next+1,e.arrivedAt=e.t,e.stopErr=e.s-e.lastPos(),e.s=e.lastPos(),t("arrive",`Arrived at ${e.lastStop().name}`))},a=()=>{if(e.mode==="dwell"||e.hold||e.estop||!e.auto)return 1;let o=Math.max(e.v,1),c=e.distToStop()-n(o,.85),l=e.s-e.lastPos(),u=Math.min(Math.max(0,c-2500)/2500,Math.max(0,l-1800)/2500);return 1+(e.rate-1)*Math.max(0,Math.min(1,u))};return e.step=o=>{if(e.paused)return;let c=a();e.eff+=(c-e.eff)*Math.min(1,o*2.5),c<e.eff&&(e.eff=Math.max(c,e.eff-o*e.eff*2.5));let l=o*e.eff,u=Math.max(1,Math.ceil(l/.05));for(let d=0;d<u;d++)s(l/u);e.dist+=e.v*o,r(o),e.estop&&e.v===0&&!e.estopLogged&&(e.estopLogged=!0,t("alert","Emergency brake: train at stand"))},e.cmd={pause:(o=!e.paused)=>{e.paused=o,t("info",o?"Simulation paused":"Simulation resumed")},hold:(o=!e.hold)=>{if(e.mode==="dwell"){e.hold=o,t("info",o?"Held at platform":"Hold released");return}e.hold=o,t(o?"brake":"info",o?"Stop requested - service brake to stand":"Resumed - driving to next station")},estop:()=>{e.estop=!0,e.estopLogged=!1,t("alert","EMERGENCY BRAKE applied (1.2 m/s\xB2)")},reset:()=>{e.estop&&(e.estop=!1,t("info","Emergency brake reset"))},setAuto:o=>{e.auto=o,o&&(e.notch=0),t("info",o?"Auto driving (driver advisory profile)":"Manual control: master controller")},setNotch:o=>{e.notch=Math.max(-1,Math.min(1,o))},setRate:o=>e.rate=o,setLoad:o=>{e.load=o,e.mass=Jd(o)},skip:()=>{if(e.mode==="dwell"){e.doorT=Math.max(e.doorT,Bi.release+Bi.open+Bi.dwell);return}let o=e.stopPos()-6e3;o>e.s&&(e.s=o,e.v=Math.max(e.v,Hn.vLine),e.aCmd=0,t("info",`Skipped ahead: 6 km before ${e.nextStop().name}`))},approach:(o=320)=>{Object.assign(e,{mode:"run",hold:!1,estop:!1,doorT:0,door:0,doorPhase:"locked"}),e.s=e.stopPos()-o,e.v=Math.min(Hn.vLine,Math.sqrt(2*.85*Math.max(0,o-.8))),e.aCmd=-.85,t("info",`Approaching ${e.nextStop().name}`)},goto:o=>{let c=Math.max(0,Math.min(pn.length-1,o));Object.assign(e,{s:pn[c].pos,v:0,a:0,aCmd:0,mode:"dwell",stopIdx:c,next:c+1,doorT:0,door:0,hold:!1,estop:!1}),t("info",`Train placed at ${pn[c].name}`)}},t("info","Unit 801/1 ready at London King's Cross - pantograph up, 25 kV present"),e}function dh(i){if(i.paused)return{code:"PAUSED",tone:"muted"};if(i.estop)return{code:i.v>0?"EMERGENCY BRAKING":"EMERGENCY STOP",tone:"alert"};if(i.mode==="dwell"){let e=i.doorPhase;return i.hold?{code:"HELD AT PLATFORM",tone:"warn"}:{code:e==="open"||e==="opening"?"AT PLATFORM \xB7 DOORS OPEN":e==="locked"?"READY TO DEPART":"AT PLATFORM",tone:"info"}}return i.hold?{code:i.v>0?"STOPPING":"STOPPED",tone:"warn"}:i.a>.05?{code:"ACCELERATING",tone:"ok"}:i.a<-.08?{code:i.distToStop()<6e3?`ARRIVING \xB7 ${i.nextStop().short||i.nextStop().name}`:"BRAKING",tone:"info"}:{code:i.v>1?"CRUISING":"STANDING",tone:"ok"}}var sa=i=>{let e=Math.sin(i*127.1+311.7)*43758.5453;return e-Math.floor(e)},__=(i,e)=>{let t=Math.floor(e),n=e-t,s=n*n*(3-2*n);return(sa(i*31.7+t)*(1-s)+sa(i*31.7+t+1)*s)*2-1},y_=i=>[...i].reduce((e,t)=>(e*33+t.charCodeAt(0))%100003,7),ni={hvac:{name:"HVAC compressor fault",where:"Coach C \xB7 saloon HVAC",system:"hvac",coach:"C",device:"852003-hvacUnit",story:"Saloon temperature drifts above set-point; the platform raises a comfort warning before passengers complain."},axle:{name:"Hot axle-box bearing",where:"Coach B \xB7 bogie 2 \xB7 axle 1",system:"running",coach:"B",device:"852002-axleTemp-B2-A1",story:"One bearing heats up much faster than its neighbours: a trend alert minutes before a wayside hot-axle detector would trip."},door:{name:"Door obstruction",where:"Coach D \xB7 door 1 left",system:"doors",coach:"D",device:"852004-doorSensor-1L",story:"At the next closing the leaf is obstructed and not proven locked: departure is blocked until it is cleared."},network:{name:"E-ATI ring B link down",where:"Coach C \xB7 network switch",system:"tcms",coach:"C",device:"852003-switch",story:"One ring of the dual-routed Ethernet backbone drops; ring A carries all traffic (redundancy confirmed in S1)."},ohl:{name:"Loss of overhead supply",where:"Pantograph \xB7 25 kV",system:"power",coach:"A",device:"852001-pantograph",story:"Line voltage lost: VCB opens, regen unavailable, the generator unit starts and provides emergency traction and hotel power (S1)."}};function Qd(i){let e={},t={},n=[],s={state:"standby",t:0},r=(f,p,y)=>{n.some(g=>g.fault===p&&g.text===y)||(n.unshift({t:i.t,kind:f,fault:p,text:y}),n.length>30&&(n.length=30),i.log(f==="alert"?"alert":"warn",y))},a=Object.fromEntries(Wt.map((f,p)=>[f.id,Math.round((f.seats.first+f.seats.standard)*(.45+.4*sa(p+3)))])),o=-1,c=f=>{e[f]===void 0&&(e[f]=i.t,i.log("warn",`Fault injected: ${ni[f].name} (${ni[f].where})`))},l=f=>{if(f===void 0){Object.keys(e).forEach(l);return}if(e[f]!==void 0){delete e[f],f==="door"&&(i.hold=!1);for(let p=n.length-1;p>=0;p--)n[p].fault===f&&n.splice(p,1);i.log("info",`Cleared: ${ni[f].name}`)}};return{st:t,alerts:n,active:e,inject:c,clear:l,update:f=>{let p=i.v,y=p*3.6,g=13,m=e.ohl===void 0;if(m)s.state="standby",i.powerScale=1,i.regenOK=!0;else{let v=i.t-e.ohl;s.state=v<2?"starting":v<9?"cranking":"running",i.powerScale=s.state==="running"?.19:0,i.regenOK=!1,v>.5&&r("alert","ohl","Line voltage lost - VCB open, traction lost"),s.state==="running"&&r("warn","ohl","Generator unit running - illustrative emergency traction; output not specified")}i.stopIdx!==o&&i.mode==="dwell"&&(o=i.stopIdx,Wt.forEach((v,b)=>{let S=v.seats.first+v.seats.standard;a[v.id]=Math.round(S*Math.min(1.05,.3+.6*sa(o*7+b)*i.load*1.6))}));let M=i.tractionF/3,w=i.frictionF/(1.2*i.mass);for(let v of Kt){let b=y_(v.id),S=(C,L=.15)=>__(b+C,f*L),T=v.pos,x=null,E="",P="ok";switch(v.type){case"switch":{let C=e.network!==void 0&&v.coach==="C";E=C?"Ring A up \xB7 Ring B DOWN":"Ring A up \xB7 Ring B up",P=C?"warn":"ok",C&&r("warn","network","E-ATI ring B down at coach C - running on ring A");break}case"doorCtrl":case"doorSensor":{let C=T.side==="L",L=C?i.door:0;e.door!==void 0&&v.coach==="D"&&T.door===0&&T.side==="L"&&i.mode==="dwell"&&(i.doorPhase==="closing"||i.doorPhase==="locked")?(P="alert",E="Obstruction \xB7 not proven locked",r("alert","door","Door D1L obstructed - not proven locked, departure inhibited"),i.hold=!0):L>.99?E="Open":L>.01?E=i.doorPhase==="closing"?"Closing":"Opening":E=i.mode==="dwell"&&C&&i.doorPhase==="released"?"Released":"Closed & locked",x=L,v.type==="doorCtrl"&&(E+=` \xB7 cycle ${(3.1+.2*S(1,.01)).toFixed(1)} s`);break}case"doorAccess":{let C=i.mode==="dwell"&&T.side==="L"&&i.doorPhase!=="locked";E=C?"Enabled (lit)":"Disabled",P=C?"ok":"off";break}case"doorEgress":E="Normal \xB7 not operated";break;case"extDisplay":E=`Coach ${v.coach} \xB7 ${i.nextStop().short||i.nextStop().name}`;break;case"hvacCtrl":case"tempSensor":{let C=e.hvac!==void 0&&v.coach==="C"?Math.min(1,(i.t-e.hvac)/90):0;x=21.5+.35*S(2,.05)+C*6.2,E=`${x.toFixed(1)} \xB0C (set 21.5)`,P=x>26?"alert":x>24?"warn":"ok",P!=="ok"&&r(P,"hvac",`Coach C saloon ${x.toFixed(1)} \xB0C - above set-point`);break}case"hvacUnit":{let C=e.hvac!==void 0&&v.coach==="C";x=C?g+6:12+1.5*S(3,.05),E=C?`Compressor FAULT \xB7 supply ${x.toFixed(1)} \xB0C`:`Cooling stage 1 \xB7 supply ${x.toFixed(1)} \xB0C`,P=C?"alert":"ok",!m&&s.state!=="running"&&(E="Load shed - no auxiliary supply",P="warn");break}case"gangwayCtrl":E="Auto \xB7 closed";break;case"axleTemp":{let C=e.axle!==void 0&&v.id===ni.axle.device?Math.min(1,(i.t-e.axle)/120):0;x=g+9+.28*p+2*S(4,.03)+C*(68+.2*p),E=`${x.toFixed(0)} \xB0C`,P=x>90?"alert":x>65?"warn":"ok",P!=="ok"&&r(P,"axle",`Axle-box B2-A1 coach B at ${x.toFixed(0)} \xB0C (fleet avg ${(g+9+.28*p).toFixed(0)} \xB0C)`);break}case"vibration":{x=.04+.009*p+.05*Math.abs(S(5,1.3))*(p/50),E=`${x.toFixed(2)} m/s\xB2 RMS`;break}case"brakePress":{let C=i.mode==="dwell"||i.v===0&&i.hold?1.6:0;x=Math.max(C,Math.min(3.8,w*3.8+(i.estop?3.8:0))),E=`${x.toFixed(2)} bar`;break}case"mainRes":{x=10-(f*.012+sa(b))%1*1.4,E=`${x.toFixed(2)} bar`;break}case"pantograph":{let C=v.coach==="A";x=m?25+.5*S(6,.2):0,E=C?m?`Raised \xB7 ${x.toFixed(1)} kV \xB7 ${(95+18*S(7,1.1)).toFixed(0)} N`:"Raised \xB7 NO LINE VOLTAGE":"Lowered",P=C?m?"ok":"alert":"off";break}case"vcb":E=v.coach==="A"?m?"Closed":"OPEN (no supply)":"Open (pantograph down)",P=v.coach==="A"?m?"ok":"alert":"off";break;case"energy":E=`${i.kwhIn.toFixed(1)} kWh in \xB7 ${i.kwhRegen.toFixed(1)} kWh regen`,P=v.coach==="A"?"ok":"off";break;case"converter":{x=M*p/1e3;let C=34+Math.min(30,x/30)+S(8,.05);E=i.powerScale===0?"Inhibited - no supply":`${x.toFixed(0)} kW \xB7 ${C.toFixed(0)} \xB0C`,P=i.powerScale===0?"warn":"ok";break}case"aps":{x=m||s.state==="running"?92+18*S(9,.04):0,E=x>0?`${x.toFixed(0)} kVA of 240 \xB7 110 V DC`:"No input - battery only",P=x>0?"ok":"warn";break}case"otmr":E=v.coach==="E"?`Recording \xB7 ${y.toFixed(0)} km/h \xB7 ${i.doorPhase==="locked"||i.mode!=="dwell"?"doors locked":"doors released"}`:"Recording (trailing cab)";break;case"gu":E={standby:"Standby (emergency use only)",starting:"Starting\u2026",cranking:"Running up\u2026",running:"RUNNING \xB7 emergency mode; output not specified"}[s.state],P=s.state==="standby"?"ok":"warn";break;case"gps":E=`3D fix \xB7 ${(i.s/1e3).toFixed(1)} km from KGX`;break;case"etcs":E=v.coach==="E"?"AWS/TPWS active \xB7 ETCS on-board ready":"Isolated (trailing cab)",P=v.coach==="E"?"ok":"off";break;case"masterCtrl":E=v.coach==="E"?i.notch>.02?`Power ${Math.round(i.notch*100)} %`:i.notch<-.02?`Brake ${Math.round(-i.notch*100)} %`:"Coast / off":"Cab shut down",P=v.coach==="E"?"ok":"off";break;case"kitchen":x=3.4+.4*S(10,.03),E=`Chiller ${x.toFixed(1)} \xB0C \xB7 galley on`;break;case"paxCount":{x=a[v.vehicle],E=`${x} on board`;break}default:E=$s[v.type]?.name||""}t[v.id]={value:x,text:E,status:P}}},vehicleStatus:f=>{let p="ok";for(let y of Kt){if(y.vehicle!==f)continue;let g=t[y.id]?.status;if(g==="alert")return"alert";g==="warn"&&(p="warn")}return p},systemStatus:f=>{let p="ok";for(let y of Kt){if(y.system!==f)continue;let g=t[y.id]?.status;if(g==="alert")return"alert";g==="warn"&&(p="warn")}return p},passengers:a,gu:s,FAULTS:ni}}var fh=new xt;fh.setAttribute("position",new je([-1,3,0,-1,-1,0,3,-1,0],3));fh.setAttribute("uv",new je([0,2,0,0,2,0],2));var S_=new Tn(1,1);var M_=i=>i.isMeshNormalMaterial||i.isMeshDepthMaterial||i.isMeshDistanceMaterial;function ef(i,e,t){i.shadowMap.type===So&&(i.shadowMap.type=mi);let n=i.getRenderTarget(),s=t.map(({scene:r,materials:a=[],target:o=null,lights:c=null,override:l=!1})=>{let u=r;if(!u){u=new Ei;for(let d of a)u.add(new Ee(l||M_(d)?S_:fh,d))}return i.setRenderTarget(o),i.compileAsync(u,e,c)});return i.setRenderTarget(n),Promise.all(s)}var Et=(i,e="")=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${e}>${i}</svg>`,$t={overview:Et('<path d="M3 15c0-3 2.5-6 7-6h6.5c2.5 0 4.5 1.6 4.5 3.6V15H3z"/><path d="M5 18h14"/><circle cx="7" cy="18" r="1.2"/><circle cx="17" cy="18" r="1.2"/><path d="M9 12h3"/>'),vehicles:Et('<rect x="2" y="8" width="6" height="8" rx="1.5"/><rect x="9" y="8" width="6" height="8" rx="1"/><rect x="16" y="8" width="6" height="8" rx="1.5"/><path d="M4 19h16"/>'),systems:Et('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'),devices:Et('<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>'),monitoring:Et('<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>'),stations:Et('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/>'),specs:Et('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),play:Et('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>'),pause:Et('<rect x="7" y="5" width="3.4" height="14" rx="1" fill="currentColor"/><rect x="13.6" y="5" width="3.4" height="14" rx="1" fill="currentColor"/>'),stop:Et('<rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/>'),resume:Et('<path d="M5 12a7 7 0 1 0 2-5"/><path d="M5 4v4h4"/>'),estop:Et('<path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z"/><path d="M12 8v5M12 16.2v.1"/>'),skip:Et('<path d="M5 6l7 6-7 6zM13 6l7 6-7 6z" fill="currentColor"/>'),tour:Et('<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/>'),info:Et('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/>'),full:Et('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),train:Et('<path d="M5 16V8a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v8z" fill="currentColor"/><path d="M8 20l2-3M16 20l-2-3"/>'),panto:Et('<path d="M4 20h16M8 20l4-8 4 8M12 12l-3-5h8" />'),motor:Et('<circle cx="12" cy="12" r="7"/><path d="M12 8v8M9 10l3-2 3 2"/>'),cab:Et('<path d="M4 17c0-6 4-10 10-10h6v10z"/>'),explode:Et('<rect x="3" y="9" width="5" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="16" y="9" width="5" height="6" rx="1"/><path d="M2 5l3 2M22 5l-3 2"/>'),xray:Et('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),sound:Et('<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),mute:Et('<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/>'),close:Et('<path d="M6 6l12 12M18 6L6 18"/>'),target:Et('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>')};var ph=[{id:"brakes",name:"Brakes",short:"BRK",inBrief:!0,summary:"Electro-pneumatic disc brakes blended with regenerative braking from the traction motors.",facts:[{t:"Brake control: electrically actuated pneumatic brake",src:["S1"],conf:"confirmed"},{t:"Regenerative braking on motor cars; energy meter records regeneration",src:["S1","S2"],conf:"confirmed"},{t:"Deceleration: 1.0 m/s\xB2 service, 1.20 m/s\xB2 emergency",src:["S1"],conf:"confirmed"},{t:"Blend: regen first, friction brake tops up; friction only below ~10 km/h",src:[],conf:"inferred"}],parts:["bogie","disc"],monitoring:"Brake cylinder pressure per bogie, regen vs friction share, brake test results, pad wear trend."},{id:"doors",name:"Passenger Doors",short:"DOR",inBrief:!0,summary:"Two single-leaf pocket sliding doors per side per car, with selective door operation at short platforms.",facts:[{t:"Single-leaf pocket sliding, 2 per side per car",src:["S2"],conf:"confirmed"},{t:"Selective door operation (SDO) from GPS train location",src:["S1"],conf:"confirmed"},{t:"Doors may close and lock up to one minute before departure",src:["S3"],conf:"confirmed"},{t:"External display next to each door shows coach letter and destination",src:["S3"],conf:"confirmed"}],parts:["door"],monitoring:"Closed-and-locked status, open/close cycle time, obstruction events, SDO enablement."},{id:"gangway",name:"Gangway Doors",short:"GWY",inBrief:!0,summary:"Interior doors between saloon and vestibule/gangway, with a sealed gangway between cars.",facts:[{t:"Glazed interior saloon doors (visible in the saloon photo)",src:["S7"],conf:"confirmed"},{t:"Automatic opening and a per-door controller",src:[],conf:"inferred"}],parts:["gangway"],monitoring:"Cycle count, stuck-open/closed faults, motor current."},{id:"hvac",name:"Saloon HVAC",short:"HVC",inBrief:!0,summary:"Roof-mounted heating/cooling units with internal ventilation fans; air-tight body limits pressure waves.",facts:[{t:"Air conditioning: heater/cooler with internal ventilation fan",src:["S1"],conf:"confirmed"},{t:"Car bodies are air-tight; airtightness control interlocked with TCMS/ETCS",src:["S1"],conf:"confirmed"},{t:"Roof units sit at the car ends (roof fairings in the elevation)",src:["S7"],conf:"inferred"}],parts:["hvac"],monitoring:"Saloon temperature vs set-point, supply air temperature, compressor state, CO\u2082 / occupancy."},{id:"aps",name:"APS",short:"APS",inBrief:!0,longName:"Auxiliary Power Supply",summary:"Static converters fed from the traction DC link supply 400 V AC and the 110 V DC battery charger.",facts:[{t:"Rated 240 kVA",src:["S1"],conf:"confirmed"},{t:"Draws from the DC stage of the traction system",src:["S1"],conf:"confirmed"},{t:"Outputs AC 400 V 3-phase and DC 110 V via battery charger",src:["S1"],conf:"confirmed"},{t:"Several APS units run in parallel for redundancy",src:["S1"],conf:"confirmed"}],parts:["aps"],monitoring:"Output load (kVA), 400 V bus voltage, battery voltage and charge current, converter temperature."},{id:"otmr",name:"OTMR",short:"OTMR",inBrief:!0,longName:"On-Train Monitoring Recorder",summary:"The on-train data recorder (OTDR) and juridical recording unit (JRU) log speed, controls, brakes and doors.",facts:[{t:"RGS-compliant integrated OTDR and JRU fitted",src:["S1"],conf:"confirmed"},{t:"Recorded data can be sent to wayside systems on demand",src:["S1"],conf:"confirmed"},{t:'"OTMR" is the UK term; S1 calls the device OTDR',src:["S1","S8"],conf:"inferred"}],parts:["otmr"],monitoring:"Recorder health, storage, last download, event markers (emergency brake, AWS, TPWS)."},{id:"catering",name:"Catering",short:"CAT",inBrief:!0,summary:"Kitchen in the first-class driving car and a caf\xE9 bar / retail preparation room in standard class.",facts:[{t:"Kitchen in DPTF; preparation room for on-board retail in MS",src:["S1"],conf:"confirmed"},{t:"Caf\xE9 bar in coach B on 5-car Azuma",src:["S3"],conf:"confirmed"}],parts:["catering"],monitoring:"Fridge/chiller temperatures, boiler and oven power, galley isolation status."},{id:"traction",name:"Traction",short:"TRC",summary:"IGBT converter/inverters use 226 kW continuous-rated motors; the order table lists 2,712 kW electric power for the 5-car variant.",facts:[{t:"IGBT converter/inverter + brake chopper",src:["S1"],conf:"confirmed"},{t:"226 kW continuous motor rating; 2,712 kW 5-car train-level electric power in the order table",src:["S1","S4"],conf:"confirmed"},{t:"Figure 7 labels one traction-motor group \xD74; it does not establish the total count per train",src:["S1"],conf:"confirmed"}],parts:["traction"],monitoring:"Tractive effort, motor current, converter temperature, wheel-slip/slide events."},{id:"power",name:"Pantograph & HV",short:"HV",summary:"Pantograph, vacuum circuit breaker and main transformer take 25 kV 50 Hz from the overhead line.",facts:[{t:"25 kV 50 Hz AC overhead, pantograph current collection",src:["S1","S2"],conf:"confirmed"},{t:"VCB switching controlled automatically for neutral sections",src:["S1"],conf:"confirmed"},{t:"Pantographs on both driving cars (DPTS/DPTF)",src:["S1","S7"],conf:"confirmed"}],parts:["pantograph"],monitoring:"Line voltage, VCB state, pantograph up/down, contact force and arcing."},{id:"gu",name:"Generator Unit",short:"GU",summary:"Class 801 has one GU in 5\u20139-car formations and two in 10\u201312-car formations for auxiliary/emergency capability.",facts:[{t:"Class 801: one GU for 5\u20139 cars; two GUs for 10\u201312 cars; not routine bi-mode traction",src:["S1"],conf:"confirmed"},{t:"MTU 12V 1600 R80L engine: V12, 21 L, 700 kW at 1,900 rpm; 560/700 kW map notation is unexplained",src:["S1","S5","S6"],conf:"confirmed"},{t:"Automatic fire-fighting system (high-pressure nitrogen + water)",src:["S1"],conf:"confirmed"},{t:"Placed under coach C in this demo",src:[],conf:"inferred"}],parts:["gu"],monitoring:"Engine state, fuel level, coolant temperature, urea (SCR) level, fire system readiness."},{id:"tcms",name:"TCMS & Data",short:"TCMS",summary:"The E-ATI Ethernet backbone links every car; on-board servers talk to wayside systems over 3G/Wi-Fi.",facts:[{t:"E-ATI: Ethernet backbone with fully independent dual routing, SIL2",src:["S1"],conf:"confirmed"},{t:"Real-time status to wayside; daily timetables and seat data downloaded",src:["S1"],conf:"confirmed"},{t:"Counts passengers per car and announces less-crowded cars",src:["S1"],conf:"confirmed"},{t:"GPS location drives PIS, SDO, seat reservation display and driver advisory",src:["S1"],conf:"confirmed"}],parts:["tcms"],monitoring:"Network ring health, server status, data link quality, passenger load per car."},{id:"safety",name:"Train Protection",short:"ATP",summary:"AWS and TPWS for legacy signalling and on-board ETCS Level 2, linked to TCMS and GSM-R.",facts:[{t:"AWS / TPWS fitted; ETCS Level 2 (Hitachi, SIL4)",src:["S1","S2"],conf:"confirmed"},{t:"Train data shared between ETCS, TCMS and GSM-R radio",src:["S1"],conf:"confirmed"}],parts:["safety"],monitoring:"ETCS mode and level, intervention events, AWS/TPWS isolation status, radio link."},{id:"running",name:"Bogies & Running Gear",short:"BOG",summary:"Bolsterless bogies: motor bogies on MS/MC, trailer bogies under the driving cars.",facts:[{t:"Bolsterless bogies designed for stability and low track damage",src:["S1"],conf:"confirmed"},{t:"Inner-frame trailer bogies on 9-car TS cars (not used in the 5-car set)",src:["S1"],conf:"confirmed"}],parts:["bogie"],monitoring:"Axle-box temperature, bogie vibration / ride quality, wheel-flat detection, air-spring pressure."}];var mh={S1:{title:"Development of Class 800/801 High-speed Rolling Stock for UK Intercity Express Programme",detail:"Hitachi Review Vol. 63 (2014) No. 10, pp. 646-654",file:"materials/docs/Develop_of_class_800_801.pdf"},S2:{title:"British Rail Class 801 - Wikipedia (saved copy)",detail:"Infobox, fleet details, operations, named units",file:"materials/wiki/British Rail Class 801 - Wikipedia.html"},S3:{title:"LNER Azuma Coach Layouts (5, 9 and 10 coach trains)",detail:"LNER2710 seat maps, update V3",file:"materials/docs/LNER2710_Azuma_Seat_Maps_Update_V3.pdf"},S4:{title:"Table 1: Inter City Express classes 800, 801 and 802",detail:"Orders, power, tare mass, power-to-weight",file:"materials/docs/Table-1-Hitachi-800-802-orders-V3-Avenir.pdf"},S5:{title:"MTU 12V 1600 rail diesel engine, EU Stage IIIB",detail:"Rolls-Royce / MTU spec sheet 32310481",file:"materials/docs/32310481_Rail_spec_12V1600_St3b.pdf"},S6:{title:"MTU Rail Power for the UK & Ireland (map, 2018)",detail:"UK network map and PowerPack applications",file:"materials/docs/Karte_England_MTU-Bahnprojekte_EN_2018_lay2.pdf"},S7:{title:"Reference photographs and side elevations",detail:"h1.jpg / h3.jpg (exterior), h2.jpg (saloon), h4.png (5-car elevation), LNER_Class_801_2.png (9-car elevation)",file:"materials/images/"},S8:{title:"Project brief",detail:"Example vehicle ids, systems and devices supplied with the request",file:"(prompt)"},S9:{title:"Lumo Class 810 Aurora visual reference images",detail:"Image-1, Image-3 and Image-4; exterior appearance only, not a source for Class 801 specifications",file:"materials/images/"},S10:{title:"Train interior walkthrough reference images",detail:"Interior appearance only; 180 images across the supplied tour folders",file:"tour/"}},ra={confirmed:{label:"Confirmed",hint:"Stated in repository materials"},inferred:{label:"Inferred",hint:"Reasoned approximation, not stated in materials"},demo:{label:"Demo value",hint:"Simulated or placeholder for demonstration"},brief:{label:"From brief",hint:"Given in the project brief, not in materials"}};var b_=90;function tf(i,e=()=>{}){let{setMode:t,selectCar:n,selectSystem:s,selectDevice:r,rig:a,S:o,mon:c,view:l,caption:u,st:d,renderPanel:h}=i,f=[{d:9,run:()=>{t("overview"),a.setView("hero"),u("Hitachi AT300 \xB7 Class 801","LNER Azuma","An electric intercity train for the East Coast Main Line: five cars, 129.7 m over couplers, up to 201 km/h, drawing 25 kV AC from the overhead line.",8.5)}},{d:9,run:()=>{o.mode==="dwell"&&(o.doorT=Math.max(o.doorT,Bi.release+Bi.open+Bi.dwell-.5)),a.setView("front"),u("Departure","Doors close, interlock made, away","Every door is proven closed and locked before traction is allowed. The train then pulls away at up to 0.70 m/s\xB2 (Hitachi spec).",8.5)}},{d:9,run:()=>{a.setView("speed"),u("Traction","2,712 kW from twelve 226 kW motors","Three motor cars with IGBT converters. The gauges, the effort bar and the energy meter all read the same physics model that moves the train.",8.5)}},{d:10,run:()=>{t("vehicles"),n("852005",!1),l.explodeTarget=1,a.focus(Cl),u("Formation","DPTS \xB7 MS \xB7 MS \xB7 MC \xB7 DPTF","Two driving pantograph trailers at the ends, three motor cars in between. Coach letters E to A, vehicle ids 852005 to 852001.",9.5)}},{d:8,run:()=>{l.explodeTarget=0,n("852004"),u("Vehicle","Coach D \xB7 Motor Composite","First and standard class seating over a traction converter and the auxiliary power supply. Click any car to inspect it.",7.5)}},{d:9,run:()=>{t("systems"),s("power"),u("Systems \xB7 Power","Pantograph and 25 kV supply","The trailing pantograph collects 25 kV 50 Hz. The vacuum circuit breaker opens automatically through neutral sections.",8.5)}},{d:9,run:()=>{s("brakes"),u("Systems \xB7 Brakes","Regenerative first, EP disc brakes to stop","Service braking at 1.0 m/s\xB2, emergency at 1.2 m/s\xB2. Regeneration returns energy to the line; friction brakes take over at low speed.",8.5)}},{d:8,run:()=>{s("doors"),u("Systems \xB7 Passenger doors","Two single-leaf pocket doors per side, per car","Selective door operation uses the GPS train position at short platforms. Each door has an external coach display.",7.5)}},{d:9,run:()=>{d.devCar="852005",d.devCat="access",t("devices"),r("852005-doorAccess-1L"),u("Devices","Door Access and Door Egress devices","Device types from the brief, placed at every door, with switches and controllers on each car. Each one carries its source and confidence.",8.5)}},{d:11,run:()=>{d.devCat="all",t("monitoring"),a.setView("side"),c.inject("axle"),u("Monitoring","A bearing starts to run hot","One axle-box on coach B heats up far faster than its neighbours. The platform flags it as a trend, minutes before a wayside detector would trip.",10.5)}},{d:11,run:()=>{c.clear("axle"),c.inject("ohl"),a.setView("panto"),u("Monitoring \xB7 Resilience","Overhead supply lost","Line voltage drops, the breaker opens and regeneration is unavailable. The generator unit starts and provides emergency traction and hotel power.",10.5)}},{d:14,run:()=>{c.clear(),t("stations"),o.cmd.approach(300),d.station=o.nextStop().id,h(),a.setView("trackside"),u("Stations",`Arriving at ${o.nextStop().name}`,"The auto-driver follows a braking curve to the stop mark. The station boards, platform and route map follow the journey.",13.5)}},{d:23,run:()=>{a.setView("hero"),u("Arrival","Braking to the stop mark, then doors release","Regeneration does most of the braking; the EP friction brake finishes the stop. Doors release only at a stand, on the platform side, and passenger counts per car update.",22)}},{d:9,run:()=>{t("overview"),a.setView("hero"),u("Your turn","Explore the Azuma","Use the modes on the left, drag to orbit, click a car or a device. Press T to restart this tour at any time.",8.5)}}],p={running:!1,i:0,t:0,idle:0};return p.start=(y=!1)=>{p.running=!0,p.i=0,p.t=0,p.idle=0,o.paused&&o.cmd.pause(!1),o.estop&&o.cmd.reset(),o.hold=!1,o.cmd.setAuto(!0),f[0].run(),e()},p.stop=()=>{p.running&&(p.running=!1,l.explodeTarget=0,e())},p.touch=()=>{p.idle=0},p.step=y=>{if(!p.running){p.idle+=y,p.idle>b_&&p.start();return}p.t+=y,p.t>=f[p.i].d&&(p.t=0,p.i=(p.i+1)%f.length,p.i===0&&(p.i=1),f[p.i].run())},p}var vh=340,nf=150,Pl=[51.35,56.15],E_=[-3.35,.15],w_=Math.cos(54*Math.PI/180),sf=(vh-30)/(Pl[1]-Pl[0]),T_=sf*w_,gh=(i,e)=>[15+(i-Pl[0])*sf,18+(E_[1]-e)*T_];function xh(i,e,t){let n=i.map(d=>gh(d.lat,d.lon)),s=n.map((d,h)=>`${h?"L":"M"}${d[0].toFixed(1)} ${d[1].toFixed(1)}`).join(" "),r=e.s/1e3,a=n[0],o=0;for(let d=1;d<i.length;d++){if(r<=i[d].km){let h=(r-i[d-1].km)/(i[d].km-i[d-1].km);a=[n[d-1][0]+(n[d][0]-n[d-1][0])*h,n[d-1][1]+(n[d][1]-n[d-1][1])*h],o=d-1;break}a=n[d],o=d}let c=n.slice(0,o+1).map((d,h)=>`${h?"L":"M"}${d[0].toFixed(1)} ${d[1].toFixed(1)}`).join(" ")+` L${a[0].toFixed(1)} ${a[1].toFixed(1)}`,l=Kd.filter(d=>d.lat<Pl[1]+.05).map(d=>{let[h,f]=gh(d.lat,d.lon),[p,y]=gh(53.522,-1.14);return`<path class="lnd" d="M${p} ${y} L${h} ${f}"/><circle class="ctx" cx="${h}" cy="${f}" r="3"/><text class="ctx" x="${h}" y="${f+13}" text-anchor="middle">${d.name}</text>`}).join(""),u=i.map((d,h)=>{let[f,p]=n[h],y={KGX:[0,14,"start"],PBO:[0,-9,"middle"],YRK:[0,-9,"middle"],DAR:[-4,15,"end"],NCL:[4,-9,"start"],EDB:[0,15,"end"]}[d.id]||[0,-9,"middle"],g=d.stop?`<text class="stop" x="${f+y[0]}" y="${p+y[1]}" text-anchor="${y[2]}">${d.short||d.name}</text>`:"";return`<circle class="s ${d.stop?"stop":""} ${d.id===t?"on":""}" data-act="station" data-id="${d.id}" cx="${f}" cy="${p}" r="${d.stop?4.2:2.6}"><title>${d.name}</title></circle>${g}`}).join("");return`<svg class="map" viewBox="0 0 ${vh} ${nf}">${l}<path class="ln" d="${s}"/><path class="done" d="${c}"/>${u}
+  }`,ce=new Ee(new ye(3e3,.22,.5),Al(ht,{scrollUniform:t,roughness:.9,taps:1}));ce.position.set(0,-.42,3.05),ce.receiveShadow=!0,ce.castShadow=!0,e.add(ce);let fe=3,ge=new ft,ve=Math.ceil(900/fe),Me=fn(new ye(.11,1.35,.11),qd(new Pe({color:"#6b5440",roughness:.9}),.11),ve);for(let _=0;_<ve;_++)c(Me,_,-450+_*fe,-.95+.67,9.2);Me.castShadow=!0,ge.add(Me),e.add(ge);let ze=new Pe({color:"#8d9196",roughness:.5,metalness:.6});for(let _ of[.35,.75,1.15]){let N=new Ee(new ye(3e3,.012,.012),ze);N.position.set(0,-.95+_,9.2),e.add(N)}let Le=new ft;{let _=ch(911),N=new Is(1,1),O=260,G=fn(N,new Pe({color:"#ffffff",roughness:.9,flatShading:!0}),O*3),j=new Ge,de=new Pe({color:"#a9a69f",roughness:.85}),K=new Pe({color:"#1d1f22",roughness:.6}),A=[];for(let F=0;F<O;F++){let $=_()<.55?6.2+_()*2.6:10+_()*40;A.push([_()*He,$,.35+_()*.9,_()])}for(let F=0;F<3;F++){let $=(F-1)*He;A.forEach(([ie,_e,pe,ae],Ae)=>{c(G,F*O+Ae,ie+$,-.95+pe*.45,_e,pe*1.3,pe*.8,pe,ae*6),G.setColorAt(F*O+Ae,j.setHSL(.22+.08*ae,.45,.16+.1*ae))});let Z=$+1150,ee=new Ee(new ye(9,.9,30),de);ee.position.set(Z,8.6,-1.5);for(let ie of[-4.3,4.3]){let _e=new Ee(new ye(.35,1.1,30),de);_e.position.set(Z+ie,9.6,-1.5),Le.add(_e)}for(let ie of[12.5,-15.5]){let _e=new Ee(new ye(10,10,3),de);_e.position.set(Z,3.6,ie),Le.add(_e)}Le.add(ee);let he=$+520,ne=new Ee(new pt(.09,.11,4.4,10),new Pe({color:"#c9ccd0",roughness:.5,metalness:.4}));ne.position.set(he,1.25,2.7);let le=new Ee(new ye(.42,1.25,.32),K);le.position.set(he,3.2,2.7);let U=new Ee(new Ds(.09,12,8),new Pe({color:"#103a1a",emissive:"#22ff66",emissiveIntensity:2.2}));U.position.set(he+.17,2.85,2.7);let xe=new Ee(new ye(.06,1.6,.9),K);xe.position.set(he+.2,3.2,2.7),Le.add(ne,le,U,xe)}Le.traverse(F=>{F.isMesh&&(F.castShadow=!0,F.receiveShadow=!0)}),Le.add(G),G.castShadow=!0}e.add(Le);let Qe=1609.344/4,k=[];{let _=new Pe({color:"#f2f2ee",roughness:.6});for(let N=0;N<6;N++){let O=new ft,G=new Ee(new ye(.1,1.6,.1),_);G.position.y=.5;let j=document.createElement("canvas");j.width=256,j.height=192;let de=new wn(j);de.colorSpace=Pt,de.wrapS=Fn,de.repeat.x=-1,de.anisotropy=8;let K=new Ee(new Tn(.75,.56),new Pe({map:de,roughness:.5}));K.position.set(0,1.25,.06);let A=new Ee(new ye(.79,.6,.05),_);A.position.y=1.25,O.add(G,K,A),O.position.z=3.7,O.traverse(F=>F.isMesh&&(F.castShadow=!0)),e.add(O),k.push({g:O,can:j,tex:de,k:-1})}}let at=(_,N)=>{let O=_.can.getContext("2d");O.fillStyle="#fbfbf7",O.fillRect(0,0,256,192),O.strokeStyle="#111",O.lineWidth=8,O.strokeRect(6,6,244,180),O.fillStyle="#111",O.textAlign="center",O.textBaseline="middle";let G=Math.floor(N/4),j=N%4;O.font="800 112px Inter, Arial, sans-serif",O.fillText(String(G),j?104:128,100),j&&(O.font="700 64px Inter, Arial, sans-serif",O.fillText(["","\xBC","\xBD","\xBE"][j],200,108)),_.tex.needsUpdate=!0},Ke=p_();Ke.group.visible=!1,e.add(Ke.group);let I=({dist:_,s:N,stations:O,eff:G,blur:j=0})=>{t.value=_%2e4,hh.value=j;let de=1-Ut.smoothstep(j,.03,.12);M.opacity=de,v.opacity=de,b.visible=de>.01,b.position.x=-(_%mt.sleeper),S.position.x=-(_%mt.span),Se.position.x=-(_%He),Le.position.x=-(_%He),ge.position.x=-(_%fe);let K=Math.floor((N-400)/Qe);k.forEach(($,Z)=>{let ee=K+Z;$.g.visible=G<1.25&&ee>=0,$.k!==ee&&($.k=ee,ee>=0&&at($,ee)),$.g.position.x=Rt+(ee*Qe-N)});let A=null;for(let $ of O){let Z=$.pos-N;Z>-500&&Z<1800&&(!A||Math.abs(Z)<Math.abs(A.pos-N))&&(A=$)}let F=A&&(G<1.6||A.stop);return Ke.group.visible=!!F,F&&(Ke.setName(A),Ke.group.position.x=Rt+(A.pos-N)+12),F?A:null};return e.scale.z=-1,{root:e,update:I,station:Ke,scroll:t}}function p_(){let i=new ft,e=310,t=-e+20,n=mt.platformH,s=mt.platformEdge,r=(M,w,v,b,S)=>{let T=new Ee(M,w);return T.position.set(v,b,S),T.castShadow=!0,T.receiveShadow=!0,i.add(T),T},a=Al(f_,{roughness:.85}),o=new Pe({color:"#6b5a4f",roughness:.9}),c=new Pe({color:"#e9e6df",roughness:.5,metalness:.2}),l=new Pe({color:"#3c4148",roughness:.6,metalness:.3}),u=new Pe({color:"#f1efe9",roughness:.5}),d=new Pe({color:"#2d3136",roughness:.5,metalness:.5});for(let M of[1,-1]){let w=M>0?s:mt.otherZ-s,v=M>0?6:9,b=w+M*v/2;r(new ye(e,.12,v),a,t+e/2,n-.06,b),r(new ye(e,n+.95,v-.1),o,t+e/2,(n-.95)/2-.06,b+M*.05);let S=w+M*(v-.6);for(let T=t+12;T<15;T+=24)M>0||(r(new pt(.06,.08,4.6,8),d,T,n+2.3,S),r(new ye(.7,.12,.25),d,T,n+4.55,S-M*.2));if(M<0)for(let T=t+30;T<-10;T+=34)r(new ye(1.8,.45,.5),d,T,n+.25,S-M*.7);if(M<0){let T=w-4.6;for(let E=-200;E<=-20;E+=10)r(new pt(.12,.14,3.6,10),c,E,n+1.8,T),r(new ye(.16,.18,6.4),c,E,n+3.55,T+.6);let x=r(new ye(186,.14,7.2),l,-110,n+3.8,T+.3);x.rotation.x=.06,r(new ye(186,.55,.08),u,-110,n+3.62,w-.95)}}let h=document.createElement("canvas");h.width=1024,h.height=192;let f=new wn(h);f.colorSpace=Pt,f.anisotropy=8,f.wrapS=Fn,f.repeat.x=-1;let p=new Pe({map:f,roughness:.5}),y=new Pe({color:"#25324d",roughness:.5});for(let M=t+22;M<0;M+=46)for(let w of[1,-1]){let v=w>0?mt.platformEdge+4.6:mt.otherZ-mt.platformEdge-3;if(!(w>0&&M>-150)){for(let b of[0,Math.PI]){let S=r(new Tn(3.6,.68),p,M,n+2.75,v+(b?-.03:.03));S.rotation.y=b,S.castShadow=!1}r(new ye(.08,2.4,.08),y,M-1.6,n+1.2,v),r(new ye(.08,2.4,.08),y,M+1.6,n+1.2,v)}}{let M=new Pe({color:"#8a5440",roughness:.9}),w=new Pe({color:"#3b3f46",roughness:.7}),v=new Pe({color:"#1d2a33",roughness:.15,metalness:.3});r(new ye(70,7,10),M,-110,n+3.5,-21);let b=r(new pt(.1,7.5,3,4,1),w,-110,n+8.5,-21);b.rotation.y=Math.PI/4,b.scale.set(6.6,1,.95);for(let S=-140;S<=-80;S+=6)r(new ye(2.2,2.6,.1),v,S,n+3.6,-15.95)}{let M=new Pe({color:"#5b8fbf",roughness:.55,metalness:.4}),w=46,v=7.6;r(new ye(3,.3,26),M,w,v,-2);for(let b of[-1.35,1.35]){r(new ye(.15,.15,26),M,w+b,v+2.3,-2);for(let S=-14;S<=10;S+=2){let T=r(new ye(.1,2.9,.1),M,w+b,v+1.2,S+.5);T.rotation.x=(S/2%2?1:-1)*.6}}r(new ye(3.4,v+3,3.4),M,w,(v+3)/2-.9,11.4),r(new ye(3.4,v+3,3.4),M,w,(v+3)/2-.9,-15.4)}{let M=ch(7),w=new vr(.22,.95,4,8),v=new Ds(.13,10,8),b=["#2f3b52","#5a3d36","#3e4a3a","#7a6a58","#222428","#8b2f2f","#4d5b6e","#c2b59b"],S=46,T=new vn(w,new Pe({color:"#ffffff",roughness:.8}),S),x=new vn(v,new Pe({color:"#c9a088",roughness:.7}),S),E=new lt,P=new Ge;for(let C=0;C<S;C++){let L=C%4===0?1:-1,H=L>0?-285+M()*120:-250+M()*240,B=L>0?mt.platformEdge+2+M()*3.2:mt.otherZ-mt.platformEdge-2.2-M()*5.5,z=.9+M()*.2;E.makeScale(z,z,z).setPosition(H,n+.72*z,B),T.setMatrixAt(C,E),E.makeScale(z,z,z).setPosition(H,n+1.52*z,B),x.setMatrixAt(C,E),T.setColorAt(C,P.set(b[Math.floor(M()*b.length)]))}T.castShadow=!0,i.add(T,x)}let g="";return{group:i,setName:M=>{if(M.id===g)return;g=M.id;let w=h.getContext("2d");w.fillStyle="#1f2b46",w.fillRect(0,0,1024,192),w.fillStyle="#ffffff",w.fillRect(0,168,1024,6),w.font="700 92px Inter, 'Helvetica Neue', Arial, sans-serif",w.textAlign="center",w.textBaseline="middle";let v=M.name,b=w.measureText(v).width;w.save(),w.translate(512,92),b>960&&w.scale(960/b,1),w.fillText(v,0,0),w.restore(),f.needsUpdate=!0}}}var qs=Math.PI/180,Rl=typeof location<"u"&&new URLSearchParams(location.search).has("snap"),m_=Rt-Tl+23,Cl={tx:4,ty:1.6,tz:0,az:128,el:12,d:118,fov:34},ia={hero:{label:"Hero",key:"1",tx:Rt-8,ty:1.9,tz:0,az:132,el:6,d:40,fov:34},side:{label:"Side",key:"2",tx:0,ty:2.4,tz:0,az:180,el:3.5,d:205,fov:30},front:{label:"Front",key:"3",tx:Rt,ty:2.1,tz:0,az:92,el:4,d:21,fov:34},top:{label:"Top",key:"4",tx:0,ty:0,tz:0,az:180,el:86,d:200,fov:34},follow:{label:"Follow",key:"5",tx:Rt-45,ty:2.5,tz:0,az:-118,el:13,d:92,fov:34},trackside:{label:"Trackside",key:"6",tx:0,ty:2,tz:0,az:0,el:0,d:0,fov:30,special:"trackside"},cab:{label:"Cab",key:"7",tx:Rt-3.5,ty:2.6,tz:0,az:116,el:9,d:10.5,fov:34},bogie:{label:"Bogie",key:"8",tx:Rt-4.9,ty:.55,tz:.8,az:-52,el:6,d:5.6,fov:38},panto:{label:"Pantograph",key:"9",tx:m_,ty:4.3,tz:0,az:142,el:7,d:17,fov:34},speed:{label:"Speed",key:"0",tx:Rt+6,ty:1.55,tz:-1.2,az:-95,el:-.6,d:52,fov:52}};function Zd(i){let e={tx:0,ty:2,tz:0,az:124,el:6,d:40,fov:34},t={az:0,el:0,k:1},n="hero",s=null,r=0,a=null,o=new Set,c={x:0},l=0,u=v=>{n=v,s=null,a=null,o.clear(),t.az=0,t.el=0,t.k=1,v==="trackside"&&(c.x=-1)},d=v=>{s={...ia.hero,...v},a=null,o.clear(),t.az=0,t.el=0,t.k=1},h=({x:v,minX:b,maxX:S})=>{n="interior",s=null,a={x:Ut.clamp(v-4.5,b,S),y:2.8,z:0,minX:b,maxX:S,yaw:0,pitch:0,fov:72},o.clear(),t.az=0,t.el=0,t.k=1},f=(v,b)=>{if(a){a.yaw+=v*.003,a.pitch=Ut.clamp(a.pitch-b*.003,-1.05,1.05);return}t.az-=v*.25,t.el=Ut.clamp(t.el+b*.18,-8,80)},p=v=>{if(a){a.fov=Ut.clamp(a.fov+v*.04,52,82);return}t.k=Ut.clamp(t.k*Math.exp(v*.0012),.25,3.5)},y=(v,b)=>!a||!"wasd".includes(v)?!1:(b?o.add(v):o.delete(v),!0),g=()=>o.clear(),m=v=>((v+180)%360+360)%360-180,M={x:0,t:0};return{update:(v,b,S,T=!1,x=0)=>{if(l=b,M.t+=v,a){let be=Number(o.has("w"))-Number(o.has("s")),He=Number(o.has("d"))-Number(o.has("a")),Ve=Math.hypot(be,He)||1,We=Math.min(v,.1)*1.8/Ve,te=Math.cos(a.yaw),oe=Math.sin(a.yaw);a.x=Ut.clamp(a.x+(be*te-He*oe)*We,a.minX,a.maxX),a.z=Ut.clamp(a.z+(be*oe+He*te)*We,-.38,.38),i.position.set(a.x,a.y,a.z);let Se=Math.cos(a.pitch);return i.lookAt(a.x+Math.cos(a.yaw)*Se,a.y+Math.sin(a.pitch),a.z+Math.sin(a.yaw)*Se),e.tx=a.x,e.ty=a.y,e.tz=a.z,e.az=a.yaw/qs,e.el=a.pitch/qs,e.d=0,e.fov=a.fov,Math.abs(i.fov-a.fov)>.01&&(i.fov=a.fov,i.updateProjectionMatrix()),e}M.x+=(-x*3.2-M.x)*(1-Math.exp(-v/.9));let E,P=!1;if(!s&&n==="trackside"){let be=c.x-b;(c.x<0||be<-Tl-25)&&(c.x=S<1?b-18:b+Math.max(90,S*6),P=!0);let He=Rt+(c.x-b),Ve=new D(He,1.45,-4.4),We=new D(He-42,1.6,-.6),te=Ve.distanceTo(We),oe=Math.atan2(Ve.x-We.x,Ve.z-We.z)/qs+t.az,Se=Math.asin((Ve.y-We.y)/te)/qs+t.el*.3;E={tx:We.x,ty:We.y,tz:We.z,az:oe,el:Se,d:te,fov:56}}else{let be=s||ia[n];r=n==="top"?0:r,E={...be,az:be.az+t.az,el:Ut.clamp(be.el+t.el,-6,88),d:be.d*t.k}}let C=T||Rl||P||n==="trackside"&&!s?1:1-Math.exp(-v/.42);e.az+=m(E.az-e.az)*C;for(let be of["tx","ty","tz","el","d","fov"])e[be]+=(E[be]-e[be])*C;let L=e.el*qs,H=e.az*qs,B=s||n!=="trackside",z=B&&!Rl?M.x:0,X=Math.min(1,S/56),W=M.t,ue=B&&!Rl?X*X*.018*Math.min(1,40/Math.max(e.d,1)):0,J=ue*(Math.sin(W*17.3)*.6+Math.sin(W*29.1+1.3)*.4),se=ue*.5*Math.sin(W*11.7+.4),re=e.tx-z;i.position.set(re+e.d*Math.cos(L)*Math.sin(H),e.ty+J+e.d*Math.sin(L),e.tz+se+e.d*Math.cos(L)*Math.cos(H)),i.position.y<.4&&(i.position.y=.4),i.lookAt(re,e.ty+J*.5,e.tz);let Ie=e.fov+(B&&!Rl?5*X*X:0);return Math.abs(i.fov-Ie)>.01&&(i.fov=Ie,i.updateProjectionMatrix()),e},setView:u,focus:d,enterInterior:h,drag:f,zoom:p,setMoveKey:y,clearMoveKeys:g,cur:e,off:t,get view(){return n},get interiorActive(){return!!a},get custom(){return s},spin:v=>r=v}}var ti=[{id:"KGX",name:"London King's Cross",short:"King's Cross",km:0,stop:!0,lat:51.532,lon:-.123,region:"London",role:"Southern terminus of the ECML and LNER hub",facts:[{t:"First Class 801 services ran Leeds - King's Cross on 16 Sep 2019",src:["S2"],conf:"confirmed"},{t:"9-car 801/2 entered service King's Cross - Edinburgh on 18 Nov 2019",src:["S2"],conf:"confirmed"},{t:"Bounds Green depot serves the London end",src:["S2"],conf:"confirmed"}]},{id:"SVG",name:"Stevenage",km:44.5,stop:!1,lat:51.902,lon:-.207,region:"Hertfordshire",role:"Commuter interchange, passed non-stop in the demo",facts:[]},{id:"PBO",name:"Peterborough",km:122.9,stop:!0,lat:52.575,lon:-.25,region:"Cambridgeshire",role:"Major ECML junction station",facts:[{t:"Infobox photo: LNER Class 801 passing through Peterborough",src:["S2"],conf:"confirmed"},{t:"801229 filmed at speed on the Down Fast between platforms 3 and 4",src:["S2"],conf:"confirmed"},{t:'801225 "Eleanor" photographed at Peterborough',src:["S2"],conf:"confirmed"}]},{id:"GRA",name:"Grantham",km:169.9,stop:!1,lat:52.906,lon:-.642,region:"Lincolnshire",role:"Passed non-stop in the demo",facts:[]},{id:"NNG",name:"Newark North Gate",km:193.3,stop:!1,lat:53.081,lon:-.8,region:"Nottinghamshire",role:"Passed non-stop in the demo",facts:[{t:"Opening day included a King's Cross - Newark Northgate return trip",src:["S2"],conf:"confirmed"}]},{id:"RET",name:"Retford",km:222.9,stop:!1,lat:53.315,lon:-.948,region:"Nottinghamshire",role:"Passed non-stop in the demo",facts:[]},{id:"DON",name:"Doncaster",km:251.2,stop:!1,lat:53.522,lon:-1.14,region:"South Yorkshire",role:"Junction for Leeds; passed non-stop in the demo",facts:[{t:"Doncaster Carr is one of the four Azuma depots",src:["S2"],conf:"confirmed"},{t:"Shown on the MTU UK rail map",src:["S6"],conf:"confirmed"}]},{id:"YRK",name:"York",km:303.4,stop:!0,lat:53.958,lon:-1.093,region:"North Yorkshire",role:"Principal ECML interchange",facts:[{t:"On the ECML route shown in the MTU UK rail map",src:["S6"],conf:"confirmed"}]},{id:"NTR",name:"Northallerton",km:351.5,stop:!1,lat:54.333,lon:-1.441,region:"North Yorkshire",role:"Passed non-stop in the demo",facts:[{t:"Wikipedia photo: five-car Class 801/1 at Northallerton",src:["S2"],conf:"confirmed"}]},{id:"DAR",name:"Darlington",km:373.5,stop:!0,lat:54.52,lon:-1.547,region:"County Durham",role:"Birthplace of the passenger railway",facts:[{t:'Unit 801207 named "Darlington" (Jan 2025) for 200 years of the Stockton & Darlington Railway',src:["S2"],conf:"confirmed"}]},{id:"DHM",name:"Durham",km:409.4,stop:!1,lat:54.779,lon:-1.582,region:"County Durham",role:"Passed non-stop in the demo",facts:[]},{id:"NCL",name:"Newcastle",km:431.7,stop:!0,lat:54.968,lon:-1.617,region:"Tyne and Wear",role:"Major ECML city station",facts:[{t:'Units 801204, 801226 and 801228 "Century" photographed at Newcastle',src:["S2"],conf:"confirmed"},{t:"Listed on the IEP route and MTU UK map",src:["S1","S6"],conf:"confirmed"}]},{id:"ALM",name:"Alnmouth",km:489.6,stop:!1,lat:55.393,lon:-1.637,region:"Northumberland",role:"Passed non-stop in the demo",facts:[]},{id:"BWK",name:"Berwick-upon-Tweed",km:539.2,stop:!1,lat:55.774,lon:-2.011,region:"Northumberland",role:"Last English station on the ECML",facts:[]},{id:"EDB",name:"Edinburgh Waverley",short:"Edinburgh",km:632.6,stop:!0,lat:55.952,lon:-3.189,region:"City of Edinburgh",role:"Northern terminus of the ECML",facts:[{t:"801/2 services King's Cross - Edinburgh since 18 Nov 2019",src:["S2"],conf:"confirmed"},{t:"Craigentinny depot serves the Edinburgh end",src:["S2"],conf:"confirmed"},{t:"Edinburgh, Glasgow, Aberdeen and Inverness shown as IEP destinations",src:["S1"],conf:"confirmed"}]}],Kd=[{id:"LDS",name:"Leeds",lat:53.795,lon:-1.548,note:"First 801 service (Leeds - King's Cross); Neville Hill depot",src:["S2"]},{id:"ABD",name:"Aberdeen",lat:57.144,lon:-2.099,note:"IEP destination (S1); 800/1 cascade to Aberdeen services (S2)",src:["S1","S2"]},{id:"INV",name:"Inverness",lat:57.48,lon:-4.224,note:"IEP destination",src:["S1"]},{id:"GLC",name:"Glasgow",lat:55.858,lon:-4.258,note:"IEP destination",src:["S1"]}],uh={name:"East Coast Main Line",src:["S1","S2"],lineSpeedKmh:201,platformLen:300,note:"Distances and line speed profile are simplified; the demo runs at the train's max operating speed between stations."};var yt={tare:233e3,paxMass:80,seats:302,rotFactor:1.06,power:2712e3*.94,aMax:.7,bService:1,bEmergency:1.2,vMax:201/3.6,davis:[2600,42,5.6],regenPower:2712e3,regenShare:.62,regenFade:[2,4],jerk:.55,auxLoad:14e4},Hn={stations:ti.map(i=>({...i,pos:i.km*1e3})),vLine:uh.lineSpeedKmh/3.6,platformLen:uh.platformLen},pn=Hn.stations.filter(i=>i.stop),Jd=i=>yt.tare+i*yt.seats*yt.paxMass,g_=i=>yt.davis[0]*Math.sign(i)+yt.davis[1]*i+yt.davis[2]*i*i;function v_(i,e,t=1){return Math.min(yt.aMax*e*yt.rotFactor,yt.power*t/Math.max(i,.1))}function x_(i,e){return Math.min(1,Math.max(0,(i-yt.regenFade[0])/(yt.regenFade[1]-yt.regenFade[0])))*Math.min(yt.bService*e*yt.regenShare,yt.regenPower/Math.max(i,.1))}var Bi={release:2,open:3.2,dwell:22,close:3.2,interlock:2.2};function jd({load:i=.55}={}){let e={t:0,s:0,v:0,a:0,load:i,mass:Jd(i),mode:"dwell",stopIdx:0,next:1,doorT:8,door:1,doorPhase:"open",tractionF:0,regenF:0,frictionF:0,powerW:0,kwhIn:0,kwhRegen:0,rate:30,eff:1,notch:0,auto:!0,hold:!1,estop:!1,paused:!1,events:[],dist:0,arrivedAt:0,powerScale:1,regenOK:!0},t=(o,c)=>{e.events.unshift({t:e.t,kind:o,text:c}),e.events.length>40&&(e.events.length=40)};e.log=t,e.stopPos=()=>pn[Math.min(e.next,pn.length-1)].pos,e.lastPos=()=>pn[e.stopIdx].pos,e.distToStop=()=>e.stopPos()-e.s,e.nextStop=()=>pn[Math.min(e.next,pn.length-1)],e.lastStop=()=>pn[e.stopIdx],e.s=pn[0].pos;let n=(o,c)=>o*o/(2*c),s=o=>{let c=e.mass,l=c*yt.rotFactor,u=e.v,d=0,h=e.distToStop();if(e.estop)d=-yt.bEmergency;else if(e.mode==="dwell")d=-yt.bService*.3;else if(e.hold)d=u>.05?-.8:-.2;else if(!e.auto)d=e.notch>=0?e.notch*yt.aMax:e.notch*yt.bService;else{let x=Math.sqrt(Math.max(0,1.7*(h-.8))),E=Math.min(Hn.vLine,x);d=Math.max(-yt.bService,Math.min(yt.aMax,(E-u)*.6)),h<25&&u<3&&(d=Math.max(-yt.bService,-(u*u)/(2*Math.max(.3,h))-.02)),E<u-.3&&x<Hn.vLine&&(d=Math.max(-yt.bService,Math.min(d,-(u*u)/(2*Math.max(1,h-.8))))),e.notch=d>=0?d/yt.aMax:d/yt.bService}let f=e.estop?4:yt.jerk,p=d,y=e.aCmd??0,g=y+Math.max(-f*o,Math.min(f*o,p-y));e.aCmd=g;let m=g_(u),M=0,w=0,v=0;if(g>=0)M=Math.min(v_(u,c,e.powerScale),g*l+m),M=Math.max(0,M);else{let T=-g*l-m;T>0&&(w=e.estop||!e.regenOK?0:Math.min(x_(u,c),T),v=T-w)}let b=(M-w-v-m)/l,S=u+b*o;S<=0&&(S=0,u===0&&(b=0)),e.s+=(u+S)/2*o,e.v=S,e.a=S===0&&u===0?0:b,e.tractionF=M,e.regenF=w,e.frictionF=v,e.powerW=M*u/.88-w*u*.8+yt.auxLoad,e.powerW>0?e.kwhIn+=e.powerW*o/36e5:e.kwhRegen+=-e.powerW*o/36e5,e.t+=o},r=o=>{if(e.mode==="dwell"){e.doorT+=o;let c=Bi,l=e.doorT,u=c.release,d=u+c.open,h=d+c.dwell,f=h+c.close,p=f+c.interlock;l<u?e.door=0:l<d?e.door=(l-u)/c.open:l<h?e.door=1:l<f?e.door=1-(l-h)/c.close:e.door=0;let y=l<u?"released":l<d?"opening":l<h?"open":l<f?"closing":"locked";if(y!==e.doorPhase&&(e.doorPhase=y,y==="opening"&&t("door",`Doors released and opening at ${e.lastStop().name}`),y==="closing"&&t("door","Doors closing"),y==="locked"&&t("door","All doors closed and locked - traction interlock made")),l>=p&&!e.hold){if(e.next>=pn.length){e.stopIdx=0,e.next=1,e.s=pn[0].pos,e.doorT=0,t("info","Journey complete - restarting from London King's Cross");return}e.mode="run",t("depart",`Departed ${e.lastStop().name} for ${e.nextStop().name}`)}}else!e.estop&&!e.hold&&e.v===0&&e.auto&&e.distToStop()<3&&(e.mode="dwell",e.doorT=0,e.door=0,e.doorPhase="released",e.stopIdx=e.next,e.next=e.next+1,e.arrivedAt=e.t,e.stopErr=e.s-e.lastPos(),e.s=e.lastPos(),t("arrive",`Arrived at ${e.lastStop().name}`))},a=()=>{if(e.mode==="dwell"||e.hold||e.estop||!e.auto)return 1;let o=Math.max(e.v,1),c=e.distToStop()-n(o,.85),l=e.s-e.lastPos(),u=Math.min(Math.max(0,c-2500)/2500,Math.max(0,l-1800)/2500);return 1+(e.rate-1)*Math.max(0,Math.min(1,u))};return e.step=o=>{if(e.paused)return;let c=a();e.eff+=(c-e.eff)*Math.min(1,o*2.5),c<e.eff&&(e.eff=Math.max(c,e.eff-o*e.eff*2.5));let l=o*e.eff,u=Math.max(1,Math.ceil(l/.05));for(let d=0;d<u;d++)s(l/u);e.dist+=e.v*o,r(o),e.estop&&e.v===0&&!e.estopLogged&&(e.estopLogged=!0,t("alert","Emergency brake: train at stand"))},e.cmd={pause:(o=!e.paused)=>{e.paused=o,t("info",o?"Simulation paused":"Simulation resumed")},hold:(o=!e.hold)=>{if(e.mode==="dwell"){e.hold=o,t("info",o?"Held at platform":"Hold released");return}e.hold=o,t(o?"brake":"info",o?"Stop requested - service brake to stand":"Resumed - driving to next station")},estop:()=>{e.estop=!0,e.estopLogged=!1,t("alert","EMERGENCY BRAKE applied (1.2 m/s\xB2)")},reset:()=>{e.estop&&(e.estop=!1,t("info","Emergency brake reset"))},setAuto:o=>{e.auto=o,o&&(e.notch=0),t("info",o?"Auto driving (driver advisory profile)":"Manual control: master controller")},setNotch:o=>{e.notch=Math.max(-1,Math.min(1,o))},setRate:o=>e.rate=o,setLoad:o=>{e.load=o,e.mass=Jd(o)},skip:()=>{if(e.mode==="dwell"){e.doorT=Math.max(e.doorT,Bi.release+Bi.open+Bi.dwell);return}let o=e.stopPos()-6e3;o>e.s&&(e.s=o,e.v=Math.max(e.v,Hn.vLine),e.aCmd=0,t("info",`Skipped ahead: 6 km before ${e.nextStop().name}`))},approach:(o=320)=>{Object.assign(e,{mode:"run",hold:!1,estop:!1,doorT:0,door:0,doorPhase:"locked"}),e.s=e.stopPos()-o,e.v=Math.min(Hn.vLine,Math.sqrt(2*.85*Math.max(0,o-.8))),e.aCmd=-.85,t("info",`Approaching ${e.nextStop().name}`)},goto:o=>{let c=Math.max(0,Math.min(pn.length-1,o));Object.assign(e,{s:pn[c].pos,v:0,a:0,aCmd:0,mode:"dwell",stopIdx:c,next:c+1,doorT:0,door:0,hold:!1,estop:!1}),t("info",`Train placed at ${pn[c].name}`)}},t("info","Unit 801/1 ready at London King's Cross - pantograph up, 25 kV present"),e}function dh(i){if(i.paused)return{code:"PAUSED",tone:"muted"};if(i.estop)return{code:i.v>0?"EMERGENCY BRAKING":"EMERGENCY STOP",tone:"alert"};if(i.mode==="dwell"){let e=i.doorPhase;return i.hold?{code:"HELD AT PLATFORM",tone:"warn"}:{code:e==="open"||e==="opening"?"AT PLATFORM \xB7 DOORS OPEN":e==="locked"?"READY TO DEPART":"AT PLATFORM",tone:"info"}}return i.hold?{code:i.v>0?"STOPPING":"STOPPED",tone:"warn"}:i.a>.05?{code:"ACCELERATING",tone:"ok"}:i.a<-.08?{code:i.distToStop()<6e3?`ARRIVING \xB7 ${i.nextStop().short||i.nextStop().name}`:"BRAKING",tone:"info"}:{code:i.v>1?"CRUISING":"STANDING",tone:"ok"}}var sa=i=>{let e=Math.sin(i*127.1+311.7)*43758.5453;return e-Math.floor(e)},__=(i,e)=>{let t=Math.floor(e),n=e-t,s=n*n*(3-2*n);return(sa(i*31.7+t)*(1-s)+sa(i*31.7+t+1)*s)*2-1},y_=i=>[...i].reduce((e,t)=>(e*33+t.charCodeAt(0))%100003,7),ni={hvac:{name:"HVAC compressor fault",where:"Coach C \xB7 saloon HVAC",system:"hvac",coach:"C",device:"852003-hvacUnit",story:"Saloon temperature drifts above set-point; the platform raises a comfort warning before passengers complain."},axle:{name:"Hot axle-box bearing",where:"Coach B \xB7 bogie 2 \xB7 axle 1",system:"running",coach:"B",device:"852002-axleTemp-B2-A1",story:"One bearing heats up much faster than its neighbours: a trend alert minutes before a wayside hot-axle detector would trip."},door:{name:"Door obstruction",where:"Coach D \xB7 door 1 left",system:"doors",coach:"D",device:"852004-doorSensor-1L",story:"At the next closing the leaf is obstructed and not proven locked: departure is blocked until it is cleared."},network:{name:"E-ATI ring B link down",where:"Coach C \xB7 network switch",system:"tcms",coach:"C",device:"852003-switch",story:"One ring of the dual-routed Ethernet backbone drops; ring A carries all traffic (redundancy confirmed in S1)."},ohl:{name:"Loss of overhead supply",where:"Pantograph \xB7 25 kV",system:"power",coach:"A",device:"852001-pantograph",story:"Line voltage lost: VCB opens, regen unavailable, the generator unit starts and provides emergency traction and hotel power (S1)."}};function Qd(i){let e={},t={},n=[],s={state:"standby",t:0},r=(f,p,y)=>{n.some(g=>g.fault===p&&g.text===y)||(n.unshift({t:i.t,kind:f,fault:p,text:y}),n.length>30&&(n.length=30),i.log(f==="alert"?"alert":"warn",y))},a=Object.fromEntries(Wt.map((f,p)=>[f.id,Math.round((f.seats.first+f.seats.standard)*(.45+.4*sa(p+3)))])),o=-1,c=f=>{e[f]===void 0&&(e[f]=i.t,i.log("warn",`Fault injected: ${ni[f].name} (${ni[f].where})`))},l=f=>{if(f===void 0){Object.keys(e).forEach(l);return}if(e[f]!==void 0){delete e[f],f==="door"&&(i.hold=!1);for(let p=n.length-1;p>=0;p--)n[p].fault===f&&n.splice(p,1);i.log("info",`Cleared: ${ni[f].name}`)}};return{st:t,alerts:n,active:e,inject:c,clear:l,update:f=>{let p=i.v,y=p*3.6,g=13,m=e.ohl===void 0;if(m)s.state="standby",i.powerScale=1,i.regenOK=!0;else{let v=i.t-e.ohl;s.state=v<2?"starting":v<9?"cranking":"running",i.powerScale=s.state==="running"?.19:0,i.regenOK=!1,v>.5&&r("alert","ohl","Line voltage lost - VCB open, traction lost"),s.state==="running"&&r("warn","ohl","Generator unit running - illustrative emergency traction; output not specified")}i.stopIdx!==o&&i.mode==="dwell"&&(o=i.stopIdx,Wt.forEach((v,b)=>{let S=v.seats.first+v.seats.standard;a[v.id]=Math.round(S*Math.min(1.05,.3+.6*sa(o*7+b)*i.load*1.6))}));let M=i.tractionF/3,w=i.frictionF/(1.2*i.mass);for(let v of Kt){let b=y_(v.id),S=(C,L=.15)=>__(b+C,f*L),T=v.pos,x=null,E="",P="ok";switch(v.type){case"switch":{let C=e.network!==void 0&&v.coach==="C";E=C?"Ring A up \xB7 Ring B DOWN":"Ring A up \xB7 Ring B up",P=C?"warn":"ok",C&&r("warn","network","E-ATI ring B down at coach C - running on ring A");break}case"doorCtrl":case"doorSensor":{let C=T.side==="L",L=C?i.door:0;e.door!==void 0&&v.coach==="D"&&T.door===0&&T.side==="L"&&i.mode==="dwell"&&(i.doorPhase==="closing"||i.doorPhase==="locked")?(P="alert",E="Obstruction \xB7 not proven locked",r("alert","door","Door D1L obstructed - not proven locked, departure inhibited"),i.hold=!0):L>.99?E="Open":L>.01?E=i.doorPhase==="closing"?"Closing":"Opening":E=i.mode==="dwell"&&C&&i.doorPhase==="released"?"Released":"Closed & locked",x=L,v.type==="doorCtrl"&&(E+=` \xB7 cycle ${(3.1+.2*S(1,.01)).toFixed(1)} s`);break}case"doorAccess":{let C=i.mode==="dwell"&&T.side==="L"&&i.doorPhase!=="locked";E=C?"Enabled (lit)":"Disabled",P=C?"ok":"off";break}case"doorEgress":E="Normal \xB7 not operated";break;case"extDisplay":E=`Coach ${v.coach} \xB7 ${i.nextStop().short||i.nextStop().name}`;break;case"hvacCtrl":case"tempSensor":{let C=e.hvac!==void 0&&v.coach==="C"?Math.min(1,(i.t-e.hvac)/90):0;x=21.5+.35*S(2,.05)+C*6.2,E=`${x.toFixed(1)} \xB0C (set 21.5)`,P=x>26?"alert":x>24?"warn":"ok",P!=="ok"&&r(P,"hvac",`Coach C saloon ${x.toFixed(1)} \xB0C - above set-point`);break}case"hvacUnit":{let C=e.hvac!==void 0&&v.coach==="C";x=C?g+6:12+1.5*S(3,.05),E=C?`Compressor FAULT \xB7 supply ${x.toFixed(1)} \xB0C`:`Cooling stage 1 \xB7 supply ${x.toFixed(1)} \xB0C`,P=C?"alert":"ok",!m&&s.state!=="running"&&(E="Load shed - no auxiliary supply",P="warn");break}case"gangwayCtrl":E="Auto \xB7 closed";break;case"axleTemp":{let C=e.axle!==void 0&&v.id===ni.axle.device?Math.min(1,(i.t-e.axle)/120):0;x=g+9+.28*p+2*S(4,.03)+C*(68+.2*p),E=`${x.toFixed(0)} \xB0C`,P=x>90?"alert":x>65?"warn":"ok",P!=="ok"&&r(P,"axle",`Axle-box B2-A1 coach B at ${x.toFixed(0)} \xB0C (fleet avg ${(g+9+.28*p).toFixed(0)} \xB0C)`);break}case"vibration":{x=.04+.009*p+.05*Math.abs(S(5,1.3))*(p/50),E=`${x.toFixed(2)} m/s\xB2 RMS`;break}case"brakePress":{let C=i.mode==="dwell"||i.v===0&&i.hold?1.6:0;x=Math.max(C,Math.min(3.8,w*3.8+(i.estop?3.8:0))),E=`${x.toFixed(2)} bar`;break}case"mainRes":{x=10-(f*.012+sa(b))%1*1.4,E=`${x.toFixed(2)} bar`;break}case"pantograph":{let C=v.coach==="A";x=m?25+.5*S(6,.2):0,E=C?m?`Raised \xB7 ${x.toFixed(1)} kV \xB7 ${(95+18*S(7,1.1)).toFixed(0)} N`:"Raised \xB7 NO LINE VOLTAGE":"Lowered",P=C?m?"ok":"alert":"off";break}case"vcb":E=v.coach==="A"?m?"Closed":"OPEN (no supply)":"Open (pantograph down)",P=v.coach==="A"?m?"ok":"alert":"off";break;case"energy":E=`${i.kwhIn.toFixed(1)} kWh in \xB7 ${i.kwhRegen.toFixed(1)} kWh regen`,P=v.coach==="A"?"ok":"off";break;case"converter":{x=M*p/1e3;let C=34+Math.min(30,x/30)+S(8,.05);E=i.powerScale===0?"Inhibited - no supply":`${x.toFixed(0)} kW \xB7 ${C.toFixed(0)} \xB0C`,P=i.powerScale===0?"warn":"ok";break}case"aps":{x=m||s.state==="running"?92+18*S(9,.04):0,E=x>0?`${x.toFixed(0)} kVA of 240 \xB7 110 V DC`:"No input - battery only",P=x>0?"ok":"warn";break}case"otmr":E=v.coach==="E"?`Recording \xB7 ${y.toFixed(0)} km/h \xB7 ${i.doorPhase==="locked"||i.mode!=="dwell"?"doors locked":"doors released"}`:"Recording (trailing cab)";break;case"gu":E={standby:"Standby (emergency use only)",starting:"Starting\u2026",cranking:"Running up\u2026",running:"RUNNING \xB7 emergency mode; output not specified"}[s.state],P=s.state==="standby"?"ok":"warn";break;case"gps":E=`3D fix \xB7 ${(i.s/1e3).toFixed(1)} km from KGX`;break;case"etcs":E=v.coach==="E"?"AWS/TPWS active \xB7 ETCS on-board ready":"Isolated (trailing cab)",P=v.coach==="E"?"ok":"off";break;case"masterCtrl":E=v.coach==="E"?i.notch>.02?`Power ${Math.round(i.notch*100)} %`:i.notch<-.02?`Brake ${Math.round(-i.notch*100)} %`:"Coast / off":"Cab shut down",P=v.coach==="E"?"ok":"off";break;case"kitchen":x=3.4+.4*S(10,.03),E=`Chiller ${x.toFixed(1)} \xB0C \xB7 galley on`;break;case"paxCount":{x=a[v.vehicle],E=`${x} on board`;break}default:E=$s[v.type]?.name||""}t[v.id]={value:x,text:E,status:P}}},vehicleStatus:f=>{let p="ok";for(let y of Kt){if(y.vehicle!==f)continue;let g=t[y.id]?.status;if(g==="alert")return"alert";g==="warn"&&(p="warn")}return p},systemStatus:f=>{let p="ok";for(let y of Kt){if(y.system!==f)continue;let g=t[y.id]?.status;if(g==="alert")return"alert";g==="warn"&&(p="warn")}return p},passengers:a,gu:s,FAULTS:ni}}var fh=new xt;fh.setAttribute("position",new je([-1,3,0,-1,-1,0,3,-1,0],3));fh.setAttribute("uv",new je([0,2,0,0,2,0],2));var S_=new Tn(1,1);var M_=i=>i.isMeshNormalMaterial||i.isMeshDepthMaterial||i.isMeshDistanceMaterial;function ef(i,e,t){i.shadowMap.type===So&&(i.shadowMap.type=mi);let n=i.getRenderTarget(),s=t.map(({scene:r,materials:a=[],target:o=null,lights:c=null,override:l=!1})=>{let u=r;if(!u){u=new Ei;for(let d of a)u.add(new Ee(l||M_(d)?S_:fh,d))}return i.setRenderTarget(o),i.compileAsync(u,e,c)});return i.setRenderTarget(n),Promise.all(s)}var Et=(i,e="")=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${e}>${i}</svg>`,$t={overview:Et('<path d="M3 15c0-3 2.5-6 7-6h6.5c2.5 0 4.5 1.6 4.5 3.6V15H3z"/><path d="M5 18h14"/><circle cx="7" cy="18" r="1.2"/><circle cx="17" cy="18" r="1.2"/><path d="M9 12h3"/>'),vehicles:Et('<rect x="2" y="8" width="6" height="8" rx="1.5"/><rect x="9" y="8" width="6" height="8" rx="1"/><rect x="16" y="8" width="6" height="8" rx="1.5"/><path d="M4 19h16"/>'),systems:Et('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'),devices:Et('<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>'),monitoring:Et('<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>'),stations:Et('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/>'),specs:Et('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),play:Et('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>'),pause:Et('<rect x="7" y="5" width="3.4" height="14" rx="1" fill="currentColor"/><rect x="13.6" y="5" width="3.4" height="14" rx="1" fill="currentColor"/>'),stop:Et('<rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/>'),resume:Et('<path d="M5 12a7 7 0 1 0 2-5"/><path d="M5 4v4h4"/>'),estop:Et('<path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z"/><path d="M12 8v5M12 16.2v.1"/>'),skip:Et('<path d="M5 6l7 6-7 6zM13 6l7 6-7 6z" fill="currentColor"/>'),tour:Et('<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/>'),info:Et('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/>'),full:Et('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),train:Et('<path d="M5 16V8a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v8z" fill="currentColor"/><path d="M8 20l2-3M16 20l-2-3"/>'),panto:Et('<path d="M4 20h16M8 20l4-8 4 8M12 12l-3-5h8" />'),motor:Et('<circle cx="12" cy="12" r="7"/><path d="M12 8v8M9 10l3-2 3 2"/>'),cab:Et('<path d="M4 17c0-6 4-10 10-10h6v10z"/>'),explode:Et('<rect x="3" y="9" width="5" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="16" y="9" width="5" height="6" rx="1"/><path d="M2 5l3 2M22 5l-3 2"/>'),xray:Et('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),sound:Et('<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),mute:Et('<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/>'),close:Et('<path d="M6 6l12 12M18 6L6 18"/>'),target:Et('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>')};var ph=[{id:"brakes",name:"Brakes",short:"BRK",inBrief:!0,summary:"Electro-pneumatic disc brakes blended with regenerative braking from the traction motors.",facts:[{t:"Brake control: electrically actuated pneumatic brake",src:["S1"],conf:"confirmed"},{t:"Regenerative braking on motor cars; energy meter records regeneration",src:["S1","S2"],conf:"confirmed"},{t:"Deceleration: 1.0 m/s\xB2 service, 1.20 m/s\xB2 emergency",src:["S1"],conf:"confirmed"},{t:"Blend: regen first, friction brake tops up; friction only below ~10 km/h",src:[],conf:"inferred"}],parts:["bogie","disc"],monitoring:"Brake cylinder pressure per bogie, regen vs friction share, brake test results, pad wear trend."},{id:"doors",name:"Passenger Doors",short:"DOR",inBrief:!0,summary:"Two single-leaf pocket sliding doors per side per car, with selective door operation at short platforms.",facts:[{t:"Single-leaf pocket sliding, 2 per side per car",src:["S2"],conf:"confirmed"},{t:"Selective door operation (SDO) from GPS train location",src:["S1"],conf:"confirmed"},{t:"Doors may close and lock up to one minute before departure",src:["S3"],conf:"confirmed"},{t:"External display next to each door shows coach letter and destination",src:["S3"],conf:"confirmed"}],parts:["door"],monitoring:"Closed-and-locked status, open/close cycle time, obstruction events, SDO enablement."},{id:"gangway",name:"Gangway Doors",short:"GWY",inBrief:!0,summary:"Interior doors between saloon and vestibule/gangway, with a sealed gangway between cars.",facts:[{t:"Glazed interior saloon doors (visible in the saloon photo)",src:["S7"],conf:"confirmed"},{t:"Automatic opening and a per-door controller",src:[],conf:"inferred"}],parts:["gangway"],monitoring:"Cycle count, stuck-open/closed faults, motor current."},{id:"hvac",name:"Saloon HVAC",short:"HVC",inBrief:!0,summary:"Roof-mounted heating/cooling units with internal ventilation fans; air-tight body limits pressure waves.",facts:[{t:"Air conditioning: heater/cooler with internal ventilation fan",src:["S1"],conf:"confirmed"},{t:"Car bodies are air-tight; airtightness control interlocked with TCMS/ETCS",src:["S1"],conf:"confirmed"},{t:"Roof units sit at the car ends (roof fairings in the elevation)",src:["S7"],conf:"inferred"}],parts:["hvac"],monitoring:"Saloon temperature vs set-point, supply air temperature, compressor state, CO\u2082 / occupancy."},{id:"aps",name:"APS",short:"APS",inBrief:!0,longName:"Auxiliary Power Supply",summary:"Static converters fed from the traction DC link supply 400 V AC and the 110 V DC battery charger.",facts:[{t:"Rated 240 kVA",src:["S1"],conf:"confirmed"},{t:"Draws from the DC stage of the traction system",src:["S1"],conf:"confirmed"},{t:"Outputs AC 400 V 3-phase and DC 110 V via battery charger",src:["S1"],conf:"confirmed"},{t:"Several APS units run in parallel for redundancy",src:["S1"],conf:"confirmed"}],parts:["aps"],monitoring:"Output load (kVA), 400 V bus voltage, battery voltage and charge current, converter temperature."},{id:"otmr",name:"OTMR",short:"OTMR",inBrief:!0,longName:"On-Train Monitoring Recorder",summary:"The on-train data recorder (OTDR) and juridical recording unit (JRU) log speed, controls, brakes and doors.",facts:[{t:"RGS-compliant integrated OTDR and JRU fitted",src:["S1"],conf:"confirmed"},{t:"Recorded data can be sent to wayside systems on demand",src:["S1"],conf:"confirmed"},{t:'"OTMR" is the UK term; S1 calls the device OTDR',src:["S1","S8"],conf:"inferred"}],parts:["otmr"],monitoring:"Recorder health, storage, last download, event markers (emergency brake, AWS, TPWS)."},{id:"catering",name:"Catering",short:"CAT",inBrief:!0,summary:"Kitchen in the first-class driving car and a caf\xE9 bar / retail preparation room in standard class.",facts:[{t:"Kitchen in DPTF; preparation room for on-board retail in MS",src:["S1"],conf:"confirmed"},{t:"Caf\xE9 bar in coach B on 5-car Azuma",src:["S3"],conf:"confirmed"}],parts:["catering"],monitoring:"Fridge/chiller temperatures, boiler and oven power, galley isolation status."},{id:"traction",name:"Traction",short:"TRC",summary:"IGBT converter/inverters use 226 kW continuous-rated motors; the order table lists 2,712 kW electric power for the 5-car variant.",facts:[{t:"IGBT converter/inverter + brake chopper",src:["S1"],conf:"confirmed"},{t:"226 kW continuous motor rating; 2,712 kW 5-car train-level electric power in the order table",src:["S1","S4"],conf:"confirmed"},{t:"Figure 7 labels one traction-motor group \xD74; it does not establish the total count per train",src:["S1"],conf:"confirmed"}],parts:["traction"],monitoring:"Tractive effort, motor current, converter temperature, wheel-slip/slide events."},{id:"power",name:"Pantograph & HV",short:"HV",summary:"Pantograph, vacuum circuit breaker and main transformer take 25 kV 50 Hz from the overhead line.",facts:[{t:"25 kV 50 Hz AC overhead, pantograph current collection",src:["S1","S2"],conf:"confirmed"},{t:"VCB switching controlled automatically for neutral sections",src:["S1"],conf:"confirmed"},{t:"Pantographs on both driving cars (DPTS/DPTF)",src:["S1","S7"],conf:"confirmed"}],parts:["pantograph"],monitoring:"Line voltage, VCB state, pantograph up/down, contact force and arcing."},{id:"gu",name:"Generator Unit",short:"GU",summary:"Class 801 has one GU in 5\u20139-car formations and two in 10\u201312-car formations for auxiliary/emergency capability.",facts:[{t:"Class 801: one GU for 5\u20139 cars; two GUs for 10\u201312 cars; not routine bi-mode traction",src:["S1"],conf:"confirmed"},{t:"MTU 12V 1600 R80L engine: V12, 21 L, 700 kW at 1,900 rpm; 560/700 kW map notation is unexplained",src:["S1","S5","S6"],conf:"confirmed"},{t:"Automatic fire-fighting system (high-pressure nitrogen + water)",src:["S1"],conf:"confirmed"},{t:"Placed under coach C in this demo",src:[],conf:"inferred"}],parts:["gu"],monitoring:"Engine state, fuel level, coolant temperature, urea (SCR) level, fire system readiness."},{id:"tcms",name:"TCMS & Data",short:"TCMS",summary:"The E-ATI Ethernet backbone links every car; on-board servers talk to wayside systems over 3G/Wi-Fi.",facts:[{t:"E-ATI: Ethernet backbone with fully independent dual routing, SIL2",src:["S1"],conf:"confirmed"},{t:"Real-time status to wayside; daily timetables and seat data downloaded",src:["S1"],conf:"confirmed"},{t:"Counts passengers per car and announces less-crowded cars",src:["S1"],conf:"confirmed"},{t:"GPS location drives PIS, SDO, seat reservation display and driver advisory",src:["S1"],conf:"confirmed"}],parts:["tcms"],monitoring:"Network ring health, server status, data link quality, passenger load per car."},{id:"safety",name:"Train Protection",short:"ATP",summary:"AWS and TPWS for legacy signalling and on-board ETCS Level 2, linked to TCMS and GSM-R.",facts:[{t:"AWS / TPWS fitted; ETCS Level 2 (Hitachi, SIL4)",src:["S1","S2"],conf:"confirmed"},{t:"Train data shared between ETCS, TCMS and GSM-R radio",src:["S1"],conf:"confirmed"}],parts:["safety"],monitoring:"ETCS mode and level, intervention events, AWS/TPWS isolation status, radio link."},{id:"running",name:"Bogies & Running Gear",short:"BOG",summary:"Bolsterless bogies: motor bogies on MS/MC, trailer bogies under the driving cars.",facts:[{t:"Bolsterless bogies designed for stability and low track damage",src:["S1"],conf:"confirmed"},{t:"Inner-frame trailer bogies on 9-car TS cars (not used in the 5-car set)",src:["S1"],conf:"confirmed"}],parts:["bogie"],monitoring:"Axle-box temperature, bogie vibration / ride quality, wheel-flat detection, air-spring pressure."}];var mh={S1:{title:"Development of Class 800/801 High-speed Rolling Stock for UK Intercity Express Programme",detail:"Hitachi Review Vol. 63 (2014) No. 10, pp. 646-654",file:"materials/docs/Develop_of_class_800_801.pdf"},S2:{title:"British Rail Class 801 - Wikipedia (saved copy)",detail:"Infobox, fleet details, operations, named units",file:"materials/wiki/British Rail Class 801 - Wikipedia.html"},S3:{title:"LNER Azuma Coach Layouts (5, 9 and 10 coach trains)",detail:"LNER2710 seat maps, update V3",file:"materials/docs/LNER2710_Azuma_Seat_Maps_Update_V3.pdf"},S4:{title:"Table 1: Inter City Express classes 800, 801 and 802",detail:"Orders, power, tare mass, power-to-weight",file:"materials/docs/Table-1-Hitachi-800-802-orders-V3-Avenir.pdf"},S5:{title:"MTU 12V 1600 rail diesel engine, EU Stage IIIB",detail:"Rolls-Royce / MTU spec sheet 32310481",file:"materials/docs/32310481_Rail_spec_12V1600_St3b.pdf"},S6:{title:"MTU Rail Power for the UK & Ireland (map, 2018)",detail:"UK network map and PowerPack applications",file:"materials/docs/Karte_England_MTU-Bahnprojekte_EN_2018_lay2.pdf"},S7:{title:"Reference photographs and side elevations",detail:"h1.jpg / h3.jpg (exterior), h2.jpg (saloon), h4.png (5-car elevation), LNER_Class_801_2.png (9-car elevation)",file:"materials/images/"},S8:{title:"Project brief",detail:"Example vehicle ids, systems and devices supplied with the request",file:"(prompt)"},S9:{title:"Lumo Class 810 Aurora visual reference images",detail:"Image-1, Image-3 and Image-4; exterior appearance only, not a source for Class 801 specifications",file:"materials/images/"},S10:{title:"Train interior walkthrough reference images",detail:"Interior appearance only; 180 images across the supplied tour folders",file:"tour/"}},ra={confirmed:{label:"Confirmed",hint:"Stated in repository materials"},inferred:{label:"Inferred",hint:"Reasoned approximation, not stated in materials"},demo:{label:"Demo value",hint:"Simulated or placeholder for demonstration"},brief:{label:"From brief",hint:"Given in the project brief, not in materials"}};var b_=90;function tf(i,e=()=>{}){let{setMode:t,selectCar:n,selectSystem:s,selectDevice:r,rig:a,S:o,mon:c,view:l,caption:u,st:d,renderPanel:h}=i,f=[{d:9,run:()=>{t("overview"),a.setView("hero"),u("Hitachi AT300 \xB7 Class 801","LNER Azuma","An electric intercity train for the East Coast Main Line: five cars, 129.7 m over couplers, up to 201 km/h, drawing 25 kV AC from the overhead line.",8.5)}},{d:9,run:()=>{o.mode==="dwell"&&(o.doorT=Math.max(o.doorT,Bi.release+Bi.open+Bi.dwell-.5)),a.setView("front"),u("Departure","Doors close, interlock made, away","Every door is proven closed and locked before traction is allowed. The train then pulls away at up to 0.70 m/s\xB2 (Hitachi spec).",8.5)}},{d:9,run:()=>{a.setView("speed"),u("Traction","2,712 kW from twelve 226 kW motors","Three motor cars with IGBT converters. The gauges, the effort bar and the energy meter all read the same physics model that moves the train.",8.5)}},{d:10,run:()=>{t("vehicles"),n("852005",!1),l.explodeTarget=1,a.focus(Cl),u("Formation","DPTS \xB7 MS \xB7 MS \xB7 MC \xB7 DPTF","Two driving pantograph trailers at the ends, three motor cars in between. Coach letters E to A, vehicle ids 852005 to 852001.",9.5)}},{d:8,run:()=>{l.explodeTarget=0,n("852004"),u("Vehicle","Coach D \xB7 Motor Composite","First and standard class seating over a traction converter and the auxiliary power supply. Click any car to inspect it.",7.5)}},{d:9,run:()=>{t("systems"),s("power"),u("Systems \xB7 Power","Pantograph and 25 kV supply","The trailing pantograph collects 25 kV 50 Hz. The vacuum circuit breaker opens automatically through neutral sections.",8.5)}},{d:9,run:()=>{s("brakes"),u("Systems \xB7 Brakes","Regenerative first, EP disc brakes to stop","Service braking at 1.0 m/s\xB2, emergency at 1.2 m/s\xB2. Regeneration returns energy to the line; friction brakes take over at low speed.",8.5)}},{d:8,run:()=>{s("doors"),u("Systems \xB7 Passenger doors","Two single-leaf pocket doors per side, per car","Selective door operation uses the GPS train position at short platforms. Each door has an external coach display.",7.5)}},{d:9,run:()=>{d.devCar="852005",d.devCat="access",t("devices"),r("852005-doorAccess-1L"),u("Devices","Door Access and Door Egress devices","Device types from the brief, placed at every door, with switches and controllers on each car. Each one carries its source and confidence.",8.5)}},{d:11,run:()=>{d.devCat="all",t("monitoring"),a.setView("side"),c.inject("axle"),u("Monitoring","A bearing starts to run hot","One axle-box on coach B heats up far faster than its neighbours. The platform flags it as a trend, minutes before a wayside detector would trip.",10.5)}},{d:11,run:()=>{c.clear("axle"),c.inject("ohl"),a.setView("panto"),u("Monitoring \xB7 Resilience","Overhead supply lost","Line voltage drops, the breaker opens and regeneration is unavailable. The generator unit starts and provides emergency traction and hotel power.",10.5)}},{d:14,run:()=>{c.clear(),t("stations"),o.cmd.approach(300),d.station=o.nextStop().id,h(),a.setView("trackside"),u("Stations",`Arriving at ${o.nextStop().name}`,"The auto-driver follows a braking curve to the stop mark. The station boards, platform and route map follow the journey.",13.5)}},{d:23,run:()=>{a.setView("hero"),u("Arrival","Braking to the stop mark, then doors release","Regeneration does most of the braking; the EP friction brake finishes the stop. Doors release only at a stand, on the platform side, and passenger counts per car update.",22)}},{d:9,run:()=>{t("overview"),a.setView("hero"),u("Your turn","Explore the Azuma","Use the modes on the left, drag to orbit, click a car or a device. Press T to restart this tour at any time.",8.5)}}],p={running:!1,i:0,t:0,idle:0};return p.start=(y=!1)=>{p.running=!0,p.i=0,p.t=0,p.idle=0,o.paused&&o.cmd.pause(!1),o.estop&&o.cmd.reset(),o.hold=!1,o.cmd.setAuto(!0),f[0].run(),e()},p.stop=()=>{p.running&&(p.running=!1,l.explodeTarget=0,e())},p.touch=()=>{p.idle=0},p.step=y=>{if(!p.running){p.idle+=y,p.idle>b_&&p.start();return}p.t+=y,p.t>=f[p.i].d&&(p.t=0,p.i=(p.i+1)%f.length,p.i===0&&(p.i=1),f[p.i].run())},p}var vh=340,nf=150,Pl=[51.35,56.15],E_=[-3.35,.15],w_=Math.cos(54*Math.PI/180),sf=(vh-30)/(Pl[1]-Pl[0]),T_=sf*w_,gh=(i,e)=>[15+(i-Pl[0])*sf,18+(E_[1]-e)*T_];function xh(i,e,t){let n=i.map(d=>gh(d.lat,d.lon)),s=n.map((d,h)=>`${h?"L":"M"}${d[0].toFixed(1)} ${d[1].toFixed(1)}`).join(" "),r=e.s/1e3,a=n[0],o=0;for(let d=1;d<i.length;d++){if(r<=i[d].km){let h=(r-i[d-1].km)/(i[d].km-i[d-1].km);a=[n[d-1][0]+(n[d][0]-n[d-1][0])*h,n[d-1][1]+(n[d][1]-n[d-1][1])*h],o=d-1;break}a=n[d],o=d}let c=n.slice(0,o+1).map((d,h)=>`${h?"L":"M"}${d[0].toFixed(1)} ${d[1].toFixed(1)}`).join(" ")+` L${a[0].toFixed(1)} ${a[1].toFixed(1)}`,l=Kd.filter(d=>d.lat<Pl[1]+.05).map(d=>{let[h,f]=gh(d.lat,d.lon),[p,y]=gh(53.522,-1.14);return`<path class="lnd" d="M${p} ${y} L${h} ${f}"/><circle class="ctx" cx="${h}" cy="${f}" r="3"/><text class="ctx" x="${h}" y="${f+13}" text-anchor="middle">${d.name}</text>`}).join(""),u=i.map((d,h)=>{let[f,p]=n[h],y={KGX:[0,14,"start"],PBO:[0,-9,"middle"],YRK:[0,-9,"middle"],DAR:[-4,15,"end"],NCL:[4,-9,"start"],EDB:[0,15,"end"]}[d.id]||[0,-9,"middle"],g=d.stop?`<text class="stop" x="${f+y[0]}" y="${p+y[1]}" text-anchor="${y[2]}">${d.short||d.name}</text>`:"";return`<circle class="s ${d.stop?"stop":""} ${d.id===t?"on":""}" data-act="station" data-id="${d.id}" cx="${f}" cy="${p}" r="${d.stop?4.2:2.6}"><title>${d.name}</title></circle>${g}`}).join("");return`<svg class="map" viewBox="0 0 ${vh} ${nf}">${l}<path class="ln" d="${s}"/><path class="done" d="${c}"/>${u}
     <circle class="trh" cx="${a[0]}" cy="${a[1]}" r="10"/><circle class="tr" cx="${a[0]}" cy="${a[1]}" r="5"/>
     <text x="${vh-8}" y="${nf-6}" text-anchor="end" class="ctx" style="font-size:8px">north \u2192</text></svg>`}function rf(){let i=null,e=null,t=!0,n="",s=0,r=u=>{let d=i.sampleRate*3,h=i.createBuffer(1,d,i.sampleRate),f=h.getChannelData(0),p=0;for(let y=0;y<d;y++){let g=Math.random()*2-1;u?(p=(p+.02*g)/1.02,f[y]=p*3.5):f[y]=g}return h},a=u=>{let d=i.createBufferSource();return d.buffer=u,d.loop=!0,d.start(),d},o=()=>{i=new(window.AudioContext||window.webkitAudioContext);let u=i.createGain();u.gain.value=0;let d=i.createDynamicsCompressor();u.connect(d).connect(i.destination);let h=i.createBiquadFilter();h.type="lowpass",h.frequency.value=200;let f=i.createGain();f.gain.value=0,a(r(!0)).connect(h).connect(f).connect(u);let p=i.createBiquadFilter();p.type="bandpass",p.frequency.value=900,p.Q.value=.6;let y=i.createGain();y.gain.value=0,a(r(!1)).connect(p).connect(y).connect(u);let g=i.createOscillator();g.type="sine";let m=i.createOscillator();m.type="triangle";let M=i.createGain();M.gain.value=0;let w=i.createGain();w.gain.value=.35,g.connect(M),m.connect(w).connect(M),M.connect(u),g.start(),m.start();let v=i.createOscillator();v.frequency.value=100;let b=i.createGain();b.gain.value=.012,v.connect(b).connect(u),v.start();let S=i.createOscillator();S.type="square";let T=i.createBiquadFilter();T.type="lowpass",T.frequency.value=2200;let x=i.createGain();x.gain.value=0,S.connect(T).connect(x).connect(u),S.start(),e={master:u,rollLP:h,rollG:f,windBP:p,windG:y,w1:g,w2:m,whG:M,humG:b,bp:S,bpG:x}},c=()=>{t&&(i||o(),i.state==="suspended"&&i.resume())};return{start:c,update:(u,d=40)=>{if(!i||!e)return;let h=i.currentTime,f=t&&!u.paused,p=Math.max(.04,Math.min(1.4,18/Math.max(4,d)));e.master.gain.setTargetAtTime(f?.55*p:0,h,.15);let y=Math.min(1.1,u.v/55.8);e.rollG.gain.setTargetAtTime(.32*Math.min(1,y*1.4),h,.2),e.rollLP.frequency.setTargetAtTime(140+900*y,h,.2),e.windG.gain.setTargetAtTime(.12*y*y,h,.3),e.windBP.frequency.setTargetAtTime(700+1600*y,h,.3);let g=Math.min(1,(u.tractionF+u.regenF)/18e4),m=55+u.v*14;e.w1.frequency.setTargetAtTime(m,h,.08);let M=1+Math.floor(Math.min(3,u.v/12));if(e.w2.frequency.setTargetAtTime(m*(1.5+M*.5),h,.05),e.whG.gain.setTargetAtTime(.09*g*(u.v>.2?1:.4),h,.12),u.doorPhase!==n&&(u.doorPhase==="closing"&&(s=h+3.2),n=u.doorPhase),h<s){let w=(s-h)%.5;e.bp.frequency.setValueAtTime(w>.25?1200:960,h),e.bpG.gain.setTargetAtTime(.05,h,.01)}else e.bpG.gain.setTargetAtTime(0,h,.02)},get enabled(){return t},toggle(){return t=!t,t?c():e&&e.master.gain.setTargetAtTime(0,i.currentTime,.05),t}}}var Ye=i=>String(i??"").replace(/[&<>"]/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[e]),sn=(i,e=0)=>Number(i).toLocaleString("en-GB",{minimumFractionDigits:e,maximumFractionDigits:e}),qt=(i,e)=>`<span class="cf ${i}" title="${Ye(ra[i]?.hint||"")}">${Ye(ra[i]?.label||i)}</span>${e&&e.length?` <span class="src" title="${Ye(e.map(t=>mh[t]?.title).join(" \xB7 "))}">${e.join(" ")}</span>`:""}`,af=i=>{let e=Math.max(0,Math.floor(i));return`${String(Math.floor(e/3600)).padStart(2,"0")}:${String(Math.floor(e/60)%60).padStart(2,"0")}:${String(e%60).padStart(2,"0")}`},A_=i=>Wt.find(e=>e.id===i);var Il=i=>ph.find(e=>e.id===i),_h=i=>Kt.find(e=>e.id===i),R_=i=>({switch:"SW",doorCtrl:"DC",hvacCtrl:"HC",gangwayCtrl:"GC",masterCtrl:"MC",doorAccess:"DA",doorEgress:"DE",doorSensor:"DS",extDisplay:"PIS",hvacUnit:"HV",tempSensor:"TS",axleTemp:"AT",vibration:"VB",brakePress:"BP",mainRes:"MR",pantograph:"PG",vcb:"VCB",converter:"CV",aps:"APS",otmr:"OTMR",energy:"EM",gu:"GU",gps:"GPS",etcs:"ATP",kitchen:"CAT",paxCount:"PC"})[i]||i.slice(0,3).toUpperCase(),yh=i=>{let e=i.pos,t=[`Coach ${i.coach}`];return e.door!==void 0?t.push(`door ${e.door+1}${e.side}`):e.bogie!==void 0?t.push(`bogie ${e.bogie+1}${e.axle!==void 0?` \xB7 axle ${e.axle+1}`:""}`):t.push(e.zone),t.join(" \xB7 ")},C_=["hvacUnit","axleTemp","brakePress","switch","pantograph","converter","aps","gu","doorSensor","otmr"];function of(i){let{app:e,canvas:t,stage:n,train:s,rig:r,S:a,mon:o,view:c}=i,l={mode:"overview",car:"852005",system:null,device:null,devCar:"852005",devCat:"all",station:null},u={speed:[],axle:[],power:[]},d=document.createElement("div");d.className="ui",d.innerHTML=`
   <div class="hs"></div>
@@ -5358,8 +5359,804 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
     <div class="row"><span class="l">Region</span><span class="v">${Ye(A.region)}</span></div>
     <div class="row"><span class="l">In this demo</span><span class="v">${A.stop?"Scheduled stop":"Passed non-stop"}</span></div>
     ${A.facts.length?`<ul class="facts" style="margin-top:.4rem">${A.facts.map(F=>`<li>${qt(F.conf,F.src)}<span>${Ye(F.t)}</span></li>`).join("")}</ul>`:'<div class="note" style="margin-top:.4rem">No station-specific facts in the materials; listed for route context.</div>'}
-    ${A.stop?`<div class="chips" style="margin-top:.5rem"><button class="chip" data-act="goto" data-id="${A.id}">Place train at ${Ye(A.short||A.name)}</button></div>`:""}</div>`,X="",W=(A=!1)=>{let F=JSON.stringify([l.mode,l.car,l.system,l.device,l.devCar,l.devCat,l.station,c.explodeTarget,c.xrayTarget,Object.keys(o.active).join()]);if(!A&&F===X)return;X=F;let $=B[l.mode](),Z=y.scrollTop;p.innerHTML=$.head,y.innerHTML=$.body,A||(y.scrollTop=Z),f(".rail [data-mode]").forEach(ee=>ee.classList.toggle("on",ee.dataset.mode===l.mode)),ue(!0)},ue=()=>{if(l.mode==="monitoring"){let A=y.querySelector('[data-mon="health"]');A&&(A.innerHTML=Wt.map(ne=>`<div class="hc ${o.vehicleStatus(ne.id)}" data-act="car" data-id="${ne.id}"><b>${ne.coach}</b><span>${ne.id}</span></div>`).join(""));let F=y.querySelector('[data-mon="signals"]');if(F){let ne=ae=>Kt.filter(Ae=>Ae.type===ae).map(Ae=>o.st[Ae.id]?.value??0),le=Math.max(...ne("axleTemp")),U=ne("tempSensor"),xe=Math.max(...ne("brakePress")),ie=ne("mainRes"),_e=ne("paxCount").reduce((ae,Ae)=>ae+Ae,0),pe=[["Supply",T.supply()],["Line voltage",T.lineV()],["Traction power",T.mw()],["Regenerative effort",T.regenKN()],["EP friction effort",T.fricKN()],["Brake cylinder (max)",`${xe.toFixed(2)} bar`],["Main reservoir",`${(ie.reduce((ae,Ae)=>ae+Ae,0)/ie.length).toFixed(2)} bar`],["Hottest axle-box",`${le.toFixed(0)} \xB0C`],["Saloon temp (avg)",`${(U.reduce((ae,Ae)=>ae+Ae,0)/U.length).toFixed(1)} \xB0C`],["Passengers on board",`${sn(_e)}`],["Energy in / regen",`${sn(a.kwhIn)} / ${sn(a.kwhRegen)} kWh`],["Generator unit",o.gu.state==="standby"?"Standby":o.gu.state.toUpperCase()]];F.innerHTML=pe.map(([ae,Ae])=>`<span class="l">${ae}</span><span class="v">${Ye(Ae)}</span>`).join("")}let $=y.querySelector('[data-mon="alerts"]');$&&($.innerHTML=o.alerts.length?o.alerts.map(ne=>`<div class="alert ${ne.kind==="alert"?"":"warn"}"><span class="t">${af(ne.t)}</span><span>${Ye(ne.text)}</span></div>`).join(""):'<div class="empty">No active alerts. All monitored signals within limits.</div>');let Z=y.querySelector('[data-mon="spark"]');if(Z){let ne=(le,U,xe)=>le.length<2?"":`<polyline points="${le.map((_e,pe)=>`${(pe/119*300).toFixed(1)},${(62-_e/U*58).toFixed(1)}`).join(" ")}" fill="none" stroke="${xe}" stroke-width="1.8" vector-effect="non-scaling-stroke"/>`;Z.innerHTML=`<line x1="0" y1="62" x2="300" y2="62" stroke="rgba(14,22,32,.15)"/>${ne(u.speed,225,"#00a6d6")}${ne(u.axle,120,"#e08a00")}`}let ee=y.querySelector('[data-mon="story"]'),he=Object.keys(o.active);ee&&he.length&&(ee.innerHTML=he.map(ne=>`<b>${Ye(ni[ne].name)}.</b> ${Ye(ni[ne].story)}`).join("<br>"))}if((l.mode==="vehicles"||l.mode==="overview")&&y.querySelectorAll(".formation .car").forEach(A=>{let F=o.vehicleStatus(A.dataset.id);A.querySelector(".st").className=`st ${F}`}),l.mode==="devices"&&y.querySelectorAll("[data-dev-live]").forEach(A=>{let F=o.st[A.dataset.devLive];if(!F)return;let $=A.classList.contains("val")?F.text.split(" \xB7 ")[0]:F.text;A.textContent!==$&&(A.textContent=$)}),l.mode==="stations"){let A=y.querySelector("[data-map]");A&&(A.innerHTML=xh(ti,a,l.station))}},J=0,se=()=>{r.interiorActive&&(r.setView("hero"),c.xrayTarget=J)},re=A=>{se(),r.setView(A)},Ie=A=>{se(),r.focus(A)},be=()=>{if(r.interiorActive){se();return}let A=s.cars.find(Z=>Z.v.id===l.car);if(!A)throw new Error(`Unknown coach: ${l.car}`);let F=s.carCentre(l.car);J=c.xrayTarget,c.xrayTarget=1;let $=A.len/2-1.15;r.enterInterior({x:F.x,minX:F.x-$,maxX:F.x+$})},He=A=>{se(),l.mode=A,c.mode=A,A!=="vehicles"&&(c.explodeTarget=0),A==="systems"&&!l.system&&(c.xrayTarget=0),A==="devices"&&(c.xrayTarget=1),(A==="overview"||A==="stations"||A==="specs")&&(c.xrayTarget=0,l.system=null),c.sel=A==="vehicles"?l.car:null,W(!0)},Ve=A=>{let F=s.carCentre(A);Ie({tx:F.x,ty:2,tz:0,az:164,el:9,d:40,fov:34})},We=(A,F=!0)=>{l.car=A,l.devCar=A,c.sel=l.mode==="vehicles"?A:null,F&&Ve(A),W()},te={power:"panto",brakes:"bogie",running:"bogie",doors:"hero",otmr:"cab",safety:"cab",gu:null,aps:null,traction:null,tcms:null,hvac:null,catering:null,gangway:null},oe=(A,F=!0)=>{l.system=A||null;let $=Il(A);if(c.xrayTarget=$&&["otmr","catering","tcms","safety","gangway"].includes($.id)?1:0,$&&F){let Z=te[$.id];if(Z)re(Z);else if(["gu","aps","traction"].includes($.id)){let ee=$.id==="gu"?"852003":($.id==="aps","852004"),he=s.carCentre(ee);Ie({tx:he.x+2,ty:.8,tz:.6,az:-58,el:5,d:8.5,fov:40})}else $.id==="hvac"?Ie({tx:30,ty:3.6,tz:0,az:158,el:24,d:48,fov:34}):($.id==="catering"||$.id==="tcms"||$.id==="gangway")&&Ie({tx:20,ty:2,tz:0,az:154,el:14,d:60,fov:34})}W()},Se=A=>{let F=s.worldOf(A.vehicle,A.pos),$=A.pos.z<-.3?-1:1,Z=A.pos.zone==="roof";A.pos.zone==="bogie"||A.pos.zone==="underframe"?Ie({tx:F.x,ty:Math.max(.5,F.y),tz:.8,az:-52,el:5,d:5.8,fov:38}):A.pos.zone==="interior"||A.pos.zone==="cab"?Ie({tx:F.x,ty:Math.max(2,F.y-.2),tz:0,az:152,el:16,d:10,fov:40}):Ie({tx:F.x,ty:F.y,tz:0,az:$>0?20:160,el:Z?24:8,d:Z?14:13,fov:34}),(A.pos.zone==="interior"||A.pos.zone==="cab")&&(c.xrayTarget=1)},ke=(A,F=!0)=>{l.device=A;let $=_h(A);$&&(l.devCar=l.devCar==="all"?"all":$.vehicle,F&&Se($)),W()},we=new Map,Xe=(A,F,$,Z)=>{let ee=we.get(A);return ee||(ee=document.createElement("div"),ee.className="hot",ee.addEventListener("click",he=>{he.stopPropagation(),k.stop(),Z()}),g.appendChild(ee),we.set(A,ee)),ee.dataset.cls=F,ee._html!==$&&(ee.innerHTML=$,ee._html=$),ee},ht=new D,ce=()=>{let A=[],F=n.camera.position.z,$=c.xray>.5;if(l.mode==="vehicles")for(let ne of Wt){let le=s.carCentre(ne.id,ht);le.y=4.9+c.explode*.9,A.push({key:"car-"+ne.id,pos:le.clone(),cls:`car ${l.car===ne.id?"on lab":""}`,html:`<div class="d"><b>${ne.coach}</b></div><div class="t">${ne.type} \xB7 ${ne.id}<small>${Ye(ne.name)}</small></div>`,click:()=>We(ne.id)})}else if(l.mode==="devices"||l.mode==="systems"&&l.system||l.mode==="monitoring"){let ne;l.mode==="devices"?ne=Kt.filter(le=>(l.devCar==="all"||le.vehicle===l.devCar)&&(l.devCat==="all"||le.category===l.devCat)):l.mode==="systems"?ne=Kt.filter(le=>le.system===l.system&&le.vehicle===l.car):ne=Kt.filter(le=>C_.includes(le.type)&&o.st[le.id]?.status!=="off"&&(le.type!=="axleTemp"||le.pos.axle===0||o.st[le.id]?.status!=="ok")&&(le.type!=="doorSensor"||o.st[le.id]?.status!=="ok")),ne.length>140&&(ne=ne.slice(0,140));for(let le of ne){let U=o.st[le.id]||{},xe=le.pos.z,ie=le.pos.zone==="bogie"||le.pos.zone==="underframe";if(!$&&!ie&&Math.abs(xe)>.5&&Math.sign(xe)!==Math.sign(F))continue;let _e=s.worldOf(le.vehicle,le.pos,new D),pe=l.mode==="monitoring"?U.status||"ok":"",ae=l.device===le.id||l.mode==="monitoring"&&(U.status==="warn"||U.status==="alert");A.push({key:le.id,pos:_e,cls:`dev ${pe} ${ae?"lab":""} ${l.device===le.id?"sel":""}`,html:`<div class="d"></div><div class="t">${Ye(le.name)}<small>${Ye(yh(le))}${U.text?" \xB7 "+Ye(U.text):""}</small></div>`,click:()=>{l.mode!=="devices"&&He("devices"),ke(le.id)}})}}let Z=new Set,ee=n.size.w,he=n.size.h;for(let ne of A){let le=n.project(ne.pos);if(!le||le[0]<-20||le[0]>ee+20||le[1]<-20||le[1]>he+20)continue;let U=Xe(ne.key,ne.cls,ne.html,ne.click);U.className=`hot ${ne.cls}`,U.style.transform=`translate3d(${le[0].toFixed(1)}px, ${le[1].toFixed(1)}px, 0)`,U.style.display="",Z.add(ne.key)}for(let[ne,le]of we)Z.has(ne)||(le.style.display="none")},fe=h(".caption"),ge=0,ve=0,Me=(A,F,$,Z=6)=>{fe.querySelector(".ey").textContent=A,fe.querySelector("h4").textContent=F,fe.querySelector("p").textContent=$,fe.classList.add("show"),ve=performance.now()/1e3,ge=ve+Z},ze=h(".toasts"),Le=null,Ze=(A,F)=>{let $=document.createElement("div");for($.className=`toast ${A}`,$.textContent=F,ze.prepend($),setTimeout(()=>$.classList.add("out"),4200),setTimeout(()=>$.remove(),4700);ze.children.length>4;)ze.lastChild.remove()},k=tf({setMode:He,selectCar:We,selectSystem:oe,selectDevice:ke,rig:r,S:a,mon:o,view:c,caption:Me,st:l,renderPanel:W,focusCar:Ve,train:s},()=>E());Object.defineProperty(l,"tour",{get:()=>k.running,enumerable:!0});let at=rf();addEventListener("pointerdown",()=>at.start(),{capture:!0}),addEventListener("keydown",()=>at.start(),{capture:!0});let Ke=()=>{l.tour&&k.stop(),k.touch()};d.addEventListener("pointerdown",A=>{A.target.closest('[data-act="tour"]')||Ke()}),d.addEventListener("click",A=>{let F=A.target.closest("[data-mode]");if(F){He(F.dataset.mode);return}let $=A.target.closest("[data-view]");if($){re($.dataset.view);return}let Z=A.target.closest("[data-rate]");if(Z){a.cmd.setRate(Number(Z.dataset.rate));return}let ee=A.target.closest("[data-drive]");if(ee){a.cmd.setAuto(ee.dataset.drive==="auto");return}let he=A.target.closest("[data-act]");if(!he)return;let ne=he.dataset.id;switch(he.dataset.act){case"tour":se(),l.tour?k.stop():k.start();break;case"interior":be();break;case"sound":he.innerHTML=at.toggle()?$t.sound:$t.mute;break;case"full":document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();break;case"pause":a.cmd.pause();break;case"hold":a.cmd.hold();break;case"estop":a.estop?a.cmd.reset():a.cmd.estop();break;case"skip":a.cmd.skip();break;case"xray":c.xrayTarget=c.xrayTarget?0:1,W();break;case"explode":c.explodeTarget=c.explodeTarget?0:1,c.explodeTarget&&Ie(Cl),W();break;case"focus-car":Ve(l.car);break;case"car":l.mode!=="vehicles"&&l.mode!=="monitoring"&&He("vehicles"),We(ne);break;case"system":oe(ne);break;case"system-go":A.preventDefault(),He("systems"),oe(ne);break;case"device":ke(ne);break;case"devcar":l.devCar=ne,l.device=null,ne!=="all"&&Ve(ne),W();break;case"devcat":l.devCat=ne,l.device=null,W();break;case"devjump":l.devCat=he.dataset.cat,l.devCar=l.car,He("devices");break;case"devjump-sys":l.devCat="all",l.devCar=l.car,He("devices");break;case"fault":if(o.active[ne]!==void 0)o.clear(ne);else{o.inject(ne);let le=ni[ne],U=_h(le.device);U&&Se(U)}W();break;case"faults-clear":o.clear(),W();break;case"station":l.station=ne,W();break;case"goto":{A.stopPropagation();let le=pn.findIndex(U=>U.id===ne);le>=0&&(a.cmd.goto(le),l.station=ne,re("hero"),W());break}}}),d.addEventListener("input",A=>{A.target.dataset.act==="notch"&&a.cmd.setNotch(Number(A.target.value)/100)});let I=null;t.addEventListener("pointerdown",A=>{Ke(),I={x:A.clientX,y:A.clientY,x0:A.clientX,y0:A.clientY},t.setPointerCapture(A.pointerId),t.classList.add("drag")}),t.addEventListener("pointermove",A=>{I&&(r.drag(A.clientX-I.x,A.clientY-I.y),I.x=A.clientX,I.y=A.clientY)});let _=new Fr;t.addEventListener("pointerup",A=>{if(I&&Math.hypot(A.clientX-I.x0,A.clientY-I.y0)<5){let F=t.getBoundingClientRect();_.setFromCamera(new me((A.clientX-F.left)/F.width*2-1,-((A.clientY-F.top)/F.height)*2+1),n.camera);let $=_.intersectObjects(s.cars.map(Z=>Z.shell),!1)[0];$&&(l.mode!=="vehicles"&&l.mode!=="devices"&&l.mode!=="monitoring"&&He("vehicles"),l.mode==="devices"?(l.devCar=$.object.userData.car,W()):We($.object.userData.car))}I=null,t.classList.remove("drag")}),t.addEventListener("wheel",A=>{A.preventDefault(),Ke(),r.zoom(A.deltaY)},{passive:!1}),addEventListener("keydown",A=>{if(A.target.tagName==="INPUT"||A.altKey||A.ctrlKey||A.metaKey)return;let F=A.key.toLowerCase();if(r.interiorActive&&r.setMoveKey(F,!0)){Ke(),A.preventDefault();return}let $=Object.entries(ia).find(([,Z])=>Z.key===F);if(Ke(),$)re($[0]);else if(F===" ")a.cmd.pause();else if(F==="s")a.cmd.hold();else if(F==="e")(a.estop?a.cmd.reset:a.cmd.estop)();else if(F==="n")a.cmd.skip();else if(F==="m")h('[data-act="sound"]').click();else if(F==="x")c.xrayTarget=c.xrayTarget?0:1,W();else if(F==="t")l.tour?k.stop():k.start();else if(F==="f")document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();else if(F==="escape")l.device=null,l.system=null,c.xrayTarget=0,re("hero"),W();else return;A.preventDefault()}),addEventListener("keyup",A=>r.setMoveKey(A.key.toLowerCase(),!1)),addEventListener("blur",r.clearMoveKeys);let N=()=>{let A=h(".rail").getBoundingClientRect(),F=h(".panel").getBoundingClientRect(),$=h(".top").getBoundingClientRect(),Z=h(".dock").getBoundingClientRect();n.setInsets({l:A.right,r:innerWidth-F.left,t:$.bottom,b:innerHeight-Z.top})};addEventListener("resize",()=>requestAnimationFrame(N)),requestAnimationFrame(N);let O=0,G=0,j=0,de=!1;return W(!0),new URLSearchParams(location.search).has("notour")||k.start(!0),{systemDef:()=>l.mode==="systems"&&l.system?Il(l.system):null,selectedDevice:()=>l.mode==="devices"||l.mode==="monitoring"?l.device:null,beforeStep:(A,F)=>k.step(A,F),frame:(A,F,$)=>{if(de||(de=!0,h(".loader").classList.add("hide")),O+=A,G+=A,j+=A,O>.1&&(O=0,E()),G>.5&&(G=0,ue(),W()),j>1){j=0,u.speed.push(a.v*3.6),u.axle.push(Math.max(...Kt.filter(le=>le.type==="axleTemp").map(le=>o.st[le.id]?.value??0)));for(let le of["speed","axle"])u[le].length>120&&u[le].shift()}ce();let Z=n.camera.position.x,ee=Z>Rt?Z-Rt:Z<Rt-129.7?Rt-129.7-Z:0,he=!r.custom&&r.view==="trackside"?Math.hypot(ee,n.camera.position.z):r.cur.d;at.update(a,he);let ne=performance.now()/1e3;if(fe.classList.contains("show")&&(fe.querySelector(".prog i").style.width=`${Math.min(100,(ne-ve)/(ge-ve)*100)}%`,ne>ge&&fe.classList.remove("show")),a.events[0]&&a.events[0]!==Le){let le=[];for(let U of a.events){if(U===Le)break;le.push(U)}Le=a.events[0];for(let U of le.reverse().slice(-3))["arrive","depart","alert","warn","door","brake"].includes(U.kind)&&Ze(U.kind==="alert"?"alert":U.kind==="warn"?"warn":"",U.text)}$&&l.mode==="stations"&&!l.stationPinned&&l.station!==$.id&&a.mode==="dwell"&&(l.station=$.id,W())},setMode:He,st:l,tour:k}}var Sh=[{samples:4,shadow:4096,pr:2},{samples:2,shadow:2048,pr:1.25},{samples:0,shadow:1024,pr:1}];async function P_(){let i=document.getElementById("app"),e=document.createElement("canvas");e.id="gl",i.appendChild(e),await Promise.all([document.fonts.load("700 40px Inter"),document.fonts.load("500 40px Inter"),document.fonts.load('400 20px "JetBrains Mono"')]).catch(()=>{});let t=new URLSearchParams(location.search),n=Dd(e),s=$d(),r=Yd(n.renderer);n.scene.add(r.root,s.root);let a=Zd(n.camera),o=jd({load:.55}),c=Qd(o),l={mode:"overview",explode:0,explodeTarget:0,sel:null,system:null,xray:0,xrayTarget:0,pantoUp:1,pulse:0},u=t.has("tier")?Number(t.get("tier")):matchMedia("(pointer: coarse)").matches?2:0,d=()=>{let C=innerWidth,L=innerHeight;n.resize(C,L,Math.min(devicePixelRatio||1,Sh[u].pr))},h=()=>{n.setQuality(Sh[u]),d()};h(),addEventListener("resize",d);let f=of({app:i,canvas:e,stage:n,train:s,world:r,rig:a,S:o,mon:c,view:l,setTier:C=>(u=C,h())}),p=C=>s.setCutaway(C,n.camera.position.z),y=new Map,g=[];s.root.traverse(C=>C.isMesh&&C.userData.tags&&!s.gangways.includes(C)&&g.push(C));let m=new Ge("#00a6d6"),M=null,w=(C,L)=>{if(!(!C&&!M)){M=C;for(let H of g){let B=C&&H.userData.tags.some(X=>C.parts.includes(X)||X==="sys:"+C.id),z=H.material;if(H.userData.tags.includes("zone")){z.opacity=B?.28+.12*L:0,H.visible=!!B;continue}y.has(z)||y.set(z,z.emissive?z.emissive.clone():null),z.emissive&&(B?z.emissive.copy(m).multiplyScalar(.22+.2*L):z.emissive.copy(y.get(z)))}for(let H of s.gangways){let B=C&&C.parts.includes("gangway");H.material.emissive.copy(m).multiplyScalar(B?.25+.2*L:0)}}};s.update({dist:0,doorR:0,doorL:1,pantoUp:1,explode:0,wireH:mt.wireH}),r.update({dist:0,s:o.s,stations:Hn.stations,eff:1}),a.update(0,0,0,!0),await ef(n.renderer,n.camera,[{scene:n.scene,target:n.composer.renderTarget1}]).catch(()=>{});let v=performance.now(),b=0,S={n:0,sum:0,age:0,slow:0},T=0,x=null,E=1/60,P=C=>{let L=Math.min(.1,Math.max(0,(C-v)/1e3));v=C,b+=L,u<Sh.length-1&&!t.has("notier")&&(S.age+=L,S.age>2&&(S.sum+=L,S.n++,S.n>=45&&(S.slow=S.sum/S.n>.026?S.slow+1:0,S.sum=0,S.n=0,S.slow>=2&&(u++,h(),S.slow=0)))),f.beforeStep?.(L,b),o.step(L),T+=L,T>.2&&(c.update(b),T=0),l.pulse=.5+.5*Math.sin(b*4.2),l.explode+=(l.explodeTarget-l.explode)*(1-Math.exp(-L/.35)),l.xray+=(l.xrayTarget-l.xray)*(1-Math.exp(-L/.3)),p(l.xray);let H=f.systemDef?.();w(H,l.pulse),s.update({dist:o.dist,doorR:0,doorL:o.mode==="dwell"?o.door:0,pantoUp:l.pantoUp,explode:l.explode,sel:l.sel,pulse:l.pulse,hiDoors:H&&H.id==="doors"?1:0,wireH:mt.wireH,speed:o.v}),E=t.has("snap")?1/60:E+(L-E)*.1;let B=!a.custom&&a.view==="trackside",z=o.paused||B?0:o.v*E*.7;s.devices.update(l.explode,f.selectedDevice?.()||null,l.pulse),x=r.update({dist:o.dist,s:o.s,stations:Hn.stations,eff:o.eff,blur:z});let X=a.update(L,o.dist,o.v,!1,o.paused?0:o.a);n.fitShadow(new D(Ut.clamp(X.tx,Rt-130,Rt),0,0),80),n.render(),f.frame(L,b,x),requestAnimationFrame(P)};requestAnimationFrame(P),window.APP={ready:!0,stage:n,train:s,world:r,rig:a,S:o,mon:c,view:l,ui:f,view_:C=>a.setView(C),info:()=>({tier:u,fps:S.n?S.n/S.sum:null,renderer:n.renderer.getContext().getParameter(n.renderer.getContext().VERSION),calls:n.renderer.info.render.calls,tris:n.renderer.info.render.triangles,s:o.s,v:o.v,mode:o.mode})}}P_();
+    ${A.stop?`<div class="chips" style="margin-top:.5rem"><button class="chip" data-act="goto" data-id="${A.id}">Place train at ${Ye(A.short||A.name)}</button></div>`:""}</div>`,X="",W=(A=!1)=>{let F=JSON.stringify([l.mode,l.car,l.system,l.device,l.devCar,l.devCat,l.station,c.explodeTarget,c.xrayTarget,Object.keys(o.active).join()]);if(!A&&F===X)return;X=F;let $=B[l.mode](),Z=y.scrollTop;p.innerHTML=$.head,y.innerHTML=$.body,A||(y.scrollTop=Z),f(".rail [data-mode]").forEach(ee=>ee.classList.toggle("on",ee.dataset.mode===l.mode)),ue(!0)},ue=()=>{if(l.mode==="monitoring"){let A=y.querySelector('[data-mon="health"]');A&&(A.innerHTML=Wt.map(ne=>`<div class="hc ${o.vehicleStatus(ne.id)}" data-act="car" data-id="${ne.id}"><b>${ne.coach}</b><span>${ne.id}</span></div>`).join(""));let F=y.querySelector('[data-mon="signals"]');if(F){let ne=ae=>Kt.filter(Ae=>Ae.type===ae).map(Ae=>o.st[Ae.id]?.value??0),le=Math.max(...ne("axleTemp")),U=ne("tempSensor"),xe=Math.max(...ne("brakePress")),ie=ne("mainRes"),_e=ne("paxCount").reduce((ae,Ae)=>ae+Ae,0),pe=[["Supply",T.supply()],["Line voltage",T.lineV()],["Traction power",T.mw()],["Regenerative effort",T.regenKN()],["EP friction effort",T.fricKN()],["Brake cylinder (max)",`${xe.toFixed(2)} bar`],["Main reservoir",`${(ie.reduce((ae,Ae)=>ae+Ae,0)/ie.length).toFixed(2)} bar`],["Hottest axle-box",`${le.toFixed(0)} \xB0C`],["Saloon temp (avg)",`${(U.reduce((ae,Ae)=>ae+Ae,0)/U.length).toFixed(1)} \xB0C`],["Passengers on board",`${sn(_e)}`],["Energy in / regen",`${sn(a.kwhIn)} / ${sn(a.kwhRegen)} kWh`],["Generator unit",o.gu.state==="standby"?"Standby":o.gu.state.toUpperCase()]];F.innerHTML=pe.map(([ae,Ae])=>`<span class="l">${ae}</span><span class="v">${Ye(Ae)}</span>`).join("")}let $=y.querySelector('[data-mon="alerts"]');$&&($.innerHTML=o.alerts.length?o.alerts.map(ne=>`<div class="alert ${ne.kind==="alert"?"":"warn"}"><span class="t">${af(ne.t)}</span><span>${Ye(ne.text)}</span></div>`).join(""):'<div class="empty">No active alerts. All monitored signals within limits.</div>');let Z=y.querySelector('[data-mon="spark"]');if(Z){let ne=(le,U,xe)=>le.length<2?"":`<polyline points="${le.map((_e,pe)=>`${(pe/119*300).toFixed(1)},${(62-_e/U*58).toFixed(1)}`).join(" ")}" fill="none" stroke="${xe}" stroke-width="1.8" vector-effect="non-scaling-stroke"/>`;Z.innerHTML=`<line x1="0" y1="62" x2="300" y2="62" stroke="rgba(14,22,32,.15)"/>${ne(u.speed,225,"#00a6d6")}${ne(u.axle,120,"#e08a00")}`}let ee=y.querySelector('[data-mon="story"]'),he=Object.keys(o.active);ee&&he.length&&(ee.innerHTML=he.map(ne=>`<b>${Ye(ni[ne].name)}.</b> ${Ye(ni[ne].story)}`).join("<br>"))}if((l.mode==="vehicles"||l.mode==="overview")&&y.querySelectorAll(".formation .car").forEach(A=>{let F=o.vehicleStatus(A.dataset.id);A.querySelector(".st").className=`st ${F}`}),l.mode==="devices"&&y.querySelectorAll("[data-dev-live]").forEach(A=>{let F=o.st[A.dataset.devLive];if(!F)return;let $=A.classList.contains("val")?F.text.split(" \xB7 ")[0]:F.text;A.textContent!==$&&(A.textContent=$)}),l.mode==="stations"){let A=y.querySelector("[data-map]");A&&(A.innerHTML=xh(ti,a,l.station))}},J=0,se=()=>{r.interiorActive&&(r.setView("hero"),c.xrayTarget=J)},re=A=>{se(),r.setView(A)},Ie=A=>{se(),r.focus(A)},be=()=>{if(r.interiorActive){se();return}let A=s.cars.find(Z=>Z.v.id===l.car);if(!A)throw new Error(`Unknown coach: ${l.car}`);let F=s.carCentre(l.car);J=c.xrayTarget,c.xrayTarget=1;let $=A.len/2-1.15;r.enterInterior({x:F.x,minX:F.x-$,maxX:F.x+$})},He=A=>{se(),l.mode=A,c.mode=A,A!=="vehicles"&&(c.explodeTarget=0),A==="systems"&&!l.system&&(c.xrayTarget=0),A==="devices"&&(c.xrayTarget=1),(A==="overview"||A==="stations"||A==="specs")&&(c.xrayTarget=0,l.system=null),c.sel=A==="vehicles"?l.car:null,W(!0)},Ve=A=>{let F=s.carCentre(A);Ie({tx:F.x,ty:2,tz:0,az:164,el:9,d:40,fov:34})},We=(A,F=!0)=>{l.car=A,l.devCar=A,c.sel=l.mode==="vehicles"?A:null,F&&Ve(A),W()},te={power:"panto",brakes:"bogie",running:"bogie",doors:"hero",otmr:"cab",safety:"cab",gu:null,aps:null,traction:null,tcms:null,hvac:null,catering:null,gangway:null},oe=(A,F=!0)=>{l.system=A||null;let $=Il(A);if(c.xrayTarget=$&&["otmr","catering","tcms","safety","gangway"].includes($.id)?1:0,$&&F){let Z=te[$.id];if(Z)re(Z);else if(["gu","aps","traction"].includes($.id)){let ee=$.id==="gu"?"852003":($.id==="aps","852004"),he=s.carCentre(ee);Ie({tx:he.x+2,ty:.8,tz:.6,az:-58,el:5,d:8.5,fov:40})}else $.id==="hvac"?Ie({tx:30,ty:3.6,tz:0,az:158,el:24,d:48,fov:34}):($.id==="catering"||$.id==="tcms"||$.id==="gangway")&&Ie({tx:20,ty:2,tz:0,az:154,el:14,d:60,fov:34})}W()},Se=A=>{let F=s.worldOf(A.vehicle,A.pos),$=A.pos.z<-.3?-1:1,Z=A.pos.zone==="roof";A.pos.zone==="bogie"||A.pos.zone==="underframe"?Ie({tx:F.x,ty:Math.max(.5,F.y),tz:.8,az:-52,el:5,d:5.8,fov:38}):A.pos.zone==="interior"||A.pos.zone==="cab"?Ie({tx:F.x,ty:Math.max(2,F.y-.2),tz:0,az:152,el:16,d:10,fov:40}):Ie({tx:F.x,ty:F.y,tz:0,az:$>0?20:160,el:Z?24:8,d:Z?14:13,fov:34}),(A.pos.zone==="interior"||A.pos.zone==="cab")&&(c.xrayTarget=1)},ke=(A,F=!0)=>{l.device=A;let $=_h(A);$&&(l.devCar=l.devCar==="all"?"all":$.vehicle,F&&Se($)),W()},we=new Map,Xe=(A,F,$,Z)=>{let ee=we.get(A);return ee||(ee=document.createElement("div"),ee.className="hot",ee.addEventListener("click",he=>{he.stopPropagation(),k.stop(),Z()}),g.appendChild(ee),we.set(A,ee)),ee.dataset.cls=F,ee._html!==$&&(ee.innerHTML=$,ee._html=$),ee},ht=new D,ce=()=>{let A=[],F=n.camera.position.z,$=c.xray>.5;if(l.mode==="vehicles")for(let ne of Wt){let le=s.carCentre(ne.id,ht);le.y=4.9+c.explode*.9,A.push({key:"car-"+ne.id,pos:le.clone(),cls:`car ${l.car===ne.id?"on lab":""}`,html:`<div class="d"><b>${ne.coach}</b></div><div class="t">${ne.type} \xB7 ${ne.id}<small>${Ye(ne.name)}</small></div>`,click:()=>We(ne.id)})}else if(l.mode==="devices"||l.mode==="systems"&&l.system||l.mode==="monitoring"){let ne;l.mode==="devices"?ne=Kt.filter(le=>(l.devCar==="all"||le.vehicle===l.devCar)&&(l.devCat==="all"||le.category===l.devCat)):l.mode==="systems"?ne=Kt.filter(le=>le.system===l.system&&le.vehicle===l.car):ne=Kt.filter(le=>C_.includes(le.type)&&o.st[le.id]?.status!=="off"&&(le.type!=="axleTemp"||le.pos.axle===0||o.st[le.id]?.status!=="ok")&&(le.type!=="doorSensor"||o.st[le.id]?.status!=="ok")),ne.length>140&&(ne=ne.slice(0,140));for(let le of ne){let U=o.st[le.id]||{},xe=le.pos.z,ie=le.pos.zone==="bogie"||le.pos.zone==="underframe";if(!$&&!ie&&Math.abs(xe)>.5&&Math.sign(xe)!==Math.sign(F))continue;let _e=s.worldOf(le.vehicle,le.pos,new D),pe=l.mode==="monitoring"?U.status||"ok":"",ae=l.device===le.id||l.mode==="monitoring"&&(U.status==="warn"||U.status==="alert");A.push({key:le.id,pos:_e,cls:`dev ${pe} ${ae?"lab":""} ${l.device===le.id?"sel":""}`,html:`<div class="d"></div><div class="t">${Ye(le.name)}<small>${Ye(yh(le))}${U.text?" \xB7 "+Ye(U.text):""}</small></div>`,click:()=>{l.mode!=="devices"&&He("devices"),ke(le.id)}})}}let Z=new Set,ee=n.size.w,he=n.size.h;for(let ne of A){let le=n.project(ne.pos);if(!le||le[0]<-20||le[0]>ee+20||le[1]<-20||le[1]>he+20)continue;let U=Xe(ne.key,ne.cls,ne.html,ne.click);U.className=`hot ${ne.cls}`,U.style.transform=`translate3d(${le[0].toFixed(1)}px, ${le[1].toFixed(1)}px, 0)`,U.style.display="",Z.add(ne.key)}for(let[ne,le]of we)Z.has(ne)||(le.style.display="none")},fe=h(".caption"),ge=0,ve=0,Me=(A,F,$,Z=6)=>{fe.querySelector(".ey").textContent=A,fe.querySelector("h4").textContent=F,fe.querySelector("p").textContent=$,fe.classList.add("show"),ve=performance.now()/1e3,ge=ve+Z},ze=h(".toasts"),Le=null,Ze=(A,F)=>{let $=document.createElement("div");for($.className=`toast ${A}`,$.textContent=F,ze.prepend($),setTimeout(()=>$.classList.add("out"),4200),setTimeout(()=>$.remove(),4700);ze.children.length>4;)ze.lastChild.remove()},k=tf({setMode:He,selectCar:We,selectSystem:oe,selectDevice:ke,rig:r,S:a,mon:o,view:c,caption:Me,st:l,renderPanel:W,focusCar:Ve,train:s},()=>E());Object.defineProperty(l,"tour",{get:()=>k.running,enumerable:!0});let at=rf();addEventListener("pointerdown",()=>at.start(),{capture:!0}),addEventListener("keydown",()=>at.start(),{capture:!0});let Ke=()=>{l.tour&&k.stop(),k.touch()};d.addEventListener("pointerdown",A=>{A.target.closest('[data-act="tour"]')||Ke()}),d.addEventListener("click",A=>{let F=A.target.closest("[data-mode]");if(F){He(F.dataset.mode);return}let $=A.target.closest("[data-view]");if($){re($.dataset.view);return}let Z=A.target.closest("[data-rate]");if(Z){a.cmd.setRate(Number(Z.dataset.rate));return}let ee=A.target.closest("[data-drive]");if(ee){a.cmd.setAuto(ee.dataset.drive==="auto");return}let he=A.target.closest("[data-act]");if(!he)return;let ne=he.dataset.id;switch(he.dataset.act){case"tour":se(),l.tour?k.stop():k.start();break;case"interior":be();break;case"sound":he.innerHTML=at.toggle()?$t.sound:$t.mute;break;case"full":document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();break;case"pause":a.cmd.pause();break;case"hold":a.cmd.hold();break;case"estop":a.estop?a.cmd.reset():a.cmd.estop();break;case"skip":a.cmd.skip();break;case"xray":c.xrayTarget=c.xrayTarget?0:1,W();break;case"explode":c.explodeTarget=c.explodeTarget?0:1,c.explodeTarget&&Ie(Cl),W();break;case"focus-car":Ve(l.car);break;case"car":l.mode!=="vehicles"&&l.mode!=="monitoring"&&He("vehicles"),We(ne);break;case"system":oe(ne);break;case"system-go":A.preventDefault(),He("systems"),oe(ne);break;case"device":ke(ne);break;case"devcar":l.devCar=ne,l.device=null,ne!=="all"&&Ve(ne),W();break;case"devcat":l.devCat=ne,l.device=null,W();break;case"devjump":l.devCat=he.dataset.cat,l.devCar=l.car,He("devices");break;case"devjump-sys":l.devCat="all",l.devCar=l.car,He("devices");break;case"fault":if(o.active[ne]!==void 0)o.clear(ne);else{o.inject(ne);let le=ni[ne],U=_h(le.device);U&&Se(U)}W();break;case"faults-clear":o.clear(),W();break;case"station":l.station=ne,W();break;case"goto":{A.stopPropagation();let le=pn.findIndex(U=>U.id===ne);le>=0&&(a.cmd.goto(le),l.station=ne,re("hero"),W());break}}}),d.addEventListener("input",A=>{A.target.dataset.act==="notch"&&a.cmd.setNotch(Number(A.target.value)/100)});let I=null;t.addEventListener("pointerdown",A=>{Ke(),I={x:A.clientX,y:A.clientY,x0:A.clientX,y0:A.clientY},t.setPointerCapture(A.pointerId),t.classList.add("drag")}),t.addEventListener("pointermove",A=>{I&&(r.drag(A.clientX-I.x,A.clientY-I.y),I.x=A.clientX,I.y=A.clientY)});let _=new Fr;t.addEventListener("pointerup",A=>{if(I&&Math.hypot(A.clientX-I.x0,A.clientY-I.y0)<5){let F=t.getBoundingClientRect();_.setFromCamera(new me((A.clientX-F.left)/F.width*2-1,-((A.clientY-F.top)/F.height)*2+1),n.camera);let $=_.intersectObjects(s.cars.map(Z=>Z.shell),!1)[0];$&&(l.mode!=="vehicles"&&l.mode!=="devices"&&l.mode!=="monitoring"&&He("vehicles"),l.mode==="devices"?(l.devCar=$.object.userData.car,W()):We($.object.userData.car))}I=null,t.classList.remove("drag")}),t.addEventListener("wheel",A=>{A.preventDefault(),Ke(),r.zoom(A.deltaY)},{passive:!1}),addEventListener("keydown",A=>{if(A.target.tagName==="INPUT"||A.altKey||A.ctrlKey||A.metaKey)return;let F=A.key.toLowerCase();if(r.interiorActive&&r.setMoveKey(F,!0)){Ke(),A.preventDefault();return}let $=Object.entries(ia).find(([,Z])=>Z.key===F);if(Ke(),$)re($[0]);else if(F===" ")a.cmd.pause();else if(F==="s")a.cmd.hold();else if(F==="e")(a.estop?a.cmd.reset:a.cmd.estop)();else if(F==="n")a.cmd.skip();else if(F==="m")h('[data-act="sound"]').click();else if(F==="x")c.xrayTarget=c.xrayTarget?0:1,W();else if(F==="t")l.tour?k.stop():k.start();else if(F==="f")document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();else if(F==="escape")l.device=null,l.system=null,c.xrayTarget=0,re("hero"),W();else return;A.preventDefault()}),addEventListener("keyup",A=>r.setMoveKey(A.key.toLowerCase(),!1)),addEventListener("blur",r.clearMoveKeys);let N=()=>{let A=h(".rail").getBoundingClientRect(),F=h(".panel").getBoundingClientRect(),$=h(".top").getBoundingClientRect(),Z=h(".dock").getBoundingClientRect();n.setInsets({l:A.right,r:innerWidth-F.left,t:$.bottom,b:innerHeight-Z.top})};addEventListener("resize",()=>requestAnimationFrame(N)),requestAnimationFrame(N);let O=0,G=0,j=0,de=!1;return W(!0),new URLSearchParams(location.search).has("notour")||window.__azumaWalkthroughEnabled||k.start(!0),{systemDef:()=>l.mode==="systems"&&l.system?Il(l.system):null,selectedDevice:()=>l.mode==="devices"||l.mode==="monitoring"?l.device:null,beforeStep:(A,F)=>k.step(A,F),frame:(A,F,$)=>{if(de||(de=!0,h(".loader").classList.add("hide")),O+=A,G+=A,j+=A,O>.1&&(O=0,E()),G>.5&&(G=0,ue(),W()),j>1){j=0,u.speed.push(a.v*3.6),u.axle.push(Math.max(...Kt.filter(le=>le.type==="axleTemp").map(le=>o.st[le.id]?.value??0)));for(let le of["speed","axle"])u[le].length>120&&u[le].shift()}ce();let Z=n.camera.position.x,ee=Z>Rt?Z-Rt:Z<Rt-129.7?Rt-129.7-Z:0,he=!r.custom&&r.view==="trackside"?Math.hypot(ee,n.camera.position.z):r.cur.d;at.update(a,he);let ne=performance.now()/1e3;if(fe.classList.contains("show")&&(fe.querySelector(".prog i").style.width=`${Math.min(100,(ne-ve)/(ge-ve)*100)}%`,ne>ge&&fe.classList.remove("show")),a.events[0]&&a.events[0]!==Le){let le=[];for(let U of a.events){if(U===Le)break;le.push(U)}Le=a.events[0];for(let U of le.reverse().slice(-3))["arrive","depart","alert","warn","door","brake"].includes(U.kind)&&Ze(U.kind==="alert"?"alert":U.kind==="warn"?"warn":"",U.text)}$&&l.mode==="stations"&&!l.stationPinned&&l.station!==$.id&&a.mode==="dwell"&&(l.station=$.id,W())},setMode:He,st:l,tour:k}}var Sh=[{samples:4,shadow:4096,pr:2},{samples:2,shadow:2048,pr:1.25},{samples:0,shadow:1024,pr:1}];async function P_(){let i=document.getElementById("app"),e=document.createElement("canvas");e.id="gl",i.appendChild(e),await Promise.all([document.fonts.load("700 40px Inter"),document.fonts.load("500 40px Inter"),document.fonts.load('400 20px "JetBrains Mono"')]).catch(()=>{});let t=new URLSearchParams(location.search),n=Dd(e),s=$d(),r=Yd(n.renderer);n.scene.add(r.root,s.root);let a=Zd(n.camera),o=jd({load:.55}),c=Qd(o),l={mode:"overview",explode:0,explodeTarget:0,sel:null,system:null,xray:0,xrayTarget:0,pantoUp:1,pulse:0},u=t.has("tier")?Number(t.get("tier")):matchMedia("(pointer: coarse)").matches?2:0,d=()=>{let C=innerWidth,L=innerHeight;n.resize(C,L,Math.min(devicePixelRatio||1,Sh[u].pr))},h=()=>{n.setQuality(Sh[u]),d()};h(),addEventListener("resize",d);let f=of({app:i,canvas:e,stage:n,train:s,world:r,rig:a,S:o,mon:c,view:l,setTier:C=>(u=C,h())}),p=C=>s.setCutaway(C,n.camera.position.z),y=new Map,g=[];s.root.traverse(C=>C.isMesh&&C.userData.tags&&!s.gangways.includes(C)&&g.push(C));let m=new Ge("#00a6d6"),M=null,w=(C,L)=>{if(!(!C&&!M)){M=C;for(let H of g){let B=C&&H.userData.tags.some(X=>C.parts.includes(X)||X==="sys:"+C.id),z=H.material;if(H.userData.tags.includes("zone")){z.opacity=B?.28+.12*L:0,H.visible=!!B;continue}y.has(z)||y.set(z,z.emissive?z.emissive.clone():null),z.emissive&&(B?z.emissive.copy(m).multiplyScalar(.22+.2*L):z.emissive.copy(y.get(z)))}for(let H of s.gangways){let B=C&&C.parts.includes("gangway");H.material.emissive.copy(m).multiplyScalar(B?.25+.2*L:0)}}};s.update({dist:0,doorR:0,doorL:1,pantoUp:1,explode:0,wireH:mt.wireH}),r.update({dist:0,s:o.s,stations:Hn.stations,eff:1}),a.update(0,0,0,!0),await ef(n.renderer,n.camera,[{scene:n.scene,target:n.composer.renderTarget1}]).catch(()=>{});let v=performance.now(),b=0,S={n:0,sum:0,age:0,slow:0},T=0,x=null,E=1/60,P=C=>{let L=Math.min(.1,Math.max(0,(C-v)/1e3));v=C,b+=L,u<Sh.length-1&&!t.has("notier")&&(S.age+=L,S.age>2&&(S.sum+=L,S.n++,S.n>=45&&(S.slow=S.sum/S.n>.026?S.slow+1:0,S.sum=0,S.n=0,S.slow>=2&&(u++,h(),S.slow=0)))),f.beforeStep?.(L,b),o.step(L),T+=L,T>.2&&(c.update(b),T=0),l.pulse=.5+.5*Math.sin(b*4.2),l.explode+=(l.explodeTarget-l.explode)*(1-Math.exp(-L/.35)),l.xray+=(l.xrayTarget-l.xray)*(1-Math.exp(-L/.3)),p(l.xray);let H=f.systemDef?.();w(H,l.pulse),s.update({dist:o.dist,doorR:0,doorL:o.mode==="dwell"?o.door:0,pantoUp:l.pantoUp,explode:l.explode,sel:l.sel,pulse:l.pulse,hiDoors:H&&H.id==="doors"?1:0,wireH:mt.wireH,speed:o.v}),E=t.has("snap")?1/60:E+(L-E)*.1;let B=!a.custom&&a.view==="trackside",z=o.paused||B?0:o.v*E*.7;s.devices.update(l.explode,f.selectedDevice?.()||null,l.pulse),x=r.update({dist:o.dist,s:o.s,stations:Hn.stations,eff:o.eff,blur:z});let X=a.update(L,o.dist,o.v,!1,o.paused?0:o.a);n.fitShadow(new D(Ut.clamp(X.tx,Rt-130,Rt),0,0),80),n.render(),f.frame(L,b,x),requestAnimationFrame(P)};requestAnimationFrame(P),window.APP={ready:!0,stage:n,train:s,world:r,rig:a,S:o,mon:c,view:l,ui:f,view_:C=>a.setView(C),info:()=>({tier:u,fps:S.n?S.n/S.sum:null,renderer:n.renderer.getContext().getParameter(n.renderer.getContext().VERSION),calls:n.renderer.info.render.calls,tris:n.renderer.info.render.triangles,s:o.s,v:o.v,mode:o.mode})}}P_();
 
 </script>
+
+<!-- AZUMA TRAIN WALKTHROUGH: START -->
+<style>
+.walk-launch {
+  color: #4b3157 !important;
+}
+
+.ui [data-act="tour"] {
+  display: none !important;
+}
+
+.walk-launch svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.65;
+}
+
+.ui.walkthrough-active .top,
+.ui.walkthrough-active .route,
+.ui.walkthrough-active .rail,
+.ui.walkthrough-active .panel,
+.ui.walkthrough-active .dock,
+.ui.walkthrough-active .caption,
+.ui.walkthrough-active .toasts,
+.ui.walkthrough-active .hs {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.walk-nav {
+  position: absolute;
+  z-index: 50;
+  bottom: 1.1rem;
+  left: 50%;
+  display: flex;
+  min-width: 35rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.72rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0.9rem;
+  color: #f3f5f8;
+  background: rgba(15, 23, 31, 0.86);
+  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(1rem);
+  transform: translateX(-50%);
+}
+
+.walk-nav[hidden] {
+  display: none;
+}
+
+.walk-nav-heading {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 8.5rem;
+}
+
+.walk-nav-heading b {
+  font-size: 0.76rem;
+}
+
+.walk-nav-instructions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.22rem 0.5rem;
+  color: #b7c1ca;
+  font-size: 0.62rem;
+}
+
+.walk-nav-instructions span {
+  white-space: nowrap;
+}
+
+.walk-nav-instructions kbd {
+  display: inline-block;
+  min-width: 1.15rem;
+  padding: 0.08rem 0.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.25rem;
+  color: #f3f5f8;
+  background: rgba(255, 255, 255, 0.09);
+  font: inherit;
+  text-align: center;
+}
+
+.walk-nav-controls,
+.walk-coaches,
+.walk-cabs {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.walk-nav button {
+  height: 2rem;
+  min-width: 2rem;
+  padding: 0 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  border-radius: 0.48rem;
+  color: #e8edf1;
+  background: rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.66rem;
+  font-weight: 650;
+}
+
+.walk-nav button:hover,
+.walk-nav button.active {
+  border-color: #b879d1;
+  color: #fff;
+  background: #663b78;
+}
+
+.walk-divider {
+  width: 1px;
+  height: 1.35rem;
+  margin: 0 0.2rem;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.walk-nav .walk-exit {
+  margin-left: 0.25rem;
+  color: #d8e0e6;
+  background: transparent;
+}
+
+@media (max-width: 720px) {
+  .walk-nav {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.55rem;
+    transform: none;
+  }
+
+  .walk-nav-heading {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .walk-nav-instructions {
+    justify-content: center;
+  }
+
+  .walk-nav-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+</style>
+<script>
+(() => {
+  const CAB_EYE_X = 4.55;
+  const CAB_LOOK_DOWN_RADIANS = Math.PI / 6;
+  const WALK_EYE_HEIGHT = 2.8;
+  const WALK_DRAG_RADIANS_PER_PIXEL = 0.003;
+  let cabKit;
+  let app;
+  let root;
+  let nav;
+  let active = false;
+  let activeCoach = null;
+  let activeCab = false;
+  let previousMode = 'overview';
+  let previousXray = 0;
+  let previousInsets = null;
+  let wasSimulationPaused = true;
+  let hiddenCabSeat = [];
+  let hiddenCoachExterior = null;
+  let nativeSetCutaway = null;
+
+  function getCabKit(car) {
+    if (cabKit) return cabKit;
+    const meshes = car.interior.children.filter((child) => child.isMesh);
+    const box = meshes.find((mesh) => mesh.geometry.type === 'BoxGeometry');
+    const cylinder = meshes.find((mesh) => mesh.geometry.type === 'CylinderGeometry');
+    if (!box || !cylinder) {
+      console.error('The existing train interior does not expose reusable cab geometry.');
+      return null;
+    }
+
+    const Mesh = box.constructor;
+    const BoxGeometry = box.geometry.constructor;
+    const CylinderGeometry = cylinder.geometry.constructor;
+    const Material = box.material.constructor;
+    const instancedSample = car.interior.children.find((child) => child.isInstancedMesh);
+    if (!instancedSample) {
+      console.error('The existing train interior does not expose reusable instanced geometry.');
+      return null;
+    }
+    const InstancedMesh = instancedSample.constructor;
+    const Dummy = car.interior.constructor;
+    const geometries = new Map();
+    const materials = new Map();
+    cabKit = {
+      mesh(geometry, material, name, position, rotation = [0, 0, 0]) {
+        const mesh = new Mesh(geometry, material);
+        mesh.name = name;
+        mesh.position.set(...position);
+        mesh.rotation.set(...rotation);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        return mesh;
+      },
+      boxGeometry(size) {
+        const key = size.join(',');
+        if (!geometries.has(`box:${key}`)) geometries.set(`box:${key}`, new BoxGeometry(...size));
+        return geometries.get(`box:${key}`);
+      },
+      cylinderGeometry(radius, height, segments = 12) {
+        const key = `${radius}:${height}:${segments}`;
+        if (!geometries.has(`cylinder:${key}`)) {
+          geometries.set(`cylinder:${key}`, new CylinderGeometry(radius, radius, height, segments));
+        }
+        return geometries.get(`cylinder:${key}`);
+      },
+      boxInstances(group, name, size, material, placements) {
+        if (!placements.length) return;
+        const mesh = new InstancedMesh(this.boxGeometry(size), material, placements.length);
+        const dummy = new Dummy();
+        mesh.name = name;
+        placements.forEach(({position, rotation = [0, 0, 0]}, index) => {
+          dummy.position.set(...position);
+          dummy.rotation.set(...rotation);
+          dummy.updateMatrix();
+          mesh.setMatrixAt(index, dummy.matrix);
+        });
+        mesh.instanceMatrix.needsUpdate = true;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        group.add(mesh);
+      },
+      material(color, options = {}) {
+        const key = `${color}:${JSON.stringify(options)}`;
+        if (!materials.has(key)) materials.set(key, new Material({color, roughness: 0.55, ...options}));
+        return materials.get(key);
+      },
+    };
+    return cabKit;
+  }
+
+  function buildWalkthroughEnclosure(car) {
+    if (car.interior.userData.walkthroughEnclosure) return;
+    const kit = getCabKit(car);
+    if (!kit) return;
+
+    const group = new car.interior.constructor();
+    group.name = 'Windowed walkthrough enclosure';
+    const addBox = (name, size, position, material) => {
+      const mesh = kit.mesh(kit.boxGeometry(size), material, name, position);
+      group.add(mesh);
+    };
+    const wall = kit.material('#f0efea', {roughness: 0.76, side: 2});
+    const wallInset = kit.material('#e0e0dc', {roughness: 0.72, side: 2});
+    const trim = kit.material('#c7ccd0', {roughness: 0.55, metalness: 0.12, side: 2});
+    const windowGlass = kit.material('#a9d2e6', {
+      roughness: 0.15,
+      metalness: 0.04,
+      transparent: true,
+      opacity: 0.14,
+      depthWrite: false,
+      side: 2,
+    });
+    const ceiling = kit.material('#eeede8', {roughness: 0.84, side: 2});
+    const lowerHeight = 0.58;
+    const upperHeight = 0.42;
+    const windowHeight = 1.16;
+    const windowWidth = 2.35;
+    const windowY = 2.36;
+    const wallZ = 1.235;
+    const windowStart = 1.8;
+    const windowPitch = 3.35;
+    const windowCentres = [];
+    for (let u = windowStart; u < car.len - 1.4; u += windowPitch) windowCentres.push(u);
+
+    addBox(
+      'Walkthrough ceiling',
+      [Math.max(1, car.len - 0.32), 0.12, 2.48],
+      [car.len / 2, 3.54, 0],
+      ceiling,
+    );
+    for (const side of [-1, 1]) {
+      const z = side * wallZ;
+      const longPanels = (y, height, material, name) => kit.boxInstances(
+        group,
+        name,
+        [Math.max(1, car.len - 0.36), height, 0.09],
+        material,
+        [{position: [car.len / 2, y, z]}],
+      );
+      longPanels(1.48, lowerHeight, wall, `Side wall lower panel ${side}`);
+      longPanels(3.28, upperHeight, wall, `Side wall upper panel ${side}`);
+
+      const panes = [];
+      const heads = [];
+      const sills = [];
+      const jambs = [];
+      const piers = [];
+      windowCentres.forEach((u, index) => {
+        panes.push({position: [u, windowY, z]});
+        heads.push({position: [u, windowY + windowHeight / 2 + 0.035, z]});
+        sills.push({position: [u, windowY - windowHeight / 2 - 0.035, z]});
+        jambs.push({position: [u - windowWidth / 2 - 0.035, windowY, z]});
+        jambs.push({position: [u + windowWidth / 2 + 0.035, windowY, z]});
+        if (index < windowCentres.length - 1) {
+          piers.push({position: [(u + windowCentres[index + 1]) / 2, windowY, z]});
+        }
+      });
+
+      const firstLeft = windowCentres[0] - windowWidth / 2;
+      const firstEndWidth = Math.max(0.1, firstLeft - 0.18);
+      piers.push({position: [0.18 + firstEndWidth / 2, windowY, z]});
+      const lastRight = windowCentres[windowCentres.length - 1] + windowWidth / 2;
+      const lastEndWidth = Math.max(0.1, car.len - 0.18 - lastRight);
+      piers.push({position: [lastRight + lastEndWidth / 2, windowY, z]});
+
+      kit.boxInstances(group, `Window panes ${side}`, [windowWidth, windowHeight, 0.025], windowGlass, panes);
+      kit.boxInstances(group, `Window headers ${side}`, [windowWidth + 0.14, 0.07, 0.075], wall, heads);
+      kit.boxInstances(group, `Window sills ${side}`, [windowWidth + 0.16, 0.09, 0.11], trim, sills);
+      kit.boxInstances(group, `Window jambs ${side}`, [0.07, windowHeight + 0.14, 0.075], wall, jambs);
+      kit.boxInstances(group, `Window wall piers ${side}`, [windowPitch - windowWidth, windowHeight, 0.09], wallInset, piers);
+    }
+
+    const endWall = kit.material('#e9e8e3', {roughness: 0.74, side: 2});
+    const endPanels = [];
+    const cabEndPanels = [];
+    const endHeaders = [];
+    const endGlazing = [];
+    for (const x of [0.18, car.len - 0.18]) {
+      const cabWindshield = car.driving && x < car.len / 2;
+      for (const z of cabWindshield ? [-1.05, 1.05] : [-0.88, 0.88]) {
+        (cabWindshield ? cabEndPanels : endPanels).push({position: [x, 2.27, z]});
+      }
+      if (!cabWindshield) {
+        endHeaders.push({position: [x, 3.17, 0]});
+        endGlazing.push({position: [x, 2.22, 0]});
+      }
+    }
+    kit.boxInstances(group, 'Coach end wall panels', [0.09, 2.05, 0.72], endWall, endPanels);
+    kit.boxInstances(group, 'Cab end wall panels', [0.09, 2.05, 0.42], endWall, cabEndPanels);
+    kit.boxInstances(group, 'Coach end wall headers', [0.09, 0.56, 2.48], endWall, endHeaders);
+    kit.boxInstances(group, 'Gangway door glazing', [0.025, 1.82, 0.92], windowGlass, endGlazing);
+    car.interior.add(group);
+    car.interior.userData.walkthroughEnclosure = group;
+  }
+
+  function buildCabDetail(car) {
+    if (!car.driving || car.interior.userData.azumaCabDetail) return;
+    const kit = getCabKit(car);
+    if (!kit) return;
+
+    const originalDesk = new Set(['2.75:2b2f35', '3.05:2b2f35']);
+    for (const mesh of car.interior.children) {
+      if (!mesh.isMesh || mesh.geometry.type !== 'BoxGeometry') continue;
+      const key = `${mesh.position.x.toFixed(2)}:${mesh.material.color?.getHexString()}`;
+      if (originalDesk.has(key) || (mesh.position.x.toFixed(2) === '2.95' && mesh.material.color?.getHexString() === '0a1420')) {
+        mesh.visible = false;
+      }
+    }
+
+    const addBox = (name, size, position, material, rotation) => {
+      const mesh = kit.mesh(kit.boxGeometry(size), material, name, position, rotation);
+      car.interior.add(mesh);
+      return mesh;
+    };
+    const addCylinder = (name, radius, height, position, material, rotation = [0, 0, 0], segments = 12) => {
+      const mesh = kit.mesh(kit.cylinderGeometry(radius, height, segments), material, name, position, rotation);
+      car.interior.add(mesh);
+      return mesh;
+    };
+
+    const shell = kit.material('#f0efea', {roughness: 0.78});
+    const shellShade = kit.material('#d9d9d5', {roughness: 0.72});
+    const desk = kit.material('#45484d', {roughness: 0.65});
+    const deskTop = kit.material('#5b5e63', {roughness: 0.58});
+    const fascia = kit.material('#292c31', {roughness: 0.62});
+    const bezel = kit.material('#171a1e', {roughness: 0.45});
+    const screen = kit.material('#07121b', {roughness: 0.36, emissive: '#133247', emissiveIntensity: 0.22});
+    const screenGlow = kit.material('#285067', {roughness: 0.6, emissive: '#17374c', emissiveIntensity: 0.38});
+    const steel = kit.material('#b8bdc1', {roughness: 0.36, metalness: 0.55});
+    const white = kit.material('#f2f1ec', {roughness: 0.4});
+    const red = kit.material('#d72845', {roughness: 0.42, emissive: '#4b0713', emissiveIntensity: 0.18});
+    const yellow = kit.material('#edc629', {roughness: 0.5});
+    const blue = kit.material('#3189c4', {roughness: 0.42});
+    const green = kit.material('#49a878', {roughness: 0.48});
+    const glass = kit.material('#b9d1de', {roughness: 0.16, metalness: 0.05, transparent: true, opacity: 0.12, depthWrite: false});
+    const darkGlass = kit.material('#192027', {roughness: 0.2, metalness: 0.08});
+
+    addBox('Cab windshield glass', [0.045, 1.35, 2.34], [0.9, 3.08, 0], glass);
+    addBox('Cab windshield lower sill', [0.25, 0.16, 2.56], [0.98, 2.34, 0], shellShade);
+    addBox('Cab windshield header', [0.27, 0.22, 2.58], [0.98, 3.78, 0], shell);
+    for (const z of [-1.23, -0.78, 0, 0.78, 1.23]) {
+      addBox(`Cab windshield mullion ${z}`, [0.19, 1.42, z === -1.23 || z === 1.23 ? 0.18 : 0.035], [0.96, 3.08, z], shell);
+    }
+    for (const side of [-1, 1]) {
+      addBox(`Cab side window ${side}`, [0.72, 1.18, 0.035], [1.55, 3.04, side * 1.23], glass);
+      addBox(`Cab side pillar ${side}`, [0.48, 1.64, 0.2], [1.54, 3.06, side * 1.12], shell);
+      addBox(`Cab side panel ${side}`, [0.62, 0.38, 0.22], [2.16, 2.28, side * 1.12], shellShade);
+    }
+
+    addBox('Wraparound console worktop', [1.14, 0.09, 2.62], [2.66, 2.105, 0], deskTop);
+    addBox('Console lower fascia', [0.12, 0.61, 2.52], [2.95, 2.48, 0], fascia);
+    addBox('Console upper brow', [0.2, 0.1, 2.48], [2.86, 2.84, 0], deskTop);
+    for (const side of [-1, 1]) {
+      addBox(`Console support ${side}`, [0.98, 0.76, 0.48], [2.62, 1.68, side * 0.91], desk);
+      addBox(`Console wing top ${side}`, [0.78, 0.08, 0.5], [2.56, 2.15, side * 1.02], deskTop, [side * 0.11, 0, 0]);
+      addBox(`Console wing face ${side}`, [0.14, 0.52, 0.48], [2.94, 2.47, side * 1.02], fascia, [0, side * 0.2, 0]);
+    }
+
+    const screenPanel = (name, z, width, height, y, glowBars = true) => {
+      addBox(`${name} bezel`, [0.075, height + 0.12, width + 0.12], [3.045, y, z], bezel);
+      addBox(`${name} display`, [0.025, height, width], [3.09, y, z], screen);
+      if (glowBars) {
+        for (let row = 0; row < 3; row++) {
+          const barWidth = width * (row === 0 ? 0.62 : 0.78);
+          addBox(`${name} data line ${row + 1}`, [0.012, 0.012, barWidth], [3.108, y - height * 0.28 + row * 0.085, z - width * 0.02], screenGlow);
+        }
+      }
+    };
+    screenPanel('Centre train display', 0, 0.78, 0.39, 2.53);
+    screenPanel('Left cab display', -0.84, 0.43, 0.32, 2.55);
+    screenPanel('Right cab display', 0.78, 0.4, 0.3, 2.57);
+
+    const faceRotation = [0, 0, Math.PI / 2];
+    const dial = (name, y, z, radius) => {
+      addCylinder(`${name} bezel`, radius, 0.055, [3.085, y, z], bezel, faceRotation, 20);
+      addCylinder(`${name} face`, radius * 0.72, 0.02, [3.12, y, z], steel, faceRotation, 20);
+      addBox(`${name} needle`, [0.012, 0.012, radius * 1.12], [3.137, y + radius * 0.08, z], red, [0.25, 0, 0]);
+    };
+    dial('Main pressure gauge', 2.72, -0.53, 0.105);
+    dial('Speed gauge', 2.72, -0.22, 0.105);
+    dial('System gauge', 2.72, -0.83, 0.082);
+
+    const buttonColors = [white, yellow, red, blue, green];
+    const buttonRows = [
+      {y: 2.72, z: [-1.12, -0.96, -0.39, -0.07, 0.39, 0.56, 0.96, 1.12]},
+      {y: 2.34, z: [-1.12, -0.96, -0.75, -0.55, -0.36, 0.39, 0.57, 0.76, 0.96, 1.12]},
+    ];
+    let buttonIndex = 0;
+    for (const row of buttonRows) {
+      for (const z of row.z) {
+        const color = buttonColors[(buttonIndex * 3 + Math.floor(Math.abs(z) * 5)) % buttonColors.length];
+        addCylinder(`Cab control button ${++buttonIndex} socket`, 0.055, 0.035, [3.09, row.y, z], bezel, faceRotation);
+        addCylinder(`Cab control button ${buttonIndex}`, 0.035, 0.045, [3.125, row.y, z], color, faceRotation);
+      }
+    }
+
+    addCylinder('Emergency stop collar', 0.09, 0.04, [3.11, 2.82, 0.98], yellow, faceRotation, 16);
+    addCylinder('Emergency stop', 0.062, 0.07, [3.15, 2.82, 0.98], red, faceRotation, 16);
+
+    for (const [index, z] of [0.57, 0.9].entries()) {
+      addBox(`Controller base ${index + 1}`, [0.3, 0.075, 0.26], [3.18, 2.2, z], bezel);
+      addCylinder(`Controller stem ${index + 1}`, 0.035, 0.34, [3.2, 2.4, z], steel, [0, 0, -0.18], 10);
+      addBox(`Controller grip ${index + 1}`, [0.13, 0.1, 0.19], [3.24, 2.58, z], white, [0, 0, -0.12]);
+      addCylinder(`Handset cradle ${index + 1}`, 0.045, 0.23, [3.15, 2.35, 1.13 + index * 0.14], steel, [0, 0, Math.PI / 2], 12);
+      addBox(`Handset grip ${index + 1}`, [0.12, 0.21, 0.13], [3.16, 2.51, 1.13 + index * 0.14], white, [0, 0, -0.12]);
+    }
+
+    addBox('Footwell panel', [0.08, 0.4, 1.12], [3.05, 1.57, 0], desk);
+    addBox('Footwell step', [0.52, 0.14, 1.2], [3.46, 1.28, 0], deskTop);
+    addBox('Foot switch housing', [0.2, 0.2, 0.2], [3.15, 1.6, 0], bezel);
+    addCylinder('Foot switch', 0.07, 0.08, [3.24, 1.6, 0], yellow, faceRotation, 16);
+
+    car.interior.userData.azumaCabDetail = true;
+  }
+
+  function coachFor(id) {
+    return app.train.cars.find((car) => car.v.id === id || car.v.coach === id);
+  }
+
+  function restoreCabSeat() {
+    hiddenCabSeat.forEach(({mesh, visible}) => {
+      mesh.visible = visible;
+    });
+    hiddenCabSeat = [];
+  }
+
+  function hideCabSeat(car) {
+    hiddenCabSeat = car.interior.children
+      .filter((mesh) => mesh.isMesh && mesh.geometry.type === 'BufferGeometry' && Math.abs(mesh.position.x - 3.9) < 0.02)
+      .map((mesh) => ({mesh, visible: mesh.visible}));
+    hiddenCabSeat.forEach(({mesh}) => {
+      mesh.visible = false;
+    });
+  }
+
+  function restoreCoachExterior() {
+    if (!hiddenCoachExterior) return;
+    const {car, body, roof, interior, bodyChildren} = hiddenCoachExterior;
+    car.body.visible = body;
+    car.roofG.visible = roof;
+    car.interior.visible = interior;
+    bodyChildren.forEach(({mesh, visible}) => {
+      mesh.visible = visible;
+    });
+    hiddenCoachExterior = null;
+  }
+
+  function enterWindowedCoach(car) {
+    buildWalkthroughEnclosure(car);
+    hiddenCoachExterior = {
+      car,
+      body: car.body.visible,
+      roof: car.roofG.visible,
+      interior: car.interior.visible,
+      bodyChildren: car.body.children
+        .filter((mesh) => mesh !== car.interior)
+        .map((mesh) => ({mesh, visible: mesh.visible})),
+    };
+    hiddenCoachExterior.bodyChildren.forEach(({mesh}) => {
+      mesh.visible = false;
+    });
+    car.roofG.visible = false;
+    car.interior.visible = true;
+  }
+
+  function renderNavigation() {
+    nav.querySelector('[data-walk-label]').textContent = activeCab
+      ? `Driver cab · Coach ${activeCoach}`
+      : `Coach ${activeCoach} · passenger saloon`;
+    nav.querySelectorAll('[data-walk-coach]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(!activeCab && button.dataset.walkCoach === activeCoach));
+      button.classList.toggle('active', !activeCab && button.dataset.walkCoach === activeCoach);
+    });
+    nav.querySelectorAll('[data-walk-cab]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(activeCab && button.dataset.walkCab === activeCoach));
+      button.classList.toggle('active', activeCab && button.dataset.walkCab === activeCoach);
+    });
+  }
+
+  function openCoach(code, cab = false) {
+    const car = coachFor(code);
+    if (!car) {
+      console.error(`The Azuma formation has no coach ${code}.`);
+      return;
+    }
+    if (cab && !car.driving) {
+      console.error(`Coach ${car.v.coach} has no driver cab.`);
+      return;
+    }
+
+    restoreCabSeat();
+    restoreCoachExterior();
+    if (cab) hideCabSeat(car);
+    if (!active) {
+      previousMode = app.ui.st.mode === 'devices' ? 'overview' : app.ui.st.mode;
+      previousXray = app.view.xrayTarget;
+      previousInsets = {...app.stage.inset};
+      wasSimulationPaused = app.S.paused;
+      if (!wasSimulationPaused) app.S.cmd.pause();
+    }
+    active = true;
+    activeCoach = car.v.coach;
+    activeCab = cab;
+    enterWindowedCoach(car);
+
+    if (app.ui.tour.running) app.ui.tour.stop();
+    app.ui.tour.touch();
+    app.ui.st.car = car.v.id;
+    app.ui.st.devCar = car.v.id;
+    app.ui.setMode('vehicles');
+    app.view.xrayTarget = 0;
+    app.train.setCutaway(0, car.flip ? -1 : 1);
+
+    const centre = app.train.carCentre(car.v.id);
+    const limit = car.len / 2 - 1.15;
+    const cabLocalX = car.flip ? CAB_EYE_X : car.len - CAB_EYE_X;
+    const cabSeat = cab ? app.train.worldOf(car.v.id, {x: cabLocalX, y: WALK_EYE_HEIGHT, z: 0}) : null;
+    app.rig.enterInterior({
+      x: cabSeat ? cabSeat.x + 4.5 : centre.x,
+      minX: centre.x - limit,
+      maxX: centre.x + limit,
+    });
+    if (cab) {
+      const turnToCab = car.flip ? 0 : Math.PI / WALK_DRAG_RADIANS_PER_PIXEL;
+      app.rig.drag(turnToCab, CAB_LOOK_DOWN_RADIANS / WALK_DRAG_RADIANS_PER_PIXEL);
+    }
+
+    root.classList.add('walkthrough-active');
+    app.stage.setInsets({l: 0, r: 0, t: 0, b: 0});
+    nav.hidden = false;
+    renderNavigation();
+  }
+
+  function exitWalkthrough() {
+    if (!active) return;
+    restoreCabSeat();
+    restoreCoachExterior();
+    active = false;
+    app.rig.setView('hero');
+    app.ui.setMode(previousMode);
+    app.view.xrayTarget = previousXray;
+    app.train.setCutaway(previousXray, activeCoach === 'E' ? 1 : -1);
+    if (previousInsets) app.stage.setInsets(previousInsets);
+    if (!wasSimulationPaused) app.S.cmd.pause();
+    root.classList.remove('walkthrough-active');
+    nav.hidden = true;
+    activeCab = false;
+    app.ui.tour.touch();
+  }
+
+  function moveCoach(step) {
+    const coaches = app.train.cars.map((car) => car.v.coach);
+    const index = coaches.indexOf(activeCoach);
+    const next = coaches[(index + step + coaches.length) % coaches.length];
+    openCoach(next);
+  }
+
+  function mount() {
+    root = document.querySelector('.ui');
+    const rail = root?.querySelector('.rail');
+    if (!root || !rail || !app?.train?.carCentre || !app?.rig?.enterInterior) {
+      console.error('The Azuma walkthrough could not attach to the existing train scene.');
+      return;
+    }
+    app.train.cars.filter((car) => car.driving).forEach(buildCabDetail);
+    app.train.cars.forEach(buildWalkthroughEnclosure);
+    nativeSetCutaway = app.train.setCutaway.bind(app.train);
+    app.train.setCutaway = (amount, side) => {
+      nativeSetCutaway(amount, side);
+      if (!active) return;
+      const car = coachFor(activeCoach);
+      if (!car) return;
+      car.body.visible = true;
+      car.body.children.forEach((mesh) => {
+        mesh.visible = mesh === car.interior;
+      });
+      car.roofG.visible = false;
+      car.interior.visible = true;
+    };
+
+    const removeCatalogueEntries = () => {
+      root.querySelectorAll('.panel .sec').forEach((section) => {
+        const heading = section.querySelector('h3');
+        if (heading?.textContent.trim().startsWith('Devices on this car')) section.remove();
+      });
+      root.querySelectorAll('[data-mode="devices"], [data-act="device"], [data-act="devjump"], [data-act="devjump-sys"]')
+        .forEach((element) => element.remove());
+    };
+    removeCatalogueEntries();
+    const walkButton = document.createElement('button');
+    walkButton.className = 'walk-launch';
+    walkButton.type = 'button';
+    walkButton.title = 'Enter the selected coach and walk around';
+    walkButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17l2-7 3-2 3 2 2 7M9 10l-2-2 2-3 3-1 3 2M12 8v4"></path><circle cx="12" cy="3" r="1"></circle></svg><span>Walk</span>';
+    rail.prepend(walkButton);
+
+    nav = document.createElement('nav');
+    nav.className = 'walk-nav';
+    nav.hidden = true;
+    nav.setAttribute('aria-label', 'Train walkthrough navigation');
+    nav.innerHTML = `
+      <div class="walk-nav-heading">
+        <b data-walk-label></b>
+        <div class="walk-nav-instructions" aria-label="Hướng dẫn di chuyển">
+          <span><kbd>W</kbd> tiến <kbd>S</kbd> lùi</span>
+          <span><kbd>A</kbd>/<kbd>D</kbd> sang ngang</span>
+          <span>Kéo chuột để nhìn</span>
+          <span><kbd>←</kbd>/<kbd>→</kbd> đổi toa · <kbd>Esc</kbd> thoát</span>
+        </div>
+      </div>
+      <div class="walk-nav-controls">
+        <div class="walk-coaches" aria-label="Passenger coaches">
+          ${['A', 'B', 'C', 'D', 'E'].map((coach) => `<button type="button" data-walk-coach="${coach}" aria-label="Enter Coach ${coach}">${coach}</button>`).join('')}
+        </div>
+        <span class="walk-divider" aria-hidden="true"></span>
+        <div class="walk-cabs" aria-label="Driver cabs">
+          <button type="button" data-walk-cab="A">Cab A</button>
+          <button type="button" data-walk-cab="E">Cab E</button>
+        </div>
+        <button class="walk-exit" type="button" data-walk-exit>Exit</button>
+      </div>`;
+    root.appendChild(nav);
+
+    app.ui.beforeStep = () => {};
+    if (app.ui.tour.running) app.ui.tour.stop();
+    app.ui.tour.touch();
+
+    const observer = new MutationObserver(() => {
+      removeCatalogueEntries();
+    });
+    observer.observe(root, {childList: true, subtree: true});
+
+    const canvas = document.getElementById('gl');
+    let canvasPointer = null;
+    canvas.addEventListener('pointerdown', (event) => {
+      canvasPointer = {id: app.ui.st.car, mode: app.ui.st.mode, x: event.clientX, y: event.clientY};
+    }, true);
+    canvas.addEventListener('pointerup', (event) => {
+      const start = canvasPointer;
+      canvasPointer = null;
+      if (!start || Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 5) return;
+      if (app.ui.st.mode !== 'vehicles' || (start.mode === 'vehicles' && start.id === app.ui.st.car)) return;
+      const car = coachFor(app.ui.st.car);
+      if (car) openCoach(car.v.coach);
+    });
+
+    root.addEventListener('click', (event) => {
+      const target = event.target;
+      if (target.closest('.hot.dev, [data-act="device"], [data-act="devjump"], [data-act="devjump-sys"]')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      const element = target.closest('button, [data-act="car"], .hot.car');
+      if (!element) return;
+
+      if (element.matches('[data-walk-exit]')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        exitWalkthrough();
+        return;
+      }
+      if (element.matches('[data-walk-coach]')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        openCoach(element.dataset.walkCoach);
+        return;
+      }
+      if (element.matches('[data-walk-cab]')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        openCoach(element.dataset.walkCab, true);
+        return;
+      }
+      if (element.matches('.walk-launch')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const selected = coachFor(app.ui.st.car) || app.train.cars[0];
+        openCoach(selected.v.coach);
+        return;
+      }
+      if (element.closest('[data-mode="devices"], [data-act="tour"]')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+
+      const card = element.closest('.formation .car[data-id], [data-act="car"][data-id]');
+      const hotspot = element.closest('.hot.car');
+      const car = card ? coachFor(card.dataset.id) : hotspot ? coachFor(hotspot.querySelector('.d b')?.textContent.trim()) : null;
+      if (car) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        openCoach(car.v.coach);
+      }
+    }, true);
+
+    document.addEventListener('keydown', (event) => {
+      if (!active || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        exitWalkthrough();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        moveCoach(1);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        moveCoach(-1);
+      }
+    }, true);
+  }
+
+  function waitForRuntime() {
+    if (window.APP?.ready) {
+      app = window.APP;
+      mount();
+      return;
+    }
+    if (!window.__azumaWalkthroughWaitUntil) window.__azumaWalkthroughWaitUntil = Date.now() + 20000;
+    if (Date.now() > window.__azumaWalkthroughWaitUntil) {
+      console.error('Timed out waiting for the Azuma train scene.');
+      return;
+    }
+    setTimeout(waitForRuntime, 80);
+  }
+
+  waitForRuntime();
+})();
+
+</script>
+<!-- AZUMA TRAIN WALKTHROUGH: END -->
 </body>
 </html>

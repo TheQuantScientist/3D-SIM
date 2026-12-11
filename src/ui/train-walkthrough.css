@@ -1,0 +1,159 @@
+.walk-launch {
+  color: #4b3157 !important;
+}
+
+.ui [data-act="tour"] {
+  display: none !important;
+}
+
+.walk-launch svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.65;
+}
+
+.ui.walkthrough-active .top,
+.ui.walkthrough-active .route,
+.ui.walkthrough-active .rail,
+.ui.walkthrough-active .panel,
+.ui.walkthrough-active .dock,
+.ui.walkthrough-active .caption,
+.ui.walkthrough-active .toasts,
+.ui.walkthrough-active .hs {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.walk-nav {
+  position: absolute;
+  z-index: 50;
+  bottom: 1.1rem;
+  left: 50%;
+  display: flex;
+  min-width: 35rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.72rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0.9rem;
+  color: #f3f5f8;
+  background: rgba(15, 23, 31, 0.86);
+  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(1rem);
+  transform: translateX(-50%);
+}
+
+.walk-nav[hidden] {
+  display: none;
+}
+
+.walk-nav-heading {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 8.5rem;
+}
+
+.walk-nav-heading b {
+  font-size: 0.76rem;
+}
+
+.walk-nav-instructions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.22rem 0.5rem;
+  color: #b7c1ca;
+  font-size: 0.62rem;
+}
+
+.walk-nav-instructions span {
+  white-space: nowrap;
+}
+
+.walk-nav-instructions kbd {
+  display: inline-block;
+  min-width: 1.15rem;
+  padding: 0.08rem 0.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.25rem;
+  color: #f3f5f8;
+  background: rgba(255, 255, 255, 0.09);
+  font: inherit;
+  text-align: center;
+}
+
+.walk-nav-controls,
+.walk-coaches,
+.walk-cabs {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.walk-nav button {
+  height: 2rem;
+  min-width: 2rem;
+  padding: 0 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  border-radius: 0.48rem;
+  color: #e8edf1;
+  background: rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.66rem;
+  font-weight: 650;
+}
+
+.walk-nav button:hover,
+.walk-nav button.active {
+  border-color: #b879d1;
+  color: #fff;
+  background: #663b78;
+}
+
+.walk-divider {
+  width: 1px;
+  height: 1.35rem;
+  margin: 0 0.2rem;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.walk-nav .walk-exit {
+  margin-left: 0.25rem;
+  color: #d8e0e6;
+  background: transparent;
+}
+
+@media (max-width: 720px) {
+  .walk-nav {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.55rem;
+    transform: none;
+  }
+
+  .walk-nav-heading {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .walk-nav-instructions {
+    justify-content: center;
+  }
+
+  .walk-nav-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

@@ -12,6 +12,13 @@ const ROOF_HEIGHT = BODY_FLOOR + BODY_HEIGHT;
 const VISUAL_GAP = 0.42;
 const WHEEL_RADIUS_VISUAL = 0.42;
 const WHEEL_TRACK_VISUAL = 0.76;
+const BOGIE_WHEEL_GEOMETRY = new THREE.CylinderGeometry(WHEEL_RADIUS_VISUAL, WHEEL_RADIUS_VISUAL, 0.16, 28);
+const BOGIE_AXLE_GEOMETRY = new THREE.CylinderGeometry(0.09, 0.09, 1.58, 16);
+const BOGIE_DISC_GEOMETRY = new THREE.CylinderGeometry(0.22, 0.22, 0.1, 20);
+const BOGIE_HUB_GEOMETRY = new THREE.CylinderGeometry(0.16, 0.16, 0.1, 16);
+const HUB_FASTENER_GEOMETRY = new THREE.SphereGeometry(0.025, 6, 6);
+const AIR_SPRING_RIB_GEOMETRY = new THREE.TorusGeometry(0.224, 0.022, 6, 20);
+const PRIMARY_COIL_RING_GEOMETRY = new THREE.TorusGeometry(0.11, 0.018, 6, 16);
 
 const MATERIALS = {
   body: new THREE.MeshPhysicalMaterial({color: '#d9dde1', roughness: 0.48, metalness: 0.3, envMapIntensity: 0.55}),
@@ -21,8 +28,12 @@ const MATERIALS = {
   glass: new THREE.MeshPhysicalMaterial({color: '#173243', roughness: 0.18, metalness: 0.18, transparent: true, opacity: 0.54, envMapIntensity: 0.65}),
   darkGlass: new THREE.MeshPhysicalMaterial({color: '#15232d', roughness: 0.2, metalness: 0.16, transparent: true, opacity: 0.24}),
   frame: new THREE.MeshStandardMaterial({color: '#39424c', roughness: 0.7, metalness: 0.28}),
+  bogieFrame: new THREE.MeshStandardMaterial({color: '#737d83', roughness: 0.64, metalness: 0.38}),
   rubber: new THREE.MeshStandardMaterial({color: '#242a31', roughness: 0.88}),
+  airSpring: new THREE.MeshStandardMaterial({color: '#485157', roughness: 0.82, metalness: 0.05}),
   steel: new THREE.MeshStandardMaterial({color: '#969fa9', roughness: 0.36, metalness: 0.76}),
+  wheel: new THREE.MeshStandardMaterial({color: '#899196', roughness: 0.52, metalness: 0.34}),
+  powerpackCasing: new THREE.MeshStandardMaterial({color: '#7d888e', roughness: 0.55, metalness: 0.34}),
   rail: new THREE.MeshStandardMaterial({color: '#818a92', roughness: 0.38, metalness: 0.82}),
   sleeper: new THREE.MeshStandardMaterial({color: '#59616a', roughness: 0.86}),
   floor: new THREE.MeshStandardMaterial({color: '#c4c6c5', roughness: 0.86}),
@@ -276,47 +287,117 @@ function buildPantograph(parent) {
 
 function buildBogie(parent, wheelRefs, discRefs, driven) {
   const group = new THREE.Group();
-  group.name = 'Bolsterless bogie — visual estimate, dimensions not supplied';
-  box(group, [3.15, 0.3, 2.05], [0, 0.42, 0], MATERIALS.frame, 'Bogie frame — schematic');
-  box(group, [2.25, 0.17, 0.13], [0, 0.77, -0.48], MATERIALS.steel, 'Suspension beam — schematic');
-  box(group, [2.25, 0.17, 0.13], [0, 0.77, 0.48], MATERIALS.steel, 'Suspension beam — schematic');
-  const wheelGeo = new THREE.CylinderGeometry(WHEEL_RADIUS_VISUAL, WHEEL_RADIUS_VISUAL, 0.14, 20);
+  group.name = 'Class 80X bogie — detailed visual reconstruction; dimensions schematic';
+  const primaryCoilRings = new THREE.InstancedMesh(PRIMARY_COIL_RING_GEOMETRY, MATERIALS.steel, 32);
+  const secondaryAirSpringRibs = new THREE.InstancedMesh(AIR_SPRING_RIB_GEOMETRY, MATERIALS.bogieFrame, 20);
+  const ringTransform = new THREE.Object3D();
+  let primaryRingIndex = 0;
+  let airSpringRibIndex = 0;
+  for (const z of [-0.66, 0.66]) {
+    box(group, [2.95, 0.28, 0.22], [0, 0.52, z], MATERIALS.bogieFrame, 'Cast bogie side frame — schematic');
+    for (const x of [-1.12, 1.12]) {
+      box(group, [0.4, 0.38, 0.28], [x, 0.48, z], MATERIALS.bogieFrame, 'Axlebox housing');
+      cylinder(group, 0.16, 0.16, 0.09, [x, 0.48, z + Math.sign(z) * 0.17], MATERIALS.steel, new V3(0, 0, 1), 'Axlebox end cover');
+      box(group, [0.12, 0.55, 0.16], [x + 0.3, 0.62, z], MATERIALS.bogieFrame, 'Lifting plate');
+      const primarySpring = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.12, 0.3, 12), MATERIALS.steel);
+      primarySpring.position.set(x, 0.84, z);
+      primarySpring.name = 'Primary coil spring — schematic';
+      group.add(primarySpring);
+      for (const y of [0.72, 0.8, 0.88, 0.96]) {
+        ringTransform.position.set(x, y, z);
+        ringTransform.rotation.set(Math.PI / 2, 0, 0);
+        ringTransform.updateMatrix();
+        primaryCoilRings.setMatrixAt(primaryRingIndex++, ringTransform.matrix);
+      }
+      const damper = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 1, 10), MATERIALS.steel);
+      setBetween(damper, [x + 0.2, 0.56, z], [x + 0.29, 0.82, z]);
+      damper.name = 'Primary suspension damper';
+      group.add(damper);
+    }
+  }
+  for (const x of [-1.08, 0, 1.08]) {
+    box(group, [0.23, 0.24, 1.24], [x, 0.53, 0], MATERIALS.bogieFrame, 'Bogie crossmember');
+  }
+  box(group, [1.18, 0.18, 0.38], [0, 0.85, 0], MATERIALS.bogieFrame, 'Bolster plate — schematic');
+
+  for (const x of [-0.27, 0.27]) {
+    for (const z of [-0.48, 0.48]) {
+      const airSpring = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.28, 16), MATERIALS.airSpring);
+      airSpring.position.set(x, 1.01, z);
+      airSpring.name = 'Secondary air spring — bolster assembly';
+      group.add(airSpring);
+      for (const y of [0.88, 0.95, 1.02, 1.09, 1.14]) {
+        ringTransform.position.set(x, y, z);
+        ringTransform.rotation.set(Math.PI / 2, 0, 0);
+        ringTransform.updateMatrix();
+        secondaryAirSpringRibs.setMatrixAt(airSpringRibIndex++, ringTransform.matrix);
+      }
+    }
+  }
+  primaryCoilRings.instanceMatrix.needsUpdate = true;
+  primaryCoilRings.name = 'Primary suspension coil turns — instanced';
+  secondaryAirSpringRibs.instanceMatrix.needsUpdate = true;
+  secondaryAirSpringRibs.name = 'Secondary air spring ribs — instanced';
+  group.add(primaryCoilRings, secondaryAirSpringRibs);
+
+  const hubFasteners = new THREE.InstancedMesh(HUB_FASTENER_GEOMETRY, MATERIALS.steel, 32);
+  const fastenerTransform = new THREE.Object3D();
+  let fastenerIndex = 0;
   for (const axleX of [-1.03, 1.03]) {
-    const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.58, 12), MATERIALS.steel);
+    const axle = new THREE.Mesh(BOGIE_AXLE_GEOMETRY, MATERIALS.steel);
     axle.rotation.x = Math.PI / 2;
     axle.position.set(axleX, 0.48, 0);
     axle.castShadow = true;
     group.add(axle);
     for (const side of [-1, 1]) {
-      const wheel = new THREE.Mesh(wheelGeo, MATERIALS.rubber);
+      const wheel = new THREE.Mesh(BOGIE_WHEEL_GEOMETRY, MATERIALS.wheel);
       wheel.rotation.x = Math.PI / 2;
       wheel.position.set(axleX, WHEEL_RADIUS_VISUAL, side * WHEEL_TRACK_VISUAL);
       wheel.castShadow = true;
       wheelRefs.push(wheel);
       group.add(wheel);
-      const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.09, 14), MATERIALS.steel);
+      const hub = new THREE.Mesh(BOGIE_HUB_GEOMETRY, MATERIALS.steel);
+      hub.rotation.x = Math.PI / 2;
+      hub.position.set(axleX, WHEEL_RADIUS_VISUAL, side * 0.86);
+      group.add(hub);
+      const disc = new THREE.Mesh(BOGIE_DISC_GEOMETRY, MATERIALS.steel);
       disc.rotation.x = Math.PI / 2;
-      disc.position.set(axleX, WHEEL_RADIUS_VISUAL, side * (WHEEL_TRACK_VISUAL - 0.1));
+      disc.position.set(axleX, WHEEL_RADIUS_VISUAL, side * 0.64);
       discRefs.push(disc);
       group.add(disc);
-      box(group, [0.22, 0.3, 0.18], [axleX, WHEEL_RADIUS_VISUAL + 0.12, side * 0.61], MATERIALS.frame, 'Brake caliper — schematic');
+      box(group, [0.3, 0.32, 0.2], [axleX + 0.3, WHEEL_RADIUS_VISUAL + 0.1, side * 0.57], MATERIALS.frame, 'Disc brake caliper');
+      for (let bolt = 0; bolt < 8; bolt++) {
+        const angle = (bolt * Math.PI * 2) / 8;
+        fastenerTransform.position.set(
+          axleX + Math.cos(angle) * 0.125,
+          WHEEL_RADIUS_VISUAL + Math.sin(angle) * 0.125,
+          side * 0.92,
+        );
+        fastenerTransform.updateMatrix();
+        hubFasteners.setMatrixAt(fastenerIndex++, fastenerTransform.matrix);
+      }
     }
   }
-  for (const x of [-0.82, 0.82]) {
-    for (const z of [-0.48, 0.48]) {
-      const spring = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.34, 8), MATERIALS.accent);
-      spring.position.set(x, 0.91, z);
-      group.add(spring);
-      const damper = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.5, 8), MATERIALS.steel);
-      damper.position.set(x + 0.18, 0.79, z);
-      damper.rotation.z = 0.18;
-      damper.name = 'Suspension damper — schematic';
-      group.add(damper);
-    }
+  hubFasteners.instanceMatrix.needsUpdate = true;
+  hubFasteners.name = 'Wheel hub fasteners — instanced';
+  group.add(hubFasteners);
+
+  const barBetween = (from, to, radius, material, name) => {
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 1, 10), material);
+    setBetween(mesh, from, to);
+    mesh.name = name;
+    group.add(mesh);
+  };
+  for (const side of [-1, 1]) {
+    barBetween([-0.8, 0.35, side * 0.52], [-0.8, 0.35, side * 0.7], 0.045, MATERIALS.steel, 'Anti-roll bar arm');
+    barBetween([-0.18, 0.75, side * 0.48], [-0.88, 0.72, side * 0.66], 0.055, MATERIALS.steel, 'Yaw damper');
+    barBetween([0.18, 0.75, side * 0.48], [0.88, 0.72, side * 0.66], 0.055, MATERIALS.steel, 'Yaw damper');
   }
+  barBetween([-0.8, 0.35, -0.7], [-0.8, 0.35, 0.7], 0.035, MATERIALS.steel, 'Anti-roll bar cross-shaft');
   if (driven) {
-    box(group, [1.0, 0.48, 0.62], [0, 0.57, 0], MATERIALS.equipment, 'Traction motor — position/type schematic');
-    cylinder(group, 0.1, 0.1, 0.62, [0, 0.57, 0.49], MATERIALS.steel, new V3(0, 0, 1), 'Motor drive to axle — schematic');
+    box(group, [0.9, 0.44, 0.6], [0, 0.51, 0], MATERIALS.equipment, 'Traction motor housing — schematic');
+    cylinder(group, 0.24, 0.24, 0.66, [0, 0.51, 0.42], MATERIALS.steel, new V3(0, 0, 1), 'Motor end bell');
+    cylinder(group, 0.1, 0.1, 0.62, [0, 0.48, 0.54], MATERIALS.steel, new V3(0, 0, 1), 'Motor drive shaft');
   }
   parent.add(group);
   return group;
@@ -324,13 +405,137 @@ function buildBogie(parent, wheelRefs, discRefs, driven) {
 
 function buildUnderframe(parent, code, includeRepresentativePack) {
   const group = new THREE.Group();
-  group.name = 'Underframe equipment — placement schematic';
+  group.name = 'Underframe equipment — reference-based visual reconstruction; placement schematic';
   parent.add(group);
-  box(group, [6.8, 0.42, 1.0], [0, 0.63, 0], MATERIALS.frame, 'Underframe spine');
+  const supportingFrame = new THREE.Group();
+  supportingFrame.name = 'Underframe supporting frame';
+  group.add(supportingFrame);
+  for (const z of [-0.66, 0.66]) {
+    box(supportingFrame, [8.4, 0.18, 0.18], [0, 0.58, z], MATERIALS.frame, 'Underframe longitudinal rail');
+  }
+  for (const x of [-3.6, -1.2, 1.2, 3.6]) {
+    box(supportingFrame, [0.2, 0.18, 1.42], [x, 0.58, 0], MATERIALS.frame, 'Underframe crossmember');
+  }
   if (code.includes('M') && includeRepresentativePack) {
-    box(group, [2.8, 0.68, 1.34], [-1.2, 0.08, 0], MATERIALS.equipment, 'Representative generator unit envelope — count/location schematic');
-    box(group, [1.9, 0.6, 1.18], [1.85, 0.1, 0], MATERIALS.equipment, 'Traction converter — schematic');
-    box(group, [1.25, 0.34, 1.0], [-3.1, 0.22, 0], MATERIALS.accent, 'Fuel tank — capacity/location schematic');
+    const powerpack = new THREE.Group();
+    powerpack.name = 'Diesel powerpack — reference-based component layout; dimensions schematic';
+    group.add(powerpack);
+
+    box(powerpack, [7.35, 0.16, 1.5], [0, 0.22, 0], MATERIALS.frame, 'Powerpack mounting subframe');
+    for (const x of [-2.7, -1.3, 0.3, 1.8, 2.8]) {
+      for (const z of [-0.48, 0.48]) {
+        const mount = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.16, 10), MATERIALS.rubber);
+        mount.position.set(x, 0.4, z);
+        mount.name = 'Vibration isolation mount';
+        powerpack.add(mount);
+      }
+    }
+
+    box(powerpack, [3.1, 0.52, 0.92], [-0.72, 0.62, 0], MATERIALS.powerpackCasing, 'V12 diesel crankcase — schematic');
+    box(powerpack, [3.0, 0.16, 1.0], [-0.72, 0.96, 0], MATERIALS.frame, 'Diesel oil sump');
+    for (const z of [-0.3, 0.3]) {
+      box(powerpack, [2.85, 0.24, 0.38], [-0.72, 0.99, z], MATERIALS.powerpackCasing, 'Cylinder bank cover — schematic');
+      for (let cylinderIndex = 0; cylinderIndex < 6; cylinderIndex++) {
+        const x = -1.9 + cylinderIndex * 0.47;
+        cylinder(powerpack, 0.105, 0.105, 0.12, [x, 1.13, z], MATERIALS.powerpackCasing, UP, `Cylinder head detail ${cylinderIndex + 1}`);
+      }
+    }
+    box(powerpack, [2.5, 0.12, 0.24], [-0.72, 1.16, 0], MATERIALS.powerpackCasing, 'Intake plenum');
+
+    box(powerpack, [1.52, 0.74, 0.8], [2.18, 0.68, 0], MATERIALS.powerpackCasing, 'Generator housing');
+    cylinder(powerpack, 0.34, 0.34, 1.35, [2.18, 0.68, 0], MATERIALS.steel, new V3(1, 0, 0), 'Generator rotor casing');
+    for (let fin = 0; fin < 10; fin++) {
+      const x = 1.58 + fin * 0.13;
+      box(powerpack, [0.045, 0.58, 0.82], [x, 0.68, 0], MATERIALS.frame, `Generator cooling fin ${fin + 1}`);
+    }
+
+    box(powerpack, [0.78, 0.78, 0.32], [-3.05, 0.69, 0.48], MATERIALS.equipment, 'Radiator core');
+    for (let fin = 0; fin < 9; fin++) {
+      const x = -3.38 + fin * 0.08;
+      box(powerpack, [0.025, 0.66, 0.08], [x, 0.69, 0.66], MATERIALS.steel, `Radiator fin ${fin + 1}`);
+    }
+    const fan = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.08, 20), MATERIALS.frame);
+    fan.rotation.x = Math.PI / 2;
+    fan.position.set(-3.05, 0.69, 0.72);
+    fan.name = 'Radiator fan hub';
+    powerpack.add(fan);
+    for (let blade = 0; blade < 5; blade++) {
+      const vane = box(powerpack, [0.1, 0.34, 0.04], [-3.05, 0.69, 0.78], MATERIALS.steel, `Radiator fan blade ${blade + 1}`);
+      vane.rotation.z = (blade * Math.PI * 2) / 5;
+    }
+
+    box(powerpack, [1.4, 0.36, 0.78], [-3.05, 0.44, -0.47], MATERIALS.equipment, 'Diesel fuel tank — capacity schematic');
+    for (const z of [-0.83, -0.12]) {
+      box(powerpack, [0.08, 0.48, 0.08], [-3.05, 0.48, z], MATERIALS.steel, 'Fuel tank retaining strap');
+    }
+
+    box(powerpack, [0.94, 0.72, 0.42], [3.15, 0.68, -0.44], MATERIALS.powerpackCasing, 'Power control cabinet');
+    box(powerpack, [0.64, 0.32, 0.025], [3.15, 0.76, -0.666], MATERIALS.steel, 'Control cabinet access panel');
+    for (let vent = 0; vent < 6; vent++) {
+      box(powerpack, [0.56, 0.025, 0.035], [3.15, 0.53 + vent * 0.055, -0.69], MATERIALS.equipment, `Cabinet ventilation louvre ${vent + 1}`);
+    }
+
+    cylinder(powerpack, 0.16, 0.16, 1.45, [0.72, 0.73, 0.57], MATERIALS.steel, new V3(1, 0, 0), 'Exhaust silencer');
+    const exhaustCurve = new THREE.CatmullRomCurve3([
+      new V3(-1.85, 0.94, 0.48),
+      new V3(-1.6, 1.18, 0.48),
+      new V3(-0.2, 1.18, 0.48),
+      new V3(0.12, 0.92, 0.55),
+    ]);
+    const exhaustPipe = new THREE.Mesh(new THREE.TubeGeometry(exhaustCurve, 20, 0.045, 8, false), MATERIALS.steel);
+    exhaustPipe.name = 'Exhaust pipe routing — schematic';
+    powerpack.add(exhaustPipe);
+    const fuelLineCurve = new THREE.CatmullRomCurve3([
+      new V3(-2.2, 0.58, -0.42),
+      new V3(-1.6, 0.46, -0.42),
+      new V3(-0.65, 0.46, -0.42),
+      new V3(-0.3, 0.78, -0.32),
+    ]);
+    const fuelLine = new THREE.Mesh(new THREE.TubeGeometry(fuelLineCurve, 18, 0.025, 6, false), MATERIALS.accent);
+    fuelLine.name = 'Diesel fuel line — schematic';
+    powerpack.add(fuelLine);
+    powerpack.scale.y = 0.58;
+  }
+  group.userData.supportingFrame = supportingFrame;
+  return group;
+}
+
+function buildDellnerCoupler(parent, x) {
+  const group = new THREE.Group();
+  group.position.set(x, 0.78, 0);
+  group.name = 'Dellner-style automatic coupler — visual reconstruction; exact subtype schematic';
+  parent.add(group);
+
+  box(group, [0.82, 0.2, 0.3], [0, 0, 0], MATERIALS.frame, 'Coupler drawbar');
+  cylinder(group, 0.16, 0.19, 0.58, [-0.04, 0.02, 0], MATERIALS.steel, new V3(1, 0, 0), 'Coupler draft gear barrel');
+  for (const xOffset of [-0.2, 0.2]) {
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.035, 8, 20), MATERIALS.frame);
+    collar.rotation.y = Math.PI / 2;
+    collar.position.set(xOffset, 0.02, 0);
+    collar.name = 'Draft gear collar';
+    group.add(collar);
+  }
+
+  box(group, [0.34, 0.38, 0.52], [0.32, 0.04, 0], MATERIALS.steel, 'Automatic coupler head');
+  cylinder(group, 0.21, 0.21, 0.12, [0.52, 0.04, 0], MATERIALS.frame, new V3(1, 0, 0), 'Coupler locking face');
+  cylinder(group, 0.115, 0.115, 0.13, [0.59, 0.04, 0], MATERIALS.rubber, new V3(1, 0, 0), 'Coupler central socket');
+  for (const z of [-0.22, 0.22]) {
+    box(group, [0.44, 0.1, 0.12], [0.12, -0.2, z], MATERIALS.frame, 'Coupler jaw arm');
+    cylinder(group, 0.07, 0.07, 0.24, [0.18, -0.18, z], MATERIALS.steel, UP, 'Coupler jaw pivot');
+    cylinder(group, 0.12, 0.12, 0.42, [-0.26, -0.18, z], MATERIALS.rubber, new V3(1, 0, 0), 'Coupler buffer');
+  }
+
+  const hoseMaterial = new THREE.MeshStandardMaterial({color: '#20272d', roughness: 0.86});
+  for (const side of [-1, 1]) {
+    const hoseCurve = new THREE.CatmullRomCurve3([
+      new V3(-0.24, -0.16, side * 0.28),
+      new V3(-0.08, -0.32, side * 0.3),
+      new V3(0.22, -0.32, side * 0.3),
+      new V3(0.36, -0.18, side * 0.28),
+    ]);
+    const hose = new THREE.Mesh(new THREE.TubeGeometry(hoseCurve, 16, 0.025, 6, false), hoseMaterial);
+    hose.name = 'Pneumatic/electrical connection hose — schematic';
+    group.add(hose);
   }
   return group;
 }
@@ -439,10 +644,10 @@ function makeFormation(cars, codes, label, allWheelRefs, allDiscRefs) {
     coach.position.x = x + length / 2;
     records.push(coach);
     root.add(coach);
-    x += length + VISUAL_GAP;
     if (index < codes.length - 1) {
-      box(root, [0.45, 0.42, 0.76], [x - VISUAL_GAP / 2, 0.86, 0], MATERIALS.rubber, 'Gangway/coupler gap — visual proxy');
+      buildDellnerCoupler(coach.userData.underframeRoot, length / 2 + VISUAL_GAP / 2);
     }
+    x += length + VISUAL_GAP;
   });
   root.userData = {cars, label, totalLengthM: total, records};
   return root;
@@ -517,6 +722,10 @@ export function createAzumaTrain() {
       const interiorMode = state.mode === 'interior' || state.mode === 'cab';
       const maintenanceMode = state.mode === 'maintenance';
       const maintenanceFocus = state.maintenanceFocus ?? 'all';
+      const equipmentFocus = maintenanceMode && ['engine', 'generator', 'electrical'].includes(maintenanceFocus);
+      if (data.underframeGroup.userData.supportingFrame) {
+        data.underframeGroup.userData.supportingFrame.visible = !equipmentFocus;
+      }
       data.roofEquipment.visible = state.mode !== 'pantograph';
       coach.visible = !hidden.has(index) && (state.isolatedCoach < 0 || isolated) && (!immersive || selected);
       data.roofGroup.visible = !(state.roofRemoved || interiorMode || state.mode === 'bogie') && (!maintenanceMode || maintenanceFocus === 'all' || maintenanceFocus === 'roof');

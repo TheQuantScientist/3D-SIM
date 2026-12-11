@@ -5,6 +5,7 @@ Mô phỏng kỹ thuật tương tác dành cho đoàn tàu LNER Azuma thuộc h
 Tài nguyên chính của dự án:
 
 - Giao diện tương tác: `teardown-out/dist/azuma-live.html`
+- Demo Azuma 3D với điều hướng khoang và buồng lái: `dist/azuma-demo.html`
 - Trang film trình chiếu: `teardown-out/dist/azuma-film.html`
 - Video hoàn chỉnh: `teardown-out/azuma-film.mp4`
 - Kịch bản 240 giây: `azuma-film/timeline.json`
@@ -88,6 +89,14 @@ Mở trực tiếp các bản build ngoại tuyến:
 - `teardown-out/dist/azuma-film.html`
 
 Không cần server hoặc tải asset bên ngoài.
+
+## Khám phá tàu trong Azuma demo
+
+Mở `dist/azuma-demo.html` để xem toàn đoàn tàu và điều hướng vào từng khoang hoặc hai buồng lái. Khi vào toa, thân tàu giữ nguyên và phong cảnh chỉ nhìn thấy qua cửa sổ; dùng WASD để đi, kéo chuột để nhìn, các phím mũi tên hoặc thanh điều hướng nhỏ để chuyển toa, và Escape để trở lại toàn cảnh. Thiết bị được giữ trong mô hình 3D thay vì liệt kê thành thẻ dữ liệu.
+
+Hai buồng lái có kính chắn gió, bàn điều khiển quấn quanh, màn hình, đồng hồ, nút bấm, cần điều khiển và foot switch được dựng trực tiếp trong cảnh 3D.
+
+Để dựng lại phần điều hướng sau khi cập nhật giao diện, chạy `node src/ui/build-train-walkthrough.mjs`.
 
 ## Build từ mã nguồn
 

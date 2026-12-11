@@ -77,6 +77,13 @@ function cameraPose(state, trainInfo, formation, aspect) {
     const bogieX = coachX + coachLength * 0.34;
     target.set(bogieX, 0.72, 0);
     camera.set(bogieX + 4.1, 3.2, 5.6);
+  } else if (state.mode === 'maintenance' && ['engine', 'generator', 'electrical'].includes(state.maintenanceFocus)) {
+    const powerCoach = selected?.userData.vehicleType.includes('M')
+      ? selected
+      : trainInfo.coachRecords.find((coach) => coach.userData.vehicleType.includes('M'));
+    const powerCoachX = powerCoach?.position.x ?? coachX;
+    target.set(powerCoachX, 0.55, 0);
+    camera.set(powerCoachX + 4.2, 2.1, 6.4);
   } else if (key === 'Hero Front') {
     target.set(frontX + 1.8, 1.9, 0);
     camera.set(frontX - 10.5, 4.0, 11.5);

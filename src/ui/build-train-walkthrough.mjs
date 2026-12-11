@@ -1,0 +1,59 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '../..');
+const HTML_FILE = path.join(ROOT, 'dist', 'azuma-demo.html');
+const SCRIPT_FILE = path.join(HERE, 'train-walkthrough.js');
+const STYLE_FILE = path.join(HERE, 'train-walkthrough.css');
+const SURVEY_START = '<!-- AZUMA SURVEY EXPLORER: START -->';
+const SURVEY_END = '<!-- AZUMA SURVEY EXPLORER: END -->';
+const START = '<!-- AZUMA TRAIN WALKTHROUGH: START -->';
+const END = '<!-- AZUMA TRAIN WALKTHROUGH: END -->';
+const AUTO_TOUR = 'new URLSearchParams(location.search).has("notour")||k.start(!0)';
+const MANUAL_TOUR = 'new URLSearchParams(location.search).has("notour")||window.__azumaWalkthroughEnabled||k.start(!0)';
+const WALKTHROUGH_FLAG = '<script>window.__azumaWalkthroughEnabled=true;</script>';
+const SHORT_WALK_CAMERA = 'y:1.72,z:0,minX:';
+const STANDING_WALK_CAMERA = 'y:2.8,z:0,minX:';
+
+function regionFor(start, end) {
+  return new RegExp(`${start.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[\\s\\S]*?${end.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
+}
+
+let html = fs.readFileSync(HTML_FILE, 'utf8');
+if (!html.includes(WALKTHROUGH_FLAG)) {
+  const head = html.match(/<head\b[^>]*>/i);
+  if (!head) throw new Error('Cannot find the head tag for the walkthrough startup flag.');
+  html = html.replace(head[0], `${head[0]}\n${WALKTHROUGH_FLAG}`);
+}
+
+if (html.includes(AUTO_TOUR)) html = html.replace(AUTO_TOUR, MANUAL_TOUR);
+else if (!html.includes(MANUAL_TOUR)) {
+  throw new Error('Cannot find the default auto-tour startup code in the standalone demo.');
+}
+
+if (html.includes(SHORT_WALK_CAMERA)) html = html.replace(SHORT_WALK_CAMERA, STANDING_WALK_CAMERA);
+else if (!html.includes(STANDING_WALK_CAMERA)) {
+  throw new Error('Cannot find the interior camera height in the standalone demo.');
+}
+
+const oldSurveyRegion = regionFor(SURVEY_START, SURVEY_END);
+if (oldSurveyRegion.test(html)) html = html.replace(oldSurveyRegion, '');
+else if (html.includes(SURVEY_START) || html.includes(SURVEY_END)) {
+  throw new Error('The previous survey integration markers are incomplete; refusing to alter the demo.');
+}
+
+const block = `${START}\n<style>\n${fs.readFileSync(STYLE_FILE, 'utf8')}\n</style>\n<script>\n${fs.readFileSync(SCRIPT_FILE, 'utf8')}\n</script>\n${END}`;
+const walkthroughRegion = regionFor(START, END);
+if (walkthroughRegion.test(html)) html = html.replace(walkthroughRegion, block);
+else if (html.includes(START) || html.includes(END)) {
+  throw new Error('The walkthrough integration markers are incomplete.');
+} else if (html.includes('</body>')) {
+  html = html.replace('</body>', `${block}\n</body>`);
+} else {
+  throw new Error('Cannot find the closing body tag in the existing Azuma demo.');
+}
+
+fs.writeFileSync(HTML_FILE, html);
+console.log(`Enhanced the existing Azuma demo with train-first coach and cab walkthrough navigation.`);

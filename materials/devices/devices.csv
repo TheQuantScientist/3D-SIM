@@ -1,0 +1,187 @@
+﻿id,label,label_norm,coach,x,y,z_height_m,facing_normal,icon,room,nearest_sweep,nearest_dist_m,sweep_with_images,images_dist_m,images_folder,view_azimuth_deg,view_elevation_deg,attachments,description
+PGFphvXPrKB,Driver's Cab,driver's cab,A,115.119,-0.407,1.327,-1.00;-0.06;-0.04,public_people_user-pilot,m8npxsuk79xy21dd09x9wtped,8a724482b09e46e3a0a589397cc96dfa,0.82,8a724482b09e46e3a0a589397cc96dfa,0.82,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\001_8a724482,-19.6,-10.3,,This compartment is locked at all times.  No entry to customers.
+xOzeU2nh1OV,Safety Information,safety information,A,115.001,-1.276,1.594,-0.97;0.22;-0.05,public_symbols_info-square,m8npxsuk79xy21dd09x9wtped,8a724482b09e46e3a0a589397cc96dfa,1.31,8a724482b09e46e3a0a589397cc96dfa,1.31,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\001_8a724482,-60.6,5.3,,"All of our carriages have safety information about what to do in the unlikely event of an emergency.
+
+Please take time to read all of our safety information notices after you have boarded the train and found your seat. More information can be found [here](https://www.lumo.co.uk/help/safety-and-security)
+
+If you think you might need help in an emergency, please let us know. There  is more information about onboard safety and security [here](https://www.lumo.co.uk/help/passenger-assist)"
+LqVjSIkkzdE,General Information,general information,A,114.765,-0.199,1.997,0.01;0.03;-1.00,public_symbols_info-circle,m8npxsuk79xy21dd09x9wtped,8a724482b09e46e3a0a589397cc96dfa,0.66,8a724482b09e46e3a0a589397cc96dfa,0.66,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\001_8a724482,-8.6,52.0,info_poster.pdf,Please have a read of this Information poster
+xkFRhtkisgU,Outside View From The Platform,outside view from the platform,A,114.73,0.962,1.459,0.07;-1.00;-0.07,public_objects_camera,m8npxsuk79xy21dd09x9wtped,8a724482b09e46e3a0a589397cc96dfa,1.16,8a724482b09e46e3a0a589397cc96dfa,1.16,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\001_8a724482,71.4,-0.8,Lumo_train_door__1_.jpg,This is what the outside of this carriage door will look like from the platform.  Our Passenger Assist Station Team will be available at the station if needed for boarding or exiting the train.
+JLOK3aBQHzE,Lumo Luggage Policy,lumo luggage policy,A,113.453,-0.646,1.546,0.08;1.00;0.01,public_people_person-walking-luggage,m8npxsuk79xy21dd09x9wtped,c42d7875e83b4fd1ac9fdd8e36a3fe52,0.44,c42d7875e83b4fd1ac9fdd8e36a3fe52,0.44,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\002_c42d7875,-99.5,9.7,luggage_allowance_poster.pdf,Please read our onboard luggage policy [here](https://www.lumo.co.uk/plan-your-journey/onboard-luggage-policy) before travelling
+W9mNuq6atML,LumoEats,lumoeats,A,113.074,-0.879,1.545,-1.00;0.01;-0.03,public_objects_mug-tea,tt6gm2a0463x9wmnx7rn6gugc,1d09533850af478d9403a759e31e35f8,0.8,1d09533850af478d9403a759e31e35f8,0.8,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\003_1d095338,-54.2,5.4,lumoeats.png,"Our great selection of onboard eats and treats will be available during your journey.  The onboard team will deliver our LumoEats at seat trolley service during your journey.
+
+Enjoy!"
+vgvL5nfiquL,We are fully electric,we are fully electric,A,113.041,0.249,1.627,-1.00;-0.09;-0.00,public_buildings_tree,tt6gm2a0463x9wmnx7rn6gugc,1d09533850af478d9403a759e31e35f8,0.67,1d09533850af478d9403a759e31e35f8,0.67,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\003_1d095338,47.9,13.6,Carbon_Calculator__1_.png,[A greener way to travel.](https://www.lumo.co.uk/who-we-are/sustainability-matters) Our 100% high speed electric trains mean you are being kinder to the environment.
+hsTmvfs6HuE,This is Coach A,this is coach a,A,112.546,-0.328,2.125,-0.01;-0.02;-1.00,public_people_person-seat-reclined,tt6gm2a0463x9wmnx7rn6gugc,1d09533850af478d9403a759e31e35f8,0.67,1d09533850af478d9403a759e31e35f8,0.67,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\003_1d095338,-122.3,80.1,Lumo_Seat_Plan_V10_PDF.pdf,"All of our trains are always configured in the same way: A, B, C, D and E. This means you can be sure you will know the layout of every train in advance. A floor plan of the layout is attached below to download. It is in PDF format.
+
+Coach A is usually the London end of the train. This means, this coach is usually the closest to the ticket barriers when we arrive in London.
+
+LED panels on the outside and inside of each coach clearly show its' designation letter so you can identify your coach easily."
+k2wVIBGSym1,Standard Seating,standard seating,A,112.516,0.255,0.416,0.05;0.03;1.00,public_people_person-seat-reclined,tt6gm2a0463x9wmnx7rn6gugc,1d09533850af478d9403a759e31e35f8,1.16,1d09533850af478d9403a759e31e35f8,1.16,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\003_1d095338,100.5,-64.9,,"All Standard seats have a fold-away table facility for comfort and convenience, 3-pin socket (1 per pair) and USB device charging port."
+6DD09zzdLmX,Why does the view outside of this train keep changing?,why does the view outside of this train keep changing?,A,111.213,-0.26,2.114,-0.01;-0.02;-1.00,public_symbols_map-marker-question,tt6gm2a0463x9wmnx7rn6gugc,75664a7496db40278dbff6caed32a4b0,0.69,75664a7496db40278dbff6caed32a4b0,0.69,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\005_75664a74,4.0,66.6,,"All of our trains are practically identical to help familiarity whenever you travel with us,.  However, we created this tour using different trains on different days on different platforms at Kings Cross in London, and at Waverley Station in Edinburgh.
+
+
+This means the view outside of each carriage changes depending on which day, time and location we scanned that section of the train."
+rw2HJPu6DYZ,Free Wi-Fi,free wi-fi,A,111.036,-1.591,1.358,-0.04;1.00;0.05,public_symbols_wifi,tt6gm2a0463x9wmnx7rn6gugc,75664a7496db40278dbff6caed32a4b0,1.32,75664a7496db40278dbff6caed32a4b0,1.32,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\005_75664a74,-85.7,-5.2,wifi_onboard_poster_a4_PROOF.pdf,"In order to enjoy free Wi-Fi during your journey you will need to register or sign in to an account, which you can do [here](https://www.lumo.co.uk/my-account/signup)
+
+Please note that the Wi-Fi service cannot be guaranteed and is at the users' risk.  
+
+Help in connecting onboard can be found on our vestibule posters (included in email)   
+
+Please note not suitable for streaming.
+
+Wi-Fi Terms and Conditions [here](https://www.lumo.co.uk/about-us/terms-and-conditions)"
+No1ETjYwfXD,EMERGENCY ALARM (2 per coach),emergency alarm (2 per coach),A,110.551,0.833,1.736,0.02;-0.98;-0.19,public_symbols_exclamation-triangle,tt6gm2a0463x9wmnx7rn6gugc,75664a7496db40278dbff6caed32a4b0,1.21,75664a7496db40278dbff6caed32a4b0,1.21,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\005_75664a74,109.2,12.4,,"Customer alarm unit to contact driver in an emergency.
+
+One located on each side of the coach (above seat 12 and seat 37 in Coach 'A')"
+o7pF6K0HiP4,Overhead Luggage Racks,overhead luggage racks,A,109.901,-1.405,1.826,-0.00;0.96;-0.27,public_objects_bags-shopping,tt6gm2a0463x9wmnx7rn6gugc,4bf7946d3536474ea1b49924d186947c,1.16,4bf7946d3536474ea1b49924d186947c,1.16,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\006_4bf7946d,-100.9,17.6,,"For most of your carry-on luggage needs, and to keep your items close at hand.  For larger and heavier items please store these in the end of coach racks and our vestibule bulk storage areas if travelling to our terminus station - see our Customer Experience Ambassadors if requiring assistance."
+sT39zWuUpdg,Disruption Information,disruption information,A,109.629,-0.319,2.126,-0.01;-0.02;-1.00,public_symbols_info-square,tt6gm2a0463x9wmnx7rn6gugc,1464030faa2b4c8989f759f1a7af666b,0.72,1464030faa2b4c8989f759f1a7af666b,0.72,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\007_1464030f,-0.8,65.6,disruption_info_poster.pdf,"In the unlikely event of disruption to a lumo service, please see the attached Information sheet"
+HTmZ3wCg0yU,Table Seating,table seating,A,107.97,-0.916,0.709,0.02;0.00;1.00,public_people_person-seat,tt6gm2a0463x9wmnx7rn6gugc,c5a80b9fc6d04ecf8d05d11f757b1f38,0.98,c5a80b9fc6d04ecf8d05d11f757b1f38,0.98,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\009_c5a80b9f,-59.8,-50.8,,There are a limited number of fixed-table seats like these available on a first-come basis when booking.
+RoKiSkuHpYy,More Information,more information,A,107.762,-0.394,-0.041,-0.01;0.00;1.00,public_symbols_info-circle,tt6gm2a0463x9wmnx7rn6gugc,c5a80b9fc6d04ecf8d05d11f757b1f38,1.52,c5a80b9fc6d04ecf8d05d11f757b1f38,1.52,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\009_c5a80b9f,-8.8,-86.0,,"We have put most of the information points (the coloured dots with icons) about our trains in this first carriage.  This is to make it easy to find the most usually requested information.
+ 
+
+You can explore the other carriages and carriage types as much as you want using this tour. A 2D .PDF floor plan of the layout of our trains is also attached.
+
+At the bottom left of the tour you can change the view to a 'doll's house' 3D model view and a 'birds-eye' 2D view.
+
+You also have the option to use the measure function (ruler icon) to check the width, height or length of almost anything within this model."
+64QtBuOImWO,Information Screen,information screen,A,102.877,-0.801,2.035,0.97;-0.01;-0.22,public_symbols_info-square,tt6gm2a0463x9wmnx7rn6gugc,e4b96b22198f4157abf0d3586d2d5552,0.78,e4b96b22198f4157abf0d3586d2d5552,0.78,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\015_e4b96b22,-39.9,46.3,,"This screen will tell you which carriage you are in, and up to date information about your journey."
+x5eOwYKOLFt,Wheelchair-accessible Table,wheelchair-accessible table,A,101.645,-1.495,0.679,-0.03;-0.02;1.00,public_people_wheelchair,tt6gm2a0463x9wmnx7rn6gugc,da76d7d5ac4e47118c5eddbd4fa4aa8b,1.33,da76d7d5ac4e47118c5eddbd4fa4aa8b,1.33,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\016_da76d7d5,-78.4,-36.4,,
+o43r2vRxez6,Wheelchair-accessible Table,wheelchair-accessible table,A,101.609,0.376,0.68,-0.01;0.01;1.00,public_people_wheelchair,tt6gm2a0463x9wmnx7rn6gugc,da76d7d5ac4e47118c5eddbd4fa4aa8b,1.15,da76d7d5ac4e47118c5eddbd4fa4aa8b,1.15,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\016_da76d7d5,77.8,-43.1,,
+NHwP7hQX75b,Reservable Wheelchair User Space,reservable wheelchair user space,A,101.095,-1.402,-0.002,-0.00;-0.01;1.00,public_people_wheelchair,tt6gm2a0463x9wmnx7rn6gugc,da76d7d5ac4e47118c5eddbd4fa4aa8b,1.78,da76d7d5ac4e47118c5eddbd4fa4aa8b,1.78,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\016_da76d7d5,-109.4,-55.5,,"This space is reserved for wheelchair users.  Please do not attempt to store luggage or any prams/pushchairs here, as you will be asked to remove it."
+Xle85oEwVIP,Lumo Customer Experience Ambassadors,lumo customer experience ambassadors,A,101.025,-0.504,1.922,0.01;-0.01;-1.00,public_people_circle-user,tt6gm2a0463x9wmnx7rn6gugc,da76d7d5ac4e47118c5eddbd4fa4aa8b,0.61,da76d7d5ac4e47118c5eddbd4fa4aa8b,0.61,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\016_da76d7d5,-172.0,47.9,,Our Customer Experience Ambassadors are here to help.  Please contact them if you have any need for assistance.
+u0kSdn4Ww6M,Reservable Wheelchair User Space,reservable wheelchair user space,A,100.824,0.291,-0.013,-0.00;-0.00;1.00,public_people_wheelchair,tt6gm2a0463x9wmnx7rn6gugc,da76d7d5ac4e47118c5eddbd4fa4aa8b,1.76,da76d7d5ac4e47118c5eddbd4fa4aa8b,1.76,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\016_da76d7d5,129.5,-57.2,,"This space is reserved for wheelchair users.  Please do not attempt to store luggage here, as you will be asked to remove it."
+c2ZIugn4O1P,Automatic Doors,automatic doors,A,100.3,-1.001,1.52,1.00;0.02;0.03,public_symbols_info-circle,tt6gm2a0463x9wmnx7rn6gugc,f9f69121bbd64d8cb570f256ade3ac05,0.49,f9f69121bbd64d8cb570f256ade3ac05,0.49,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\017_f9f69121,-86.1,7.6,,"All internal doors (except WC) on this train are automatic and will open when you approach them, and close as required."
+iurYrn43YnN,Door activation buttons,door activation buttons,A,99.654,0.334,0.911,-1.00;-0.02;-0.00,public_people_person-to-door,tt6gm2a0463x9wmnx7rn6gugc,fcfcc08f54364da4ba300a4c662899db,1.06,fcfcc08f54364da4ba300a4c662899db,1.06,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\019_fcfcc08f,30.1,-30.4,,"These buttons open and close the exit  doors.
+
+The upper button illuminates yellow when the train stops & driver releases the door locking mechanism
+
+Press to open door, please mind the gap & step down onto the platform' & button illuminates yellow."
+vHy1ZzmCQP6,Accessible WC Door Controls,accessible wc door controls,A,98.804,-1.294,1.025,0.42;0.91;0.01,public_people_wheelchair,tt6gm2a0463x9wmnx7rn6gugc,33c9c13549814ac1bba2b2c45862352f,0.73,33c9c13549814ac1bba2b2c45862352f,0.73,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\020_33c9c135,-27.1,-33.6,,"The doors are opened and closed using the buttons set in the yellow circles on the outside of the door, to the left of the door. 
+
+There is an identical set of buttons inside the toilet, and a Door Lock switch.  There will be an audible confirmation when the door locks."
+lfk6HnZxtoq,Accessible Toilet and Baby Change,accessible toilet and baby change,A,98.705,-0.696,-0.013,-0.00;-0.01;1.00,public_people_wheelchair,tt6gm2a0463x9wmnx7rn6gugc,33c9c13549814ac1bba2b2c45862352f,1.54,33c9c13549814ac1bba2b2c45862352f,1.54,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\020_33c9c135,35.6,-69.2,Lumo_Seat_Plan_V10_PDF.pdf,"Carriages A and E (also G & L where applicable) have an Accessible toilet/ baby change.
+
+
+
+The doors are opened and closed using the buttons with a yellow circle around the outside of the door, to the left of the door. There is an identical set of buttons inside the toilet.  Please make sure you lock the door behind you, you will hear an audible confirmation.
+
+Other carriages also have toilet and baby change facilities but these are not designated as Accessible.  Passengers who do not need  Accessible facilities are politely requested to use those in carriages 'B' and 'D' (also 'H' and 'K' where applicable).
+
+
+
+You can view or download a plan of our carriages in PDF format here."
+5SYvdIY2C7b,EMERGENCY ALARM (2 per Accessible WC),emergency alarm (2 per accessible wc),A,98.621,-0.775,1.336,1.00;-0.05;0.02,public_symbols_exclamation-triangle,tt6gm2a0463x9wmnx7rn6gugc,33c9c13549814ac1bba2b2c45862352f,0.44,33c9c13549814ac1bba2b2c45862352f,0.44,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\020_33c9c135,33.7,-12.4,,"Customer alarm unit to contact driver in an emergency.
+
+Located above and below the hand basin unit"
+pfjBMGmifdM,Door Locking Mechanism,door locking mechanism,A,97.529,-1.713,0.905,-0.20;0.98;0.01,public_symbols_lock-open,tt6gm2a0463x9wmnx7rn6gugc,33c9c13549814ac1bba2b2c45862352f,1.14,33c9c13549814ac1bba2b2c45862352f,1.14,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\020_33c9c135,-136.3,-27.5,,"The WC doors are closed using the right hand button set in the yellow circle, and opened by pressing the left hand button.  The  Door Lock lever is in the centre, and turns right to lock and left to unlock.  There will be an audible confirmation when the door locks."
+SRc2JUo8qiE,Hand-wash Facility,hand-wash facility,A,97.104,-1.462,1.108,0.66;0.45;0.60,public_furniture_sink,tt6gm2a0463x9wmnx7rn6gugc,33c9c13549814ac1bba2b2c45862352f,1.28,33c9c13549814ac1bba2b2c45862352f,1.28,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\A\020_33c9c135,-158.9,-14.6,,"Everything is made for ease of use here, with the soap dispenser being a simple push lever, and the taps and dryer working on motion sensors."
+naep8o4aty5,End of Coach Luggage Racks,end of coach luggage racks,B,92.777,-1.415,1.536,-1.00;0.02;0.03,public_people_person-walking-luggage,cdz3fkt38kae7tapstpt0eaeb,0a6e26ff9f8b4183af16e18690165c20,0.85,0a6e26ff9f8b4183af16e18690165c20,0.85,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\B\026_0a6e26ff,-64.1,-8.3,,Please use these end of coach racks for bulkier and heavier items that would not fit securely on the overhead luggage racks.  Again we remind you that our onboard luggage policy is ONE Small bag OR Holdall and ONE Medium suitcase (63 x 41 x 27cm)  - please read our Luggage Policy [here](https://www.lumo.co.uk/plan-your-journey/onboard-luggage-policy)
+YrY1qiRFLva,This is Coach B,this is coach b,B,91.749,-0.632,2.099,0.00;-0.06;-1.00,public_people_person-seat-reclined,cdz3fkt38kae7tapstpt0eaeb,2e35133202154167bb5aa838c9573960,0.55,2e35133202154167bb5aa838c9573960,0.55,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\B\027_2e351332,17.8,53.5,Lumo_Seat_Plan_V10_PDF.pdf,"All of our trains are always configured in the same way: A, B, C, D and E. This means you can be sure you will know the layout of every train in advance. A floor plan of the layout is attached here to download. It is in PDF format.
+
+Coach A is usually the London end of the train, which means it is usually the closest to the ticket barriers when we arrive in London.
+
+LED panels on the outside and inside of each coach clearly show its' designation letter so you can identify your coach easily."
+Igetl6Uz7LP,Overhead Luggage Racks,overhead luggage racks,B,91.567,-1.82,1.917,0.01;1.00;0.05,public_objects_bags-shopping,cdz3fkt38kae7tapstpt0eaeb,2e35133202154167bb5aa838c9573960,1.13,2e35133202154167bb5aa838c9573960,1.13,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\B\027_2e351332,-83.1,13.5,,"For most of your carry-on luggage needs, and to keep your items close at hand.  For larger and heavier items please store these in the end of coach racks and our vestibule bulk storage areas if travelling to our terminus station - see our Customer Experience Ambassadors if requiring assistance."
+yenr8wittAP,EMERGENCY ALARM (2 per coach),emergency alarm (2 per coach),B,87.678,0.361,1.971,0.01;-0.97;-0.23,public_symbols_exclamation-triangle,cdz3fkt38kae7tapstpt0eaeb,a3b9f9db80a949fcb8a723d9c965dbd1,1.22,a3b9f9db80a949fcb8a723d9c965dbd1,1.22,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\B\032_a3b9f9db,86.2,19.2,,"Customer alarm unit to contact driver in an emergency.
+
+One located on each side of the coach (above seat 26 and seat 67 in Coach 'B')"
+S6yjBb6ylXZ,Don't Forget...,don't forget...,B,86.813,-1.108,0.822,0.00;-0.02;1.00,public_objects_mug-tea,cdz3fkt38kae7tapstpt0eaeb,8256f838f52048859c2bc40166db3997,0.83,8256f838f52048859c2bc40166db3997,0.83,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\B\033_8256f838,-105.4,-62.6,lumoeats.png,"...we can help to keep those hunger pangs at bay!
+
+Our great selection of onboard eats and treats will be available during your journey. The onboard team will deliver our LumoEats at seat trolley service during your journey.
+
+Enjoy!"
+ZFyN3WufMb8,Table Seating,table seating,B,79.061,-0.497,0.79,-0.06;0.01;1.00,public_people_person-seat,cdz3fkt38kae7tapstpt0eaeb,036c659fb6df422f88fd08a25eae3a4e,0.87,036c659fb6df422f88fd08a25eae3a4e,0.87,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\B\047_036c659f,91.4,-60.5,,There are a limited number of fixed-table seats like these available on a first-come basis when booking.
+Q96qlDr6Avh,Vestibule Bulk Luggage Storage Unit,vestibule bulk luggage storage unit,C,71.34,0.148,1.482,0.07;-0.99;-0.11,public_people_person-walking-luggage,613htqkzf66zz7hf7n8kzszed,3328aa312676403193fc752883f110c1,1.19,3328aa312676403193fc752883f110c1,1.19,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\C\060_3328aa31,71.4,-1.6,,"Bulk Storage Unit for medium sized heavier suitcases for customers to London King's Cross, Edinburgh & Glasgow Queen Street.
+
+Please read our onboard luggage policy [here](https://www.lumo.co.uk/plan-your-journey/onboard-luggage-policy) before travelling"
+IvGtxg8E32M,Standard WC and Baby Changing,standard wc and baby changing,C,71.204,-2.164,1.445,-0.02;1.00;0.05,public_symbols_info-square,613htqkzf66zz7hf7n8kzszed,fe5a3438d16d4ca2abf5aec0bf0a5562,0.93,fe5a3438d16d4ca2abf5aec0bf0a5562,0.93,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\C\059_fe5a3438,-117.9,-7.2,,These facilities are provided in Carriages 'B' and 'D' (also 'H' and 'K' where applicable).  Customers who do not need to use the Accessible facilities are politely requested to use these.
+Nd12elnECMw,Catering Area,catering area,C,68.177,-0.729,1.58,-0.02;-1.00;-0.01,public_objects_mug-tea,613htqkzf66zz7hf7n8kzszed,58c60ae197c84a51a7ab1cbd2f646b7f,0.46,58c60ae197c84a51a7ab1cbd2f646b7f,0.46,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\C\063_58c60ae1,128.4,-0.3,,"Our great selection of onboard eats and treats will be available during your journey. 
+
+The onboard team will deliver our LumoEats at seat trolley service during your journey.
+
+Enjoy!"
+d0vJ800WlxP,Safety Information,safety information,C,66.815,-2.153,1.553,0.99;0.11;-0.03,public_symbols_info-square,613htqkzf66zz7hf7n8kzszed,a78dcc78a011424aaa226d33b73e3f9e,1.03,a78dcc78a011424aaa226d33b73e3f9e,1.03,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\C\065_a78dcc78,-98.9,0.2,,"All of our carriages have safety information about what to do in the unlikely event of an emergency.
+
+
+Please take time to read all of our safety information notices after you have boarded the train and found your seat. More information can be found [here](https://www.lumo.co.uk/help/safety-and-security)
+
+
+If you think you might need help in an emergency, please let us know. There  is more information about onboard safety and security [here](https://www.lumo.co.uk/help/passenger-assist)"
+uQpx8riDDuD,Did Somebody Say They Were Hungry?,did somebody say they were hungry?,C,66.613,-1.777,1.62,-1.00;-0.02;0.08,public_objects_mug-tea,613htqkzf66zz7hf7n8kzszed,a78dcc78a011424aaa226d33b73e3f9e,0.74,a78dcc78a011424aaa226d33b73e3f9e,0.74,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\C\065_a78dcc78,-119.4,5.5,trolley.png,We can help with that - Our Customer Experience Ambassadors will pass through with our LumoEats at seat trolley service
+W1uyOZKu6I9,This is Coach C,this is coach c,C,65.961,-1.216,2.07,-0.08;0.05;-1.00,public_people_person-seat-reclined,613htqkzf66zz7hf7n8kzszed,5fd68a808cb2444b9a6930e9ad8ddcda,0.52,5fd68a808cb2444b9a6930e9ad8ddcda,0.52,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\C\066_5fd68a80,138.3,87.2,Lumo_Seat_Plan_V10_PDF.pdf,"All of our trains are always configured in the same way: A, B, C, D and E. This means you can be sure you will know the layout of every train in advance. A floor plan of the layout is attached here to download. It is in PDF format.
+
+Coach A is usually the London end of the train, and is usually the closest to the ticket barriers when we arrive in London.
+
+LED panels on the outside and inside of each coach clearly show its' designation letter so you can identify your coach easily."
+YEzSVzz3Wfr,Table Seating,table seating,C,60.497,-1.866,0.762,0.06;-0.06;1.00,public_people_person-seat,613htqkzf66zz7hf7n8kzszed,48c4a4ae3cff4d3baf74cdb99f52aa38,0.98,48c4a4ae3cff4d3baf74cdb99f52aa38,0.98,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\C\073_48c4a4ae,-42.9,-52.4,,There are a limited number of fixed-table seats like these available on a first-come basis when booking.
+zx9ivZJ3uOm,EMERGENCY ALARM (2 per coach),emergency alarm (2 per coach),C,51.891,-2.514,1.757,0.02;0.94;-0.35,public_symbols_exclamation-triangle,613htqkzf66zz7hf7n8kzszed,553374a63a1c49e3b2a3159ced62d43a,0.81,553374a63a1c49e3b2a3159ced62d43a,0.81,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\C\084_553374a6,-81.3,17.5,,"Customer alarm unit to contact driver in an emergency.
+
+One located on each side of the coach (above seat 69 and seat 28 in Coach 'C')"
+pnHzX5F2EHG,Standard WC and Baby Changing,standard wc and baby changing,D,42.353,-0.968,1.431,-0.01;-1.00;0.04,public_symbols_info-square,2qdmc5i9byxi79ry1pxdkqzea,64262f00228043b6a90c9e6f9cf60ab4,1.15,64262f00228043b6a90c9e6f9cf60ab4,1.15,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\D\097_64262f00,65.5,-5.6,,These facilities are provided in Carriages 'B' and 'D' (also 'H' and 'K' where applicable).  Customers who do not need to use the Accessible facilities are politely requested to use these.
+KvlSsPotr4S,Door Activation Buttons,door activation buttons,D,40.79,-3.034,0.918,0.99;0.11;-0.01,public_people_person-to-door,2qdmc5i9byxi79ry1pxdkqzea,746ceff10fec4e27a25283b634e27532,1.11,746ceff10fec4e27a25283b634e27532,1.11,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\D\098_746ceff1,-109.4,-34.7,,"There are exit doors located at both ends of every carriage.  These buttons open and close the exit  doors.
+
+The upper button illuminates yellow when the train stops & driver releases the door locking mechanism
+
+Press to open door, please mind the gap & step down onto the platform."
+MNFHfDKG0Lf,This Is Coach D,this is coach d,D,39.72,-2.26,2.01,-0.00;0.02;-1.00,public_people_person-seat-reclined,xy2x8mpaaqknp7q2c3nnbw1ma,db9a8806a65447e580fcde558c8fefb1,0.54,db9a8806a65447e580fcde558c8fefb1,0.54,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\D\099_db9a8806,-159.1,59.1,Lumo_Seat_Plan_V10_PDF.pdf,"All of our trains are always configured in the same way: A, B, C, D and E. This means you can be sure you will know the layout of every train in advance. A floor plan of the layout is attached here to download. It is in PDF format.
+
+
+
+Coach A is usually the London end of the train, and is usually the closest to the ticket barriers when we arrive in London.
+
+
+LED panels on the outside and inside of each coach clearly show its' designation letter so you can identify your coach easily."
+GMp0waY1ZZJ,EMERGENCY ALARM (2 per coach),emergency alarm (2 per coach),D,35.276,-1.174,1.848,0.04;-1.00;-0.02,public_symbols_exclamation-triangle,xy2x8mpaaqknp7q2c3nnbw1ma,de861414e0b44e86a78d80f056fe5095,1.21,de861414e0b44e86a78d80f056fe5095,1.21,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\D\106_de861414,96.7,13.8,,"Customer alarm unit to contact driver in an emergency.
+
+One located on each side of the coach (above seat 28 and seat 69 in Coach 'D')"
+ZjjBX4vqv5i,Table Seating,table seating,D,27.584,-1.883,0.721,-0.02;-0.02;1.00,public_people_person-seat,xy2x8mpaaqknp7q2c3nnbw1ma,47c88d7ed931469bbd4d1212a6e1ac57,1.01,47c88d7ed931469bbd4d1212a6e1ac57,1.01,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\D\116_47c88d7e,104.3,-59.9,,There are a limited number of fixed-table seats like these available on a first-come basis when booking.
+Fjohvey8smQ,End of Coach Luggage Racks,end of coach luggage racks,D,21.731,-1.188,1.438,-0.02;-1.00;-0.02,public_people_person-walking-luggage,xy2x8mpaaqknp7q2c3nnbw1ma,4433895781ef49b68cbe94a9525cae36,1.17,4433895781ef49b68cbe94a9525cae36,1.17,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\D\123_44338957,96.0,-7.2,,"Please use these end of coach racks for bulkier and heavier items that would not fit securely on the overhead luggage racks.  
+
+Again we remind you that our onboard luggage policy is ONE Small bag OR Holdall and ONE Medium suitcase (63 x 41 x 27cm)  - please read our Luggage Policy [here](https://www.lumo.co.uk/plan-your-journey/onboard-luggage-policy)"
+nsLXMo3OaFW,Free Wi-Fi,free wi-fi,D,21.297,-2.816,1.643,-0.99;0.13;-0.03,public_symbols_wifi,xy2x8mpaaqknp7q2c3nnbw1ma,4ce77fb497ef41619f667eb8b14dfd28,0.51,4ce77fb497ef41619f667eb8b14dfd28,0.51,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\D\124_4ce77fb4,-60.4,8.1,wifi_onboard_poster_a4_PROOF.pdf,"In order to enjoy free Wi-Fi during your journey y ou will need to register or sign in to an account, which you can do [here](https://www.lumo.co.uk/my-account/signup)
+
+Please note that the Wi-Fi service cannot be guaranteed and is at the users' risk.  
+
+Help in connecting onboard can be found on our vestibule posters (included in email)   Please note not suitable for streaming.
+
+Wi-Fi Terms and Conditions[ here](https://www.lumo.co.uk/about-us/terms-and-conditions)"
+mawsHpg5Ni1,Hand-wash Facility,hand-wash facility,E,17.225,-1.333,1.018,-0.80;-0.56;-0.24,public_furniture_sink,,7729106837654c89a7a6129b5f381271,1.36,7729106837654c89a7a6129b5f381271,1.36,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\E\128_77291068,84.6,-19.3,,"Everything is made for ease of use here, with the soap dispenser being a simple push lever, and the taps and dryer working on motion sensors."
+GQ3rENtquow,EMERGENCY ALARM (2 per Accessible WC),emergency alarm (2 per accessible wc),E,16.93,-1.139,0.242,-0.85;-0.49;-0.17,public_symbols_exclamation-triangle,,911e88dee34f43e4bef02c515a5e6639,1.68,911e88dee34f43e4bef02c515a5e6639,1.68,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\E\130_911e88de,27.9,-47.0,,"Customer alarm unit to contact driver in an emergency.
+
+
+Located above and below the hand basin unit"
+x1spkET02gO,Door Locking Mechanism,door locking mechanism,E,16.692,-1.088,0.888,0.03;-1.00;0.03,public_symbols_info-square,,911e88dee34f43e4bef02c515a5e6639,1.14,911e88dee34f43e4bef02c515a5e6639,1.14,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\E\130_911e88de,37.2,-31.0,,"The WC doors are closed using the right hand button set in the yellow circle, and opened by pressing the left hand button.  
+
+The  Door Lock lever is in the centre, and turns right to lock and left to unlock.  There will be an audible confirmation when the door locks."
+VyCj45KYrVT,Accessible WC and Baby Changing,accessible wc and baby changing,E,15.508,-1.939,-0.126,0.01;-0.00;1.00,public_people_wheelchair,8cf76ax8hir,911e88dee34f43e4bef02c515a5e6639,1.67,911e88dee34f43e4bef02c515a5e6639,1.67,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\E\130_911e88de,-147.3,-73.1,Lumo_Seat_Plan_V10_PDF.pdf,"Carriages A and E (also G & L where applicable - see Coach Plan below) have an Accessible toilet/ baby change.
+
+
+
+The doors are opened and closed using the buttons (with yellow circles around the buttons) to the left of the door.  There is an identical set of buttons inside the toilet."
+RG0WDymoLX9,Accessible WC Door Controls,accessible wc door controls,E,15.432,-1.38,1.137,-0.98;-0.17;0.03,public_people_wheelchair,,911e88dee34f43e4bef02c515a5e6639,0.66,911e88dee34f43e4bef02c515a5e6639,0.66,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\E\130_911e88de,148.5,-30.6,,"The doors are opened and closed using the buttons set in the yellow circles on the outside of the door, to the left of the door. 
+
+There is an identical set of buttons inside the toilet, and a Door Lock switch.  There will be an audible confirmation when the door locks."
+rnP3rM3JhXY,Safety Information,safety information,E,15.333,-3.109,1.463,-1.00;0.04;0.01,public_symbols_info-square,,ff0745de20a9494aab919baee67e7598,0.46,ff0745de20a9494aab919baee67e7598,0.46,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\E\131_ff0745de,-123.5,-2.2,,"All of our carriages have safety information about what to do in the unlikely event of an emergency.
+
+
+Please take time to read all of our safety information notices after you have boarded the train and found your seat. More information can be found [here](https://www.lumo.co.uk/help/safety-and-security)
+
+
+If you think you might need help in an emergency, please let us know. There is more information about assisted travel [here](https://www.lumo.co.uk/help/passenger-assist)"
+pgIUb3MaJCc,This Is Coach E,this is coach e,E,11.785,-1.974,1.88,-0.03;-0.03;-1.00,public_people_person-seat-reclined,h26t7ky77ew74yb0pg8qqf5rd,807218d91000428aa43b27f13e8a7a97,0.47,807218d91000428aa43b27f13e8a7a97,0.47,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\E\136_807218d9,-2.4,53.8,Lumo_Seat_Plan_V10_PDF.pdf,"All of our trains are always configured in the same way: A, B, C, D and E. This means you can be sure you will know the layout of every train in advance. A floor plan of the layout is attached here to download. It is in PDF format.
+
+Coach A is usually the London end of the train. This means, this coach is usually the furthest from the ticket barriers when we arrive in London.
+
+LED panels on the outside and inside of each coach clearly show its' designation letter so you can identify your coach easily."
+rzzQy5CVpFT,EMERGENCY ALARM (2 per coach),emergency alarm (2 per coach),E,3.536,-2.843,1.63,0.04;0.98;-0.21,public_symbols_exclamation-triangle,h26t7ky77ew74yb0pg8qqf5rd,50d8301ea6fa406790f16b3bee80548c,1.19,50d8301ea6fa406790f16b3bee80548c,1.19,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\E\147_50d8301e,-87.9,11.2,,Customer alarm unit to contact driver in an emergency.  One located on each side of the coach (above seat 49 and seat 24 in Coach 'E')
+3wnBtrxTlGU,A last reminder...,a last reminder...,E,1.193,-0.871,1.435,1.00;-0.08;-0.02,public_objects_mug-tea,h26t7ky77ew74yb0pg8qqf5rd,de97fc0f61824e08a447d2ad3f8670b4,0.75,de97fc0f61824e08a447d2ad3f8670b4,0.75,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\E\150_de97fc0f,105.0,0.6,trolley.png,"...that our great selection of onboard eats and treats will be available during your journey.  The onboard team will deliver our LumoEats at seat trolley service during your journey.
+
+Enjoy!"
+szd99qz454K,Luggage Policy,luggage policy,E,0.618,-1.969,1.439,-0.06;1.00;0.00,public_people_person-walking-luggage,19ab05tns5h6y4qm42esqqpea,7d987ec68666416f8d53fbec299140e1,0.49,7d987ec68666416f8d53fbec299140e1,0.49,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\E\151_7d987ec6,-85.2,4.8,,A final reminder - click [here](https://www.lumo.co.uk/plan-your-journey/onboard-luggage-policy) for our Onboard Luggage Policy
+qtcvIyhkrKK,Door Activation Buttons,door activation buttons,E,-0.772,-0.731,0.91,0.99;-0.12;0.02,public_people_person-to-door,19ab05tns5h6y4qm42esqqpea,38140eca993941ca9b11869529d8c96a,1.2,38140eca993941ca9b11869529d8c96a,1.2,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\E\152_38140eca,131.1,-22.9,,"These buttons open and close the exit  doors.
+
+The upper button illuminates yellow when the train stops & driver releases the door locking mechanism
+
+Press to open door, please mind the gap & step down onto the platform' & button illuminates yellow."
+RYxnDo8Xr9e,Driver's Cab,driver's cab,E,-0.912,-1.513,1.133,1.00;0.02;0.07,public_people_user-pilot,19ab05tns5h6y4qm42esqqpea,38140eca993941ca9b11869529d8c96a,0.9,38140eca993941ca9b11869529d8c96a,0.9,C:\Users\MyLeNguyen\Part3\3D-SIM\materials\tour_ordered\E\152_38140eca,176.8,-15.6,,This compartment is locked at all times.  No entry to customers.

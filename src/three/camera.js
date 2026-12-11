@@ -55,7 +55,7 @@ export function createCameraRig(camera) {
   const enterInterior = ({x, minX, maxX}) => {
     view = 'interior';
     custom = null;
-    walk = {x: THREE.MathUtils.clamp(x - 4.5, minX, maxX), y: 1.72, z: 0, minX, maxX, yaw: 0, pitch: 0, fov: 72};
+    walk = {x: THREE.MathUtils.clamp(x - 4.5, minX, maxX), y: 2.8, z: 0, minX, maxX, yaw: 0, pitch: 0, fov: 72};
     walkKeys.clear();
     off.az = 0;
     off.el = 0;
