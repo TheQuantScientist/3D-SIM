@@ -5561,6 +5561,7 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
     const BoxGeometry = box.geometry.constructor;
     const CylinderGeometry = cylinder.geometry.constructor;
     const Material = box.material.constructor;
+    const Vector3 = cylinder.position.constructor;
     const instancedSample = car.interior.children.find((child) => child.isInstancedMesh);
     if (!instancedSample) {
       console.error('The existing train interior does not expose reusable instanced geometry.');
@@ -5571,6 +5572,7 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
     const geometries = new Map();
     const materials = new Map();
     cabKit = {
+      Vector3,
       mesh(geometry, material, name, position, rotation = [0, 0, 0]) {
         const mesh = new Mesh(geometry, material);
         mesh.name = name;
@@ -5592,11 +5594,12 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
         }
         return geometries.get(`cylinder:${key}`);
       },
-      boxInstances(group, name, size, material, placements) {
-        if (!placements.length) return;
+      boxInstances(group, name, size, material, placements, tags = null) {
+        if (!placements.length) return null;
         const mesh = new InstancedMesh(this.boxGeometry(size), material, placements.length);
         const dummy = new Dummy();
         mesh.name = name;
+        if (tags) mesh.userData.tags = tags;
         placements.forEach(({position, rotation = [0, 0, 0]}, index) => {
           dummy.position.set(...position);
           dummy.rotation.set(...rotation);
@@ -5607,6 +5610,25 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
         mesh.castShadow = true;
         mesh.receiveShadow = true;
         group.add(mesh);
+        return mesh;
+      },
+      cylinderInstances(group, name, radius, height, material, placements, segments = 12, tags = null) {
+        if (!placements.length) return null;
+        const mesh = new InstancedMesh(this.cylinderGeometry(radius, height, segments), material, placements.length);
+        const dummy = new Dummy();
+        mesh.name = name;
+        if (tags) mesh.userData.tags = tags;
+        placements.forEach(({position, rotation = [0, 0, 0]}, index) => {
+          dummy.position.set(...position);
+          dummy.rotation.set(...rotation);
+          dummy.updateMatrix();
+          mesh.setMatrixAt(index, dummy.matrix);
+        });
+        mesh.instanceMatrix.needsUpdate = true;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        group.add(mesh);
+        return mesh;
       },
       material(color, options = {}) {
         const key = `${color}:${JSON.stringify(options)}`;
@@ -5615,6 +5637,224 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
       },
     };
     return cabKit;
+  }
+
+  function hardwareBox(kit, parent, name, size, position, material, tag) {
+    const mesh = kit.mesh(kit.boxGeometry(size), material, name, position);
+    mesh.userData.tags = [tag];
+    parent.add(mesh);
+    return mesh;
+  }
+
+  function hardwareBoxInstances(kit, parent, name, size, placements, material, tag) {
+    return kit.boxInstances(parent, name, size, material, placements, [tag]);
+  }
+
+  function hardwareCylinderInstances(kit, parent, name, radius, height, placements, material, segments, tag) {
+    return kit.cylinderInstances(parent, name, radius, height, material, placements, segments, [tag]);
+  }
+
+  function hardwareCylinder(kit, parent, name, radius, height, position, material, axis, tag, segments = 14) {
+    const mesh = kit.mesh(kit.cylinderGeometry(radius, height, segments), material, name, position);
+    mesh.quaternion.setFromUnitVectors(
+      new kit.Vector3(0, 1, 0),
+      new kit.Vector3(...axis).normalize(),
+    );
+    mesh.userData.tags = [tag];
+    parent.add(mesh);
+    return mesh;
+  }
+
+  function hardwareRod(kit, parent, name, from, to, radius, material, tag) {
+    const start = new kit.Vector3(...from);
+    const delta = new kit.Vector3(...to).sub(start);
+    const length = delta.length();
+    if (length < 0.001) return null;
+    const mesh = kit.mesh(
+      kit.cylinderGeometry(radius, 1, 10),
+      material,
+      name,
+      start.clone().addScaledVector(delta, 0.5).toArray(),
+    );
+    mesh.quaternion.setFromUnitVectors(new kit.Vector3(0, 1, 0), delta.normalize());
+    mesh.scale.y = length;
+    mesh.userData.tags = [tag];
+    parent.add(mesh);
+    return mesh;
+  }
+
+  function buildDetailedBogie(bogie, kit, material) {
+    const group = bogie.group;
+    if (group.userData.azumaMechanicalDetail) return;
+
+    hardwareBox(kit, group, 'Bogie bolster plate — schematic', [0.72, 0.12, 1.8], [0, 1.08, 0], material.bogie, 'bogie');
+    const axleboxHousings = [];
+    const bearingCovers = [];
+    const liftingPlates = [];
+    const temperatureSensors = [];
+    const airSpringRibs = [];
+    for (const side of [-1, 1]) {
+      for (const axleX of [-1.35, 1.35]) {
+        axleboxHousings.push({position: [axleX, 0.48, side * 0.99]});
+        bearingCovers.push({position: [axleX, 0.48, side * 1.17], rotation: [Math.PI / 2, 0, 0]});
+        liftingPlates.push({position: [axleX, 0.68, side * 0.96]});
+        temperatureSensors.push({position: [axleX + 0.25, 0.64, side * 1.12]});
+      }
+
+      for (const y of [0.89, 0.94, 0.99, 1.04]) {
+        airSpringRibs.push({position: [0, y, side]});
+      }
+
+      hardwareRod(kit, group, 'Yaw damper', [-0.28, 0.76, side * 0.78], [-0.98, 0.73, side * 1.12], 0.05, material.brightSteel, 'bogie');
+      hardwareRod(kit, group, 'Yaw damper', [0.28, 0.76, side * 0.78], [0.98, 0.73, side * 1.12], 0.05, material.brightSteel, 'bogie');
+      hardwareRod(kit, group, 'Anti-roll bar arm', [-0.82, 0.35, side * 0.82], [-0.82, 0.55, side * 0.98], 0.035, material.steel, 'bogie');
+    }
+
+    hardwareBoxInstances(kit, group, 'Bogie axlebox housings', [0.4, 0.3, 0.3], axleboxHousings, material.bogie, 'bogie');
+    hardwareCylinderInstances(kit, group, 'Axlebox bearing covers', 0.135, 0.07, bearingCovers, material.brightSteel, 18, 'bogie');
+    hardwareBoxInstances(kit, group, 'Bogie lifting plates', [0.2, 0.07, 0.28], liftingPlates, material.steel, 'bogie');
+    hardwareBoxInstances(kit, group, 'Wheel bearing temperature sensors', [0.14, 0.13, 0.12], temperatureSensors, material.sensor, 'bogie');
+    hardwareCylinderInstances(kit, group, 'Secondary air spring ribs', 0.315, 0.025, airSpringRibs, material.brightSteel, 20, 'bogie');
+    hardwareRod(kit, group, 'Anti-roll bar cross-shaft', [-0.82, 0.35, -0.82], [-0.82, 0.35, 0.82], 0.035, material.steel, 'bogie');
+    group.userData.azumaMechanicalDetail = true;
+  }
+
+  function buildDieselPowerpack(car, kit, material) {
+    if (car.under.userData.azumaDieselPowerpack) return;
+    const envelope = car.under.children.find(
+      (child) => child.isMesh && child.userData.tags?.includes('gu') && child.geometry.type === 'BoxGeometry',
+    );
+    if (!envelope) {
+      console.error(`Coach ${car.v.coach} has no generator-unit envelope to replace.`);
+      return;
+    }
+
+    envelope.visible = false;
+    const group = new car.root.constructor();
+    group.name = 'Underframe diesel generator unit — reference-based schematic';
+    group.position.x = envelope.position.x;
+    group.userData.tags = ['gu', 'power'];
+    car.under.add(group);
+
+    hardwareBox(kit, group, 'Powerpack mounting frame', [5.45, 0.12, 1.72], [0, 0.24, 0], material.frame, 'gu');
+    const mounts = [];
+    for (const x of [-2.25, -1.15, 1.15, 2.25]) {
+      for (const z of [-0.62, 0.62]) {
+        mounts.push({position: [x, 0.37, z]});
+      }
+    }
+    hardwareCylinderInstances(kit, group, 'Vibration isolation mounts', 0.095, 0.16, mounts, material.rubber, 12, 'gu');
+
+    hardwareBox(kit, group, 'V12 diesel engine crankcase — schematic', [2.65, 0.54, 1.02], [-0.78, 0.6, 0], material.casing, 'gu');
+    hardwareBox(kit, group, 'Diesel oil sump', [2.42, 0.15, 1.08], [-0.78, 0.27, 0], material.frame, 'gu');
+    const cylinderHeads = [];
+    for (const side of [-1, 1]) {
+      hardwareBox(kit, group, 'Cylinder bank cover', [2.42, 0.16, 0.38], [-0.78, 0.88, side * 0.28], material.casing, 'gu');
+      for (let cylinderIndex = 0; cylinderIndex < 6; cylinderIndex++) {
+        cylinderHeads.push({position: [-1.82 + cylinderIndex * 0.4, 0.98, side * 0.28]});
+      }
+    }
+    hardwareCylinderInstances(kit, group, 'Diesel cylinder heads', 0.09, 0.08, cylinderHeads, material.brightSteel, 12, 'gu');
+    hardwareBox(kit, group, 'Diesel intake plenum', [2.12, 0.07, 0.24], [-0.78, 0.96, 0], material.steel, 'gu');
+
+    hardwareBox(kit, group, 'Generator housing', [1.2, 0.62, 0.9], [1.7, 0.62, 0], material.casing, 'gu');
+    hardwareCylinder(kit, group, 'Generator rotor casing', 0.29, 1.08, [1.7, 0.62, 0], material.brightSteel, [1, 0, 0], 'gu', 20);
+    const generatorFins = [];
+    for (let fin = 0; fin < 8; fin++) {
+      generatorFins.push({position: [1.2 + fin * 0.14, 0.62, 0]});
+    }
+    hardwareBoxInstances(kit, group, 'Generator cooling fins', [0.035, 0.46, 0.92], generatorFins, material.frame, 'gu');
+
+    hardwareBox(kit, group, 'Radiator core', [0.64, 0.68, 0.32], [-2.48, 0.62, 0.56], material.casing, 'gu');
+    const radiatorFins = [];
+    for (let fin = 0; fin < 8; fin++) {
+      radiatorFins.push({position: [-2.75 + fin * 0.075, 0.62, 0.75]});
+    }
+    hardwareBoxInstances(kit, group, 'Radiator fins', [0.035, 0.58, 0.07], radiatorFins, material.brightSteel, 'gu');
+    hardwareCylinder(kit, group, 'Radiator fan hub', 0.22, 0.08, [-2.48, 0.62, 0.79], material.frame, [0, 0, 1], 'gu', 18);
+    const fanBlades = [];
+    for (let blade = 0; blade < 4; blade++) {
+      fanBlades.push({position: [-2.48, 0.62, 0.84], rotation: [0, 0, (blade * Math.PI) / 2]});
+    }
+    hardwareBoxInstances(kit, group, 'Radiator fan blades', [0.09, 0.3, 0.04], fanBlades, material.steel, 'gu');
+
+    hardwareBox(kit, group, 'Diesel fuel tank — capacity schematic', [1.18, 0.36, 0.72], [-2.42, 0.38, -0.52], material.casing, 'gu');
+    const tankStraps = [];
+    for (const z of [-0.87, -0.17]) {
+      tankStraps.push({position: [-2.42, 0.4, z]});
+    }
+    hardwareBoxInstances(kit, group, 'Fuel tank retaining straps', [0.07, 0.44, 0.08], tankStraps, material.steel, 'gu');
+
+    hardwareBox(kit, group, 'Power control cabinet', [0.82, 0.62, 0.4], [2.32, 0.62, -0.54], material.frame, 'gu');
+    const cabinetVents = [];
+    for (let vent = 0; vent < 6; vent++) {
+      cabinetVents.push({position: [2.32, 0.42 + vent * 0.065, -0.76]});
+    }
+    hardwareBoxInstances(kit, group, 'Cabinet ventilation louvres', [0.58, 0.025, 0.04], cabinetVents, material.brightSteel, 'gu');
+
+    hardwareCylinder(kit, group, 'Exhaust silencer', 0.14, 1.12, [0.38, 0.82, 0.58], material.steel, [1, 0, 0], 'gu', 18);
+    hardwareRod(kit, group, 'Diesel exhaust pipe', [-1.9, 0.88, 0.52], [-1.55, 0.96, 0.52], 0.035, material.steel, 'gu');
+    hardwareRod(kit, group, 'Diesel exhaust pipe', [-1.55, 0.96, 0.52], [-0.4, 0.96, 0.52], 0.035, material.steel, 'gu');
+    hardwareRod(kit, group, 'Diesel exhaust pipe', [-0.4, 0.96, 0.52], [-0.05, 0.82, 0.58], 0.035, material.steel, 'gu');
+    hardwareRod(kit, group, 'Diesel fuel line', [-2.05, 0.55, -0.52], [-1.5, 0.5, -0.42], 0.025, material.fuel, 'gu');
+    hardwareRod(kit, group, 'Diesel fuel line', [-1.5, 0.5, -0.42], [-0.4, 0.5, -0.42], 0.025, material.fuel, 'gu');
+    hardwareRod(kit, group, 'Diesel fuel line', [-0.4, 0.5, -0.42], [-0.2, 0.78, -0.34], 0.025, material.fuel, 'gu');
+    car.under.userData.azumaDieselPowerpack = group;
+  }
+
+  function buildDellnerCoupler(car, kit, material, x, direction, location) {
+    const couplers = car.under.userData.azumaDellnerCouplers || (car.under.userData.azumaDellnerCouplers = {});
+    if (couplers[location]) return couplers[location];
+    const group = new car.root.constructor();
+    group.name = `Dellner 10 automatic coupler — ${location}; detail schematic`;
+    group.position.set(x, 0.76, 0);
+    if (direction < 0) group.rotation.y = Math.PI;
+    group.userData.tags = ['coupler'];
+    car.under.add(group);
+
+    hardwareBox(kit, group, 'Coupler drawbar', [0.94, 0.18, 0.28], [0, 0, 0], material.frame, 'coupler');
+    hardwareBox(kit, group, 'Coupler draft gear housing', [0.44, 0.32, 0.48], [-0.2, 0.03, 0], material.casing, 'coupler');
+    hardwareCylinder(kit, group, 'Coupler draft gear barrel', 0.16, 0.72, [-0.12, 0.02, 0], material.steel, [1, 0, 0], 'coupler', 16);
+    hardwareBox(kit, group, 'Automatic coupler head', [0.38, 0.38, 0.54], [0.28, 0.05, 0], material.brightSteel, 'coupler');
+    hardwareCylinder(kit, group, 'Coupler locking face', 0.2, 0.12, [0.52, 0.05, 0], material.frame, [1, 0, 0], 'coupler', 18);
+    hardwareCylinder(kit, group, 'Coupler central socket', 0.105, 0.13, [0.6, 0.05, 0], material.rubber, [1, 0, 0], 'coupler', 16);
+
+    for (const side of [-1, 1]) {
+      hardwareBox(kit, group, 'Coupler jaw arm', [0.42, 0.09, 0.12], [0.1, -0.18, side * 0.22], material.frame, 'coupler');
+      hardwareCylinder(kit, group, 'Coupler jaw pivot', 0.06, 0.18, [0.18, -0.16, side * 0.22], material.steel, [0, 1, 0], 'coupler', 12);
+      hardwareCylinder(kit, group, 'Coupler buffer', 0.105, 0.38, [-0.26, -0.16, side * 0.28], material.rubber, [1, 0, 0], 'coupler', 14);
+      hardwareRod(kit, group, 'Coupler connection hose', [-0.24, -0.12, side * 0.3], [-0.08, -0.28, side * 0.3], 0.025, material.rubber, 'coupler');
+      hardwareRod(kit, group, 'Coupler connection hose', [-0.08, -0.28, side * 0.3], [0.2, -0.28, side * 0.3], 0.025, material.rubber, 'coupler');
+      hardwareRod(kit, group, 'Coupler connection hose', [0.2, -0.28, side * 0.3], [0.34, -0.14, side * 0.3], 0.025, material.rubber, 'coupler');
+    }
+    couplers[location] = group;
+    return group;
+  }
+
+  function buildTrainHardware() {
+    const kit = getCabKit(app.train.cars[0]);
+    if (!kit) return;
+    const material = {
+      bogie: kit.material('#68747b', {roughness: 0.68, metalness: 0.28}),
+      frame: kit.material('#414c54', {roughness: 0.75, metalness: 0.22}),
+      rubber: kit.material('#30373b', {roughness: 0.85}),
+      steel: kit.material('#8c979d', {roughness: 0.48, metalness: 0.34}),
+      brightSteel: kit.material('#a5afb4', {roughness: 0.4, metalness: 0.34}),
+      casing: kit.material('#77838a', {roughness: 0.58, metalness: 0.25}),
+      sensor: kit.material('#3e484e', {roughness: 0.76}),
+      fuel: kit.material('#b77b48', {roughness: 0.6, metalness: 0.12}),
+    };
+
+    app.train.cars.forEach((car) => {
+      car.bogies.forEach((bogie) => buildDetailedBogie(bogie, kit, material));
+      if (car.v.gu) buildDieselPowerpack(car, kit, material);
+      if (car.driving) buildDellnerCoupler(car, kit, material, -0.58, -1, 'cab nose');
+    });
+    app.train.cars.slice(0, -1).forEach((car) => {
+      const direction = car.flip ? 1 : -1;
+      const x = car.flip ? car.len + 0.5 : -0.5;
+      buildDellnerCoupler(car, kit, material, x, direction, 'inter-car connection');
+    });
   }
 
   function buildWalkthroughEnclosure(car) {
@@ -5992,6 +6232,7 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
       return;
     }
     app.train.cars.filter((car) => car.driving).forEach(buildCabDetail);
+    buildTrainHardware();
     app.train.cars.forEach(buildWalkthroughEnclosure);
     nativeSetCutaway = app.train.setCutaway.bind(app.train);
     app.train.setCutaway = (amount, side) => {
