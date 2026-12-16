@@ -16,6 +16,8 @@ const MANUAL_TOUR = 'new URLSearchParams(location.search).has("notour")||window.
 const WALKTHROUGH_FLAG = '<script>window.__azumaWalkthroughEnabled=true;</script>';
 const SHORT_WALK_CAMERA = 'y:1.72,z:0,minX:';
 const STANDING_WALK_CAMERA = 'y:2.8,z:0,minX:';
+const PANTO_CAMERA_OLD = 'panto:{label:"Pantograph",key:"9",tx:m_,ty:4.3,tz:0,az:142,el:7,d:17,fov:34}';
+const PANTO_CAMERA_NEW = 'panto:{label:"Pantograph",key:"9",tx:-41.85,ty:4.8,tz:0,az:142,el:26,d:8.5,fov:38}';
 
 function regionFor(start, end) {
   return new RegExp(`${start.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[\\s\\S]*?${end.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
@@ -36,6 +38,11 @@ else if (!html.includes(MANUAL_TOUR)) {
 if (html.includes(SHORT_WALK_CAMERA)) html = html.replace(SHORT_WALK_CAMERA, STANDING_WALK_CAMERA);
 else if (!html.includes(STANDING_WALK_CAMERA)) {
   throw new Error('Cannot find the interior camera height in the standalone demo.');
+}
+
+if (html.includes(PANTO_CAMERA_OLD)) html = html.replace(PANTO_CAMERA_OLD, PANTO_CAMERA_NEW);
+else if (!html.includes(PANTO_CAMERA_NEW)) {
+  throw new Error('Cannot find the pantograph inspection camera preset in the standalone demo.');
 }
 
 const oldSurveyRegion = regionFor(SURVEY_START, SURVEY_END);

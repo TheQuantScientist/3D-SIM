@@ -18,6 +18,66 @@
   let hiddenCoachExterior = null;
   let nativeSetCutaway = null;
 
+  function applyAzumaLivery(car) {
+    const material = car.shell?.material;
+    const uniforms = material?.userData?.u;
+    if (!uniforms || typeof material.onBeforeCompile !== 'function') {
+      console.error('The Azuma exterior livery shader is unavailable.');
+      return;
+    }
+
+    const colors = {
+      cWhite: '#edf0f2',
+      cPurple: '#e3e5e7',
+      cPurpleDk: '#b51f30',
+      cPurpleCab: '#a0182c',
+      cAmber: '#edbd24',
+      cSafetyYellow: '#f3c51a',
+      cRoof: '#d4d8db',
+      cDoor: '#d9dde1',
+    };
+    for (const [name, color] of Object.entries(colors)) {
+      const uniform = uniforms[name];
+      if (!uniform?.value?.isColor) {
+        console.error(`The Azuma exterior livery is missing its ${name} color uniform.`);
+        return;
+      }
+      uniform.value.set(color);
+    }
+
+    if (!material.userData.azumaRedBandPatched) {
+      const originalCompile = material.onBeforeCompile;
+      material.onBeforeCompile = function (shader, renderer) {
+        originalCompile(shader, renderer);
+        const bandColor = 'col = mix(col, cPurple, band);';
+        const bandStart = 'float bandU0 = drv > 0.5 ? 6.9 : -1.0;';
+        const bandRange = 'float band = aaf(max(2.0 - y, y - 2.82)) * aaf(bandU0 - u);';
+        const lowerBody = 'col = mix(col, cPurpleDk, aaf(1.03 - y));';
+        const roofLine = 'col = mix(col, cAmber, aaf(abs(y - 3.262) - 0.013) * (1.0 - roofM));';
+        if (
+          !shader.fragmentShader.includes(bandColor)
+          || !shader.fragmentShader.includes(bandStart)
+          || !shader.fragmentShader.includes(bandRange)
+          || !shader.fragmentShader.includes(lowerBody)
+          || !shader.fragmentShader.includes(roofLine)
+        ) {
+          console.error('The Azuma exterior livery shader no longer matches the expected color zones.');
+          return;
+        }
+        shader.fragmentShader = shader.fragmentShader
+          .replace(bandColor, 'col = mix(col, cPurpleDk, band);')
+          .replace(bandStart, 'float bandU0 = drv > 0.5 ? 6.9 : 0.0;')
+          .replace(bandRange, 'float band = aaf(max(2.04 - y, y - 2.78)) * aaf(bandU0 - u);')
+          .replace(lowerBody, 'col = mix(col, cWhite, aaf(1.03 - y));')
+          .replace(roofLine, 'col = mix(col, cWhite, aaf(abs(y - 3.262) - 0.013) * (1.0 - roofM));');
+      };
+      const originalProgramCacheKey = material.customProgramCacheKey.bind(material);
+      material.customProgramCacheKey = () => `${originalProgramCacheKey()}:azuma-center-red-band`;
+      material.userData.azumaRedBandPatched = true;
+      material.needsUpdate = true;
+    }
+  }
+
   function getCabKit(car) {
     if (cabKit) return cabKit;
     const meshes = car.interior.children.filter((child) => child.isMesh);
@@ -33,6 +93,8 @@
     const CylinderGeometry = cylinder.geometry.constructor;
     const Material = box.material.constructor;
     const Vector3 = cylinder.position.constructor;
+    const Geometry = box.geometry.constructor;
+    const BufferAttribute = box.geometry.attributes.position.constructor;
     const instancedSample = car.interior.children.find((child) => child.isInstancedMesh);
     if (!instancedSample) {
       console.error('The existing train interior does not expose reusable instanced geometry.');
@@ -42,8 +104,57 @@
     const Dummy = car.interior.constructor;
     const geometries = new Map();
     const materials = new Map();
+    const roundedGeometry = (size, radius = 0.04, segments = 5) => {
+      const key = `${size.join(',')}:${radius}:${segments}`;
+      if (geometries.has(`rounded:${key}`)) return geometries.get(`rounded:${key}`);
+      const half = size.map((value) => value / 2);
+      const positions = [];
+      const indices = [];
+      const faces = [
+        {axis: 0, sign: 1, u: 1, v: 2},
+        {axis: 0, sign: -1, u: 2, v: 1},
+        {axis: 1, sign: 1, u: 2, v: 0},
+        {axis: 1, sign: -1, u: 0, v: 2},
+        {axis: 2, sign: 1, u: 0, v: 1},
+        {axis: 2, sign: -1, u: 1, v: 0},
+      ];
+      for (const {axis, sign, u, v} of faces) {
+        const offset = positions.length / 3;
+        for (let i = 0; i <= segments; i++) {
+          for (let j = 0; j <= segments; j++) {
+            const point = [0, 0, 0];
+            point[axis] = sign * half[axis];
+            point[u] = -half[u] + (2 * half[u] * i) / segments;
+            point[v] = -half[v] + (2 * half[v] * j) / segments;
+            const inner = point.map((value, k) =>
+              Math.max(-half[k] + radius, Math.min(half[k] - radius, value)),
+            );
+            const delta = point.map((value, k) => value - inner[k]);
+            const length = Math.hypot(...delta) || 1;
+            positions.push(...inner.map((value, k) => value + (delta[k] / length) * radius));
+          }
+        }
+        for (let i = 0; i < segments; i++) {
+          for (let j = 0; j < segments; j++) {
+            const a = offset + i * (segments + 1) + j;
+            const b = a + segments + 1;
+            const c = a + 1;
+            const d = b + 1;
+            indices.push(a, b, c, b, d, c);
+          }
+        }
+      }
+      const geometry = new Geometry();
+      geometry.setAttribute('position', new BufferAttribute(new Float32Array(positions), 3));
+      geometry.setIndex(indices);
+      geometry.computeVertexNormals();
+      geometry.computeBoundingSphere();
+      geometries.set(`rounded:${key}`, geometry);
+      return geometry;
+    };
     cabKit = {
       Vector3,
+      roundedBoxGeometry: roundedGeometry,
       mesh(geometry, material, name, position, rotation = [0, 0, 0]) {
         const mesh = new Mesh(geometry, material);
         mesh.name = name;
@@ -123,6 +234,93 @@
 
   function hardwareCylinderInstances(kit, parent, name, radius, height, placements, material, segments, tag) {
     return kit.cylinderInstances(parent, name, radius, height, material, placements, segments, [tag]);
+  }
+
+  function buildPassengerSeatDetail(car, kit) {
+    if (car.interior.userData.azumaPassengerSeatDetail) return;
+
+    const upholstery = kit.material('#8d1d32', {roughness: 0.82});
+    const upholsteryLight = kit.material('#a62b42', {roughness: 0.78});
+    const upholsteryDark = kit.material('#641321', {roughness: 0.82});
+    const shell = kit.material('#252a30', {roughness: 0.55, metalness: 0.08});
+    const frame = kit.material('#515960', {roughness: 0.48, metalness: 0.44});
+
+    const candidates = car.interior.children.filter((mesh) => {
+      if (!mesh.isInstancedMesh || !mesh.instanceMatrix || mesh.count < 5) return false;
+      if (mesh.geometry?.type !== 'BufferGeometry') return false;
+      mesh.geometry.computeBoundingBox();
+      const bounds = mesh.geometry.boundingBox;
+      return bounds &&
+        bounds.max.y - bounds.min.y > 0.65 &&
+        bounds.max.x - bounds.min.x < 0.9 &&
+        bounds.max.z - bounds.min.z < 0.8;
+    });
+
+    const matrices = new Map();
+    for (const mesh of candidates) {
+      const source = mesh.instanceMatrix.array;
+      for (let i = 0; i < mesh.count; i++) {
+        const values = Array.from(source.slice(i * 16, i * 16 + 16));
+        const key = `${values[12].toFixed(3)},${values[13].toFixed(3)},${values[14].toFixed(3)}`;
+        if (!matrices.has(key)) matrices.set(key, values);
+      }
+      mesh.visible = false;
+    }
+    if (!matrices.size) {
+      console.error(`Coach ${car.v.coach} has no passenger seat transforms to rebuild.`);
+      return;
+    }
+
+    const seats = [...matrices.values()];
+    const addSeatPart = (name, dimensions, radius, material, position, rotation = [0, 0, 0]) => {
+      const geometry = kit.roundedBoxGeometry(dimensions, radius);
+      const mesh = new (candidates[0].constructor)(geometry, material, seats.length);
+      mesh.name = name;
+      mesh.userData.tags = ['seat'];
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      const matrix = new candidates[0].matrix.constructor();
+      const dummy = new DummyObject();
+      const offset = new kit.Vector3();
+      const localRotation = new dummy.rotation.constructor(...rotation);
+      const localQuaternion = new dummy.quaternion.constructor().setFromEuler(localRotation);
+      seats.forEach((values, index) => {
+        matrix.fromArray(values);
+        dummy.position.setFromMatrixPosition(matrix);
+        dummy.quaternion.setFromRotationMatrix(matrix);
+        offset.set(...position).applyQuaternion(dummy.quaternion);
+        dummy.position.add(offset);
+        dummy.quaternion.multiply(localQuaternion);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(index, dummy.matrix);
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      car.interior.add(mesh);
+    };
+
+    const DummyObject = car.interior.constructor;
+    addSeatPart('Seat cushions · rolled front edge', [0.56, 0.17, 0.45], 0.075, upholstery, [0.02, 0.44, 0]);
+    addSeatPart('Seat cushion piping', [0.55, 0.055, 0.11], 0.045, upholsteryLight, [0.22, 0.40, 0]);
+    addSeatPart('Sculpted upholstered backrests', [0.15, 0.78, 0.52], 0.065, upholstery, [-0.19, 0.84, 0], [0, 0, -0.10]);
+    addSeatPart('Widened upper backrest panels', [0.12, 0.42, 0.50], 0.06, upholsteryLight, [-0.20, 1.13, 0], [0, 0, -0.08]);
+    addSeatPart('Raised headrests', [0.20, 0.30, 0.56], 0.085, upholstery, [-0.20, 1.34, 0], [0, 0, -0.08]);
+    addSeatPart('Headrest side wings', [0.20, 0.35, 0.13], 0.06, upholstery, [-0.18, 1.30, -0.22], [0, 0, -0.08]);
+    addSeatPart('Headrest side wings', [0.20, 0.35, 0.13], 0.06, upholstery, [-0.18, 1.30, 0.22], [0, 0, -0.08]);
+    addSeatPart('Lumbar upholstery panels', [0.025, 0.22, 0.40], 0.04, upholsteryDark, [-0.105, 0.65, 0]);
+    for (let seam = 0; seam < 3; seam++) {
+      addSeatPart('Horizontal backrest trim', [0.012, 0.012, 0.34], 0.005, upholsteryLight, [-0.112, 0.91 - seam * 0.12, 0]);
+    }
+    addSeatPart('Seat shell side bolsters', [0.40, 0.48, 0.10], 0.04, shell, [-0.01, 0.38, -0.25]);
+    addSeatPart('Seat shell side bolsters', [0.40, 0.48, 0.10], 0.04, shell, [-0.01, 0.38, 0.25]);
+    addSeatPart('Armrest supports', [0.09, 0.30, 0.08], 0.035, shell, [0.04, 0.58, -0.36]);
+    addSeatPart('Armrest supports', [0.09, 0.30, 0.08], 0.035, shell, [0.04, 0.58, 0.36]);
+    addSeatPart('Soft rounded armrests', [0.50, 0.11, 0.16], 0.05, shell, [0.03, 0.73, -0.38], [0, 0, -0.035]);
+    addSeatPart('Soft rounded armrests', [0.50, 0.11, 0.16], 0.05, shell, [0.03, 0.73, 0.38], [0, 0, 0.035]);
+    addSeatPart('Seat pedestals', [0.10, 0.34, 0.28], 0.035, frame, [0.02, 0.18, 0]);
+    addSeatPart('Seat mounting feet', [0.46, 0.07, 0.38], 0.03, frame, [0.05, 0.04, 0]);
+
+    car.interior.userData.azumaPassengerSeatDetail = true;
   }
 
   function hardwareCylinder(kit, parent, name, radius, height, position, material, axis, tag, segments = 14) {
@@ -314,18 +512,179 @@
       casing: kit.material('#77838a', {roughness: 0.58, metalness: 0.25}),
       sensor: kit.material('#3e484e', {roughness: 0.76}),
       fuel: kit.material('#b77b48', {roughness: 0.6, metalness: 0.12}),
+      pantographFrame: kit.material('#505a61', {roughness: 0.52, metalness: 0.42}),
+      pantographSteel: kit.material('#aab4ba', {roughness: 0.42, metalness: 0.58}),
+      pantographArm: kit.material('#73977a', {roughness: 0.48, metalness: 0.3}),
+      pantographLink: kit.material('#7f9098', {roughness: 0.52, metalness: 0.32}),
+      pantographInsulator: kit.material('#72564c', {roughness: 0.64, metalness: 0.08}),
+      pantographCarbon: kit.material('#303438', {roughness: 0.78}),
     };
 
     app.train.cars.forEach((car) => {
       car.bogies.forEach((bogie) => buildDetailedBogie(bogie, kit, material));
       if (car.v.gu) buildDieselPowerpack(car, kit, material);
       if (car.driving) buildDellnerCoupler(car, kit, material, -0.58, -1, 'cab nose');
+      buildDetailedPantograph(car, kit, material);
     });
     app.train.cars.slice(0, -1).forEach((car) => {
       const direction = car.flip ? 1 : -1;
       const x = car.flip ? car.len + 0.5 : -0.5;
       buildDellnerCoupler(car, kit, material, x, direction, 'inter-car connection');
     });
+  }
+
+  function buildDetailedPantograph(car, kit, material) {
+    const pantograph = car.panto;
+    if (!pantograph?.group || car.roofG.userData.azumaDetailedPantograph) return;
+
+    const oldGroup = pantograph.group;
+    oldGroup.visible = false;
+    const group = new car.roofG.constructor();
+    group.name = 'Single-arm pantograph — detailed linkage assembly';
+    group.position.copy(oldGroup.position);
+    group.rotation.copy(oldGroup.rotation);
+    group.scale.copy(oldGroup.scale);
+    group.userData.tags = ['pantograph'];
+    car.roofG.add(group);
+    car.roofG.userData.azumaDetailedPantograph = group;
+
+    const addBox = (name, size, position, surface = material.pantographFrame) =>
+      hardwareBox(kit, group, name, size, position, surface, 'pantograph');
+    const addCylinder = (name, radius, height, position, surface, axis = [0, 1, 0]) =>
+      hardwareCylinder(kit, group, name, radius, height, position, surface, axis, 'pantograph', 16);
+    const movingRods = [];
+    const movingRod = (name, from, to, radius, surface) => {
+      const mesh = hardwareRod(kit, group, name, [0, 0, 0], [0, 1, 0], radius, surface, 'pantograph');
+      movingRods.push({mesh, from, to});
+      return mesh;
+    };
+    const poseRod = (mesh, from, to) => {
+      const start = new kit.Vector3(...from);
+      const delta = new kit.Vector3(...to).sub(start);
+      mesh.position.copy(start.addScaledVector(delta, 0.5));
+      mesh.quaternion.setFromUnitVectors(new kit.Vector3(0, 1, 0), delta.clone().normalize());
+      mesh.scale.y = delta.length();
+    };
+
+    for (const z of [-0.43, 0.43]) {
+      addBox('Insulator base longitudinal rail', [1.82, 0.08, 0.09], [0, 0.2, z]);
+    }
+    for (const x of [-0.68, 0.68]) {
+      addBox('Insulator base cross rail', [0.09, 0.08, 0.92], [x, 0.2, 0]);
+    }
+    hardwareRod(kit, group, 'Insulator base diagonal brace', [-0.6, 0.25, -0.35], [0.6, 0.25, 0.35], 0.022, material.pantographSteel, 'pantograph');
+    hardwareRod(kit, group, 'Insulator base diagonal brace', [-0.6, 0.25, 0.35], [0.6, 0.25, -0.35], 0.022, material.pantographSteel, 'pantograph');
+
+    for (const x of [-0.68, 0.68]) {
+      for (const z of [-0.43, 0.43]) {
+        addBox('Insulator foot plate', [0.25, 0.045, 0.24], [x, 0.27, z]);
+        addCylinder('Insulator lower socket', 0.115, 0.08, [x, 0.33, z], material.pantographSteel);
+        for (let rib = 0; rib < 5; rib++) {
+          addCylinder('Ribbed ceramic insulator', 0.085 - rib * 0.004, 0.035, [x, 0.39 + rib * 0.055, z], material.pantographInsulator);
+        }
+        addCylinder('Insulator upper cap', 0.075, 0.06, [x, 0.68, z], material.pantographSteel);
+      }
+    }
+
+    for (const z of [-0.43, 0.43]) {
+      addBox('Pantograph chassis longitudinal channel', [1.62, 0.1, 0.09], [0, 0.75, z]);
+    }
+    for (const x of [-0.69, 0.69]) {
+      addBox('Pantograph chassis cross channel', [0.1, 0.1, 0.86], [x, 0.75, 0]);
+    }
+    hardwareRod(kit, group, 'Pantograph chassis diagonal tie', [-0.56, 0.81, -0.31], [0.56, 0.81, 0.31], 0.026, material.pantographSteel, 'pantograph');
+    hardwareRod(kit, group, 'Pantograph chassis diagonal tie', [-0.56, 0.81, 0.31], [0.56, 0.81, -0.31], 0.026, material.pantographSteel, 'pantograph');
+    for (const x of [-0.69, 0.69]) {
+      addBox('Support stand crosshead', [0.16, 0.07, 0.96], [x, 0.82, 0]);
+      for (const z of [-0.43, 0.43]) {
+        addCylinder('Main arm pivot bearing', 0.09, 0.16, [x, 0.9, z], material.pantographSteel, [0, 0, 1]);
+        addCylinder('Main arm pivot pin', 0.035, 0.21, [x, 0.9, z], material.pantographFrame, [0, 0, 1]);
+      }
+    }
+
+    const hingeA = -0.67;
+    const hingeB = 0.67;
+    const kneeX = 0.1;
+    const headX = 1.24;
+    for (const z of [-0.43, 0.43]) {
+      movingRod('Lower arm', () => [hingeA, 0.9, z], (kneeY) => [kneeX, kneeY, z], 0.06, material.pantographSteel);
+      movingRod('Upper arm', (kneeY) => [kneeX, kneeY, z], (_kneeY, headY) => [headX, headY - 0.08, z], 0.066, material.pantographArm);
+      movingRod('Link arm', () => [hingeB, 0.9, z * 0.72], (_kneeY, headY) => [headX, headY - 0.16, z * 0.72], 0.032, material.pantographLink);
+      movingRod('Stabilizer link', () => [0.48, 0.42, z * 0.6], (kneeY) => [-0.38, kneeY - 0.22, z * 0.6], 0.024, material.pantographSteel);
+      movingRod('Pneumatic actuator casing', () => [0.48, 0.38, z * 0.3], (kneeY) => [-0.38, kneeY - 0.25, z * 0.3], 0.044, material.rubber);
+      movingRod('Pneumatic actuator piston', () => [0.48, 0.38, z * 0.3], (kneeY) => [-0.23, kneeY - 0.15, z * 0.3], 0.019, material.pantographSteel);
+      for (let coil = 0; coil < 8; coil++) {
+        addCylinder(
+          'Pantograph return spring coil',
+          0.052,
+          0.028,
+          [-0.44 + coil * 0.075, 0.99, z * 0.58],
+          material.pantographFrame,
+          [1, 0, 0],
+        );
+      }
+      for (const [x, y, name] of [[hingeA, 0.9, 'Main hinge'], [hingeB, 0.9, 'Linkage hinge']]) {
+        addCylinder(`${name} pin`, 0.045, 0.2, [x, y, z], material.pantographSteel, [0, 0, 1]);
+      }
+    }
+
+    movingRod('Knee cross shaft', (kneeY) => [kneeX, kneeY, -0.48], (kneeY) => [kneeX, kneeY, 0.48], 0.036, material.pantographFrame);
+    movingRod('Stabilizer cross tie', () => [0.48, 0.42, -0.34], () => [0.48, 0.42, 0.34], 0.026, material.pantographLink);
+    movingRod('Collector head shaft', (_kneeY, headY) => [headX, headY - 0.08, -0.48], (_kneeY, headY) => [headX, headY - 0.08, 0.48], 0.034, material.pantographFrame);
+
+    const headBeam = addBox('Pantograph head bracket and collector plank', [0.18, 0.08, 2.08], [headX, 0.9, 0], material.pantographSteel);
+    const contactStrips = [-0.05, 0.05].map((x) =>
+      addBox('Carbon contact strip', [0.045, 0.035, 1.9], [headX + x, 0.97, 0], material.pantographCarbon),
+    );
+    const horns = [];
+    for (const side of [-1, 1]) {
+      horns.push(movingRod(
+        'Collector horn lower curve',
+        (_kneeY, headY) => [headX, headY, side * 0.82],
+        (_kneeY, headY) => [headX + 0.08, headY + 0.12, side * 0.94],
+        0.024,
+        material.pantographSteel,
+      ));
+      horns.push(movingRod(
+        'Collector horn curved tip',
+        (_kneeY, headY) => [headX + 0.08, headY + 0.12, side * 0.94],
+        (_kneeY, headY) => [headX + 0.23, headY + 0.02, side * 1.02],
+        0.02,
+        material.pantographSteel,
+      ));
+      horns.push(movingRod(
+        'Collector horn return',
+        (_kneeY, headY) => [headX + 0.23, headY + 0.02, side * 1.02],
+        (_kneeY, headY) => [headX + 0.27, headY - 0.13, side * 1.04],
+        0.017,
+        material.pantographCarbon,
+      ));
+    }
+    const headSaddles = [-0.43, 0.43].map((z) =>
+      addBox('Collector head support bracket', [0.12, 0.08, 0.18], [headX, 0.84, z], material.pantographFrame),
+    );
+
+    const setHeight = (height) => {
+      const extension = Math.max(0, Math.min(1, (height - 0.16) / 1.55));
+      const kneeY = 0.9 + extension * 0.42;
+      const headY = 0.94 + extension * 0.76;
+      for (const link of movingRods) {
+        poseRod(link.mesh, link.from(kneeY, headY), link.to(kneeY, headY));
+      }
+      headBeam.position.y = headY;
+      contactStrips[0].position.y = headY + 0.06;
+      contactStrips[1].position.y = headY + 0.06;
+      headSaddles[0].position.y = headY - 0.12;
+      headSaddles[1].position.y = headY - 0.12;
+    };
+
+    const originalSetHeight = pantograph.setHeight;
+    pantograph.setHeight = (height) => {
+      originalSetHeight(height);
+      setHeight(height);
+    };
+    group.userData.setHeight = setHeight;
+    setHeight(1.71);
   }
 
   function buildWalkthroughEnclosure(car) {
@@ -701,6 +1060,13 @@
     if (!root || !rail || !app?.train?.carCentre || !app?.rig?.enterInterior) {
       console.error('The Azuma walkthrough could not attach to the existing train scene.');
       return;
+    }
+    app.train.cars.forEach(applyAzumaLivery);
+    const passengerSeatKit = getCabKit(app.train.cars[0]);
+    if (passengerSeatKit) {
+      app.train.cars.forEach((car) => {
+        buildPassengerSeatDetail(car, passengerSeatKit);
+      });
     }
     app.train.cars.filter((car) => car.driving).forEach(buildCabDetail);
     buildTrainHardware();

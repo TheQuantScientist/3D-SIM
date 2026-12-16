@@ -1,228 +1,139 @@
-# Azuma 3D Teardown Simulator
+# Azuma · Class 801 Interactive Product Demo
 
-Mô phỏng kỹ thuật tương tác dành cho đoàn tàu LNER Azuma thuộc họ Hitachi Class 800/801/802. Dự án trình bày cấu hình đoàn tàu, khoang hành khách, cụm nguồn MTU, hệ truyền lực, bogie, pantograph, buồng lái và quy trình bảo trì dưới dạng một trang HTML 3D có thể vận hành ngoại tuyến.
+An interactive 3D demo of the Hitachi **Class 801/1 Azuma** for LNER on the East Coast Main Line. The five-car train can be explored from the outside and inside, with views of its formation, systems, monitoring display and station journey.
 
-Tài nguyên chính của dự án:
+- **One standalone page.** [`dist/azuma-demo.html`](dist/azuma-demo.html) is about 970 KB and can be opened directly in a modern browser with WebGL.
+- **Traceable information.** The Specs view shows source IDs and confidence badges, including Confirmed, Inferred, Demo Value and From Brief.
+- **Live simulation.** The train motion and live readouts are driven by the simulation. Monitoring values are simulated for demonstration; they are not live train data.
+- **Walkthrough.** Enter passenger coaches or either cab, move through the interior, and inspect details such as the pantograph.
+- **Azuma visual details.** The walkthrough integration adds sculpted red passenger seats, a white body with a red window band, detailed cab interiors and a reworked pantograph assembly.
 
-- Giao diện tương tác: `teardown-out/dist/azuma-live.html`
-- Demo Azuma 3D với điều hướng khoang và buồng lái: `dist/azuma-demo.html`
-- Trang film trình chiếu: `teardown-out/dist/azuma-film.html`
-- Video hoàn chỉnh: `teardown-out/azuma-film.mp4`
-- Kịch bản 240 giây: `azuma-film/timeline.json`
-- Bản ghi đánh giá các beat: `teardown-out/azuma-film_sheets/`
+## Run the demo
 
-## Cách xây dựng dự án
+Open `dist/azuma-demo.html` directly in a browser. No server or package installation is needed to view the existing standalone page.
 
-### 1. Thu thập và kiểm tra tài liệu
+To re-apply the walkthrough integration after changing its source files, run this from the repository root:
 
-Các tài liệu PDF trong `docs/` được trích xuất và đối chiếu với ảnh trong `images/`. Bộ nghiên cứu sau đó được tổng hợp thành cơ sở kiến thức trong `research/`.
+```powershell
+node src\ui\build-train-walkthrough.mjs
+```
 
-Hai tệp là nguồn dữ liệu kỹ thuật duy nhất trong lúc chạy:
+This script updates the walkthrough inside the existing HTML. It does **not** rebuild the complete application from source, so `dist/azuma-demo.html` must already exist.
 
-- `research/azuma_model_database.json`
-- `research/simulation_parameters.json`
+## Explore and present
 
-Các tệp hỗ trợ trong `research/` mô tả kích thước, powerpack, truyền lực, bogie, toa tàu, quan hệ giữa các subsystem và giới hạn của dữ liệu.
+The page opens with an overview of a five-car Class 801/1 set. The formation shows coaches A–E and vehicle IDs; the journey display follows the ECML route from King's Cross toward Edinburgh.
 
-Nguyên tắc quan trọng:
+| area | what it shows |
+|---|---|
+| **Overview** | Train identity, key figures, formation, source/confidence legend and live simulation values |
+| **Vehicles** | Coach formation and vehicle-focused views |
+| **Systems** | Train systems and related equipment |
+| **Monitoring** | Simulated health signals and alerts |
+| **Stations** | ECML stops and journey position |
+| **Specs** | Technical figures, source IDs and confidence information |
+| **Walk** | Coach and cab walkthrough |
 
-- Giá trị đã có nguồn được hiển thị cùng trích dẫn và mức tin cậy.
-- Hình học bị thiếu dữ liệu được đánh dấu là hình minh họa hoặc schematic.
-- Không tự suy diễn kích thước, công suất, vòng quay, áp suất hoặc tải trục khi tài liệu không cung cấp.
-- Cấu trúc tàu Class 801 không được mô phỏng như tàu diesel thường trực.
+The camera presets include Hero, Side, Front, Top, Follow, Trackside, Cab, Bogie, Pantograph, Speed, Interior and Cutaway. In the walkthrough, drag to look around and use `W`, `A`, `S`, `D` to move. The pantograph view gives a close inspection of the roof assembly.
 
-### 2. Xây dựng dữ liệu runtime
+The simulation dock includes:
 
-Kiến trúc mã được chia theo một state thống nhất:
+- Play/pause, stop/resume, emergency brake and next-station controls.
+- Speed, acceleration, traction/braking effort, power and energy readouts.
+- Auto and manual driving controls.
+- Journey time-warp controls for cruise sections.
+- Camera controls and cutaway view.
+
+The presentation-tour button starts or stops the guided presentation. The route display names King's Cross, Peterborough, York, Darlington, Newcastle and Edinburgh.
+
+| key | action |
+|---|---|
+| `Space` | Play/pause |
+| `S` | Stop/resume |
+| `E` | Emergency brake |
+| `N` | Next station |
+| `X` | Toggle cutaway |
+| `F` | Fullscreen |
+| `M` | Sound on/off |
+| `W`, `A`, `S`, `D` | Move in the coach/cab walkthrough |
+| `←`, `→` | Change coach while walking |
+| `Esc` | Exit the walkthrough |
+
+## 3D model and references
+
+The train is assembled as code-built Three.js geometry rather than imported manufacturer CAD. The standalone page shows a five-car train with exterior, formation, saloon, cabs and roof equipment. The walkthrough enhancement specifically:
+
+- Applies the requested white upper/lower body with a red band through the window line.
+- Rebuilds the passenger seat upholstery in red with shaped cushions, backrests, headrests, armrests and mounting feet.
+- Adds cab glazing, desk surfaces, screens, controls and interior panels to both driving ends.
+- Replaces the simplified pantograph with an open chassis, ribbed insulators, articulated arms, stabilizer links, actuator, springs and collector head. Its original material palette is retained.
+
+Visual references are stored under `materials/images/`, including the seat references in `materials/images/seat/` and pantograph references in `materials/images/pantograph/`. These support appearance and shape, but are not dimensioned engineering drawings.
+
+## Engineering data and assumptions
+
+The working research files are in `materials/research/`. The most relevant runtime data files are:
+
+- `azuma_model_database.json` — consolidated properties and source/confidence metadata.
+- `simulation_parameters.json` — parameters used by the shared simulation state.
+
+The repository also includes the supplied source documents:
+
+| file | use |
+|---|---|
+| `materials/docs/Develop_of_class_800_801.pdf` | Hitachi engineering overview of the Class 800/801 |
+| `materials/docs/LNER2710_Azuma_Seat_Maps_Update_V3.pdf` | Passenger layouts and facilities |
+| `materials/docs/32310481_Rail_spec_12V1600_St3b.pdf` | MTU 12V 1600 rail-engine family |
+| `materials/docs/Table-1-Hitachi-800-802-orders-V3-Avenir.pdf` | Dated secondary comparison of IEP variants |
+| `materials/docs/Karte_England_MTU-Bahnprojekte_EN_2018_lay2.pdf` | MTU rail project and fleet context |
+
+Not every visual detail has a confirmed dimension in these materials. Body and cab shape, seat geometry and roof equipment are visual approximations; missing dimensions and source conflicts are documented in `materials/research/missing_information.md`. In particular, engine-family ratings, train-level power figures and Class 801 auxiliary/emergency provision must not be treated as interchangeable with routine Class 800 bi-mode operation.
+
+## Project structure
 
 ```text
-azuma-shared/
-  data.js       # Nạp dữ liệu kỹ thuật
-  state.js      # Tính toán trạng thái vận hành duy nhất
-  train.js      # Hình học đoàn tàu và khoang toa
-  powerpack.js  # Engine, generator và cụm thiết bị
-  traction      # Luồng công suất trong train.js/console.js
-  stage.js      # Camera, ánh sáng và cutaway
-  console.js    # Panel kỹ thuật, biểu đồ và nhãn nguồn
-  tour.js       # Chế độ tham quan tự động
-  film.js       # Render film theo timeline
-
-azuma-live/     # Cổng tương tác thời gian thực
-azuma-film/     # Cổng render và timeline quay phim
+dist/
+  azuma-demo.html                 # Current standalone demo
+src/
+  crawl/                          # Data collection and inspection utilities
+  film/
+    timeline.json                 # 240-second, 10-beat source timeline
+    score.py                      # Procedural score source
+    main.js                       # Film entrypoint (currently unresolved import)
+  live/
+    main.js                       # Live entrypoint (currently unresolved import)
+  shared/                         # Simulation state, data, train and powerpack modules
+  three/                          # Camera and interior modules
+  ui/
+    app.js                        # UI source
+    style.css                     # UI styles
+    train-walkthrough.js          # Coach/cab walkthrough and train details
+    train-walkthrough.css         # Walkthrough styles
+    build-train-walkthrough.mjs   # Integrates the walkthrough into dist HTML
+materials/
+  docs/                           # Supplied technical and passenger documents
+  research/                       # Extracted facts, tables and simulation data
+  images/                         # Train and subsystem references
+tests/
+  interior.test.mjs               # Interior test source (currently not runnable)
 ```
 
-Mọi chuyển động phải xuất phát từ state chung: tốc độ, throttle, brake, RPM, công suất truyền lực, góc quay bánh, trạng thái pantograph và trạng thái từng toa. Không để riêng từng mô hình hoặc panel tự tính hoặc tự tạo nhịp animation.
+The standalone HTML is the current runnable artifact. The source tree contains useful model and simulation code, but it is not presently wired into a complete build from source.
 
-### 3. Tạo mô hình 3D
+## Data and modelling notes
 
-Mô hình được dựng bằng three.js trong mã, không dùng giá trị placeholder thay cho dữ liệu đã nghiên cứu.
+The research material is under `materials/research/`; reference imagery is under `materials/images/`. The HTML presents source IDs and confidence labels alongside technical figures so that sourced values, estimates and demonstration values are not conflated.
 
-- Toa trong cấu hình 5 toa dùng chiều dài được trích xuất từ tài liệu.
-- Track gauge 1.435 mm được dùng cho đường ray.
-- MTU 12V1600 dùng bore 122 mm và stroke 150 mm khi có trong cơ sở dữ liệu.
-- Pantograph, bogie, cabin, nội thất và thiết bị dưới gầm được đánh dấu rõ là schematic nếu thiếu bản vẽ hoặc kích thước xác thực.
-- Đèn, cửa, bánh, pantograph, piston và luồng công suất đều đồng bộ với state duy nhất.
+The model is a visual engineering demonstrator, not manufacturer CAD. Some dimensions and equipment details are unavailable in the supplied references and are therefore inferred or schematic. The research notes document these gaps. Monitoring values and alerts are illustrative and should not be interpreted as operational data from a real train.
 
-Các bề mặt sử dụng studio lighting sáng, vật liệu PBR đơn giản, soft shadows, bloom mức vừa và edge highlighting để đọc rõ hệ thống ở kích thước màn hình lớn hoặc điện thoại.
+## Build and test status
 
-### 4. Tạo các chế độ khai thác
+The existing page was opened in Chromium from disk and loaded without JavaScript page errors. This verifies the standalone artifact, not performance on every GPU.
 
-Giao diện được tổ chức thành các chế độ:
+The repository does not currently have a complete source build/test workflow:
 
-1. **Exterior Overview** - toàn đoàn tàu và camera tổng thể.
-2. **Formation Explorer** - lựa chọn toa A đến toa theo cấu hình.
-3. **Passenger Interior** - first class, standard, buffet, toilet, hành lý và khu tiếp cận.
-4. **MTU Powerpack** - engine, piston, crank, turbo, cooling, fuel và generator.
-5. **Traction System** - luồng điện/diesel sang converter, motor và bánh.
-6. **Bogie Explorer** - wheelset, suspension, brake và mô phỏng chuyển động.
-7. **Pantograph System** - trạng thái hạ, nâng và tiếp xúc.
-8. **Driver Cab** - throttle, brake, pantograph, đèn và cửa.
-9. **Maintenance** - exploded view và cô lập từng subsystem.
+- `package.json` points `build`, `dev` and `shot` at missing files under `scripts/`.
+- `npm test` references the missing `tests/dynamics.test.mjs`; the existing interior test also imports a missing `src/data/` module.
+- `src/live/main.js` and `src/film/main.js` import `src/azuma-shared/`, which is not present.
 
-Phần live còn có auto tour 240 giây gồm 10 beat. Người dùng tương tác sẽ lấy quyền điều khiển; sau 25 giây không hoạt động, tour tự tiếp tục.
-
-## Chạy giao diện
-
-Mở trực tiếp các bản build ngoại tuyến:
-
-- `teardown-out/dist/azuma-live.html`
-- `teardown-out/dist/azuma-film.html`
-
-Không cần server hoặc tải asset bên ngoài.
-
-## Khám phá tàu trong Azuma demo
-
-Mở `dist/azuma-demo.html` để xem toàn đoàn tàu và điều hướng vào từng khoang hoặc hai buồng lái. Khi vào toa, thân tàu giữ nguyên và phong cảnh chỉ nhìn thấy qua cửa sổ; dùng WASD để đi, kéo chuột để nhìn, các phím mũi tên hoặc thanh điều hướng nhỏ để chuyển toa, và Escape để trở lại toàn cảnh. Thiết bị được giữ trong mô hình 3D thay vì liệt kê thành thẻ dữ liệu.
-
-Hai buồng lái có kính chắn gió, bàn điều khiển quấn quanh, màn hình, đồng hồ, nút bấm, cần điều khiển và foot switch được dựng trực tiếp trong cảnh 3D.
-
-Để dựng lại phần điều hướng sau khi cập nhật giao diện, chạy `node src/ui/build-train-walkthrough.mjs`.
-
-## Build từ mã nguồn
-
-Từ thư mục gốc dự án:
-
-```powershell
-node ".github\skills\teardown\sims\build.mjs" azuma-live
-node ".github\skills\teardown\sims\build.mjs" azuma-film
-```
-
-Hoặc build cả hai:
-
-```powershell
-node ".github\skills\teardown\sims\build.mjs" azuma-live azuma-film
-```
-
-Kết quả nằm trong `teardown-out/dist/`.
-
-Lần chạy đầu cần cài dependency của Teardown skill và Chromium:
-
-```powershell
-cd .github\skills\teardown
-npm install
-npx playwright install chromium
-cd ..\..\..
-```
-
-## Tạo storyboard và video
-
-Tạo ảnh đánh giá của các beat:
-
-```powershell
-node ".github\skills\teardown\sims\capture.mjs" azuma-film `
-  --timeline azuma-film\timeline.json `
-  --size 1600x900 --dpr 1.2 `
-  --stills beats --cols 4 `
-  --out teardown-out\azuma-beats.png
-```
-
-Render film im tiếng 240 giây:
-
-```powershell
-node ".github\skills\teardown\sims\capture.mjs" azuma-film `
-  --to 240 --fps 60 `
-  --size 1600x900 --dpr 1.2 `
-  --out teardown-out\azuma-silent.mp4
-```
-
-Tạo nhạc procedural và ghép audio bằng `ffmpeg`:
-
-```powershell
-python ".github\skills\teardown\run_sfx.py" "azuma-film\score.py"
-ffmpeg -y -i teardown-out\azuma-silent.mp4 -i teardown-out\azuma-score.wav `
-  -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k `
-  -shortest -movflags +faststart teardown-out\azuma-film.mp4
-```
-
-Sau render, tạo bảng review từ video đã mã hóa:
-
-```powershell
-node ".github\skills\teardown\sheet.mjs" `
-  --video teardown-out\azuma-film.mp4 `
-  --timeline azuma-film\timeline.json
-```
-
-Tại môi trường Windows nếu `ffmpeg` hoặc `ffprobe` không có trong `PATH`, đặt đường dẫn thực tế của từng executable bằng biến môi trường `FFMPEG` hoặc thêm thư mục chứa chúng vào `PATH`.
-
-## Quy trình review
-
-Luôn xem film theo sheet, không đánh giá mô hình chỉ qua một khung hình:
-
-1. Render `--stills beats` để xem đủ 10 beat.
-2. Kiểm tra cắt cúp, va chạm, framing, nhãn, nguồn dữ liệu và panel.
-3. Cô lập từng transition hoặc camera gần bằng `--stills every:0.2` hoặc `--still <thời-gian>`.
-4. Sửa geometry và dữ liệu hiển thị, build lại, rồi render sheet mới.
-5. Sau khi video hoàn chỉnh, dùng `sheet.mjs` để kiểm tra đúng nội dung đã được ffmpeg mã hóa.
-
-Tiêu chí review:
-
-- Khung nhìn có điểm nhìn chính rõ ràng.
-- Bộ phận di động không xuyên qua bộ phận khác.
-- Gauge khớp với trạng thái pose và master state.
-- Nhãn không che bộ phận quan trọng.
-- Cutaway và exploded view có thể đọc trên màn hình hẹp.
-- Nội dung schematic không bị trình bày như thông số xác thực.
-
-## Nguồn nghiên cứu
-
-Các tài liệu nguồn nằm trong `docs/`:
-
-- MTU 12V1600 Rail specification
-- Hitachi Class 800/801 development
-- MTU UK/Ireland rail projects
-- Hitachi 800/802 order table
-- LNER Azuma seat and coach information
-
-Tóm tắt trích xuất, bảng, figure, dữ liệu số và ghi chú phần thiếu nằm trong `research/`. Ảnh tham chiếu nằm trong `images/`.
-
-## Sơ lược cách làm
-
-1. **Thu thập dữ liệu**
-   - Tìm và đọc các PDF trong `docs/`.
-   - Trích xuất thông tin kỹ thuật, bảng, figure, kích thước và bảng ghế.
-   - Đọc ảnh trong `images/` để tham khảo hình dáng, tỷ lệ, màu sơn và bố cục toa tàu.
-
-2. **Chuẩn hóa cơ sở kiến thức**
-   - Gộp dữ liệu trùng nhau vào `research/azuma_model_database.json`.
-   - Tách các giá trị cần dùng cho animation vào `research/simulation_parameters.json`.
-   - Ghi rõ nguồn, trang tài liệu, độ tin cậy và phần dữ liệu còn thiếu.
-
-3. **Xây dựng state và mô hình**
-   - Dùng một state chung để điều khiển tốc độ, throttle, brake, RPM, bánh, pantograph và các chế độ hiển thị.
-   - Dựng đoàn tàu, toa, nội thất, MTU powerpack, hệ truyền lực, bogie, pantograph và cabin bằng three.js.
-   - Chỉ sử dụng thông số có trong nghiên cứu. Phần còn thiếu được thể hiện như hình minh họa hoặc schematic.
-
-4. **Tạo giao diện và tour**
-   - Chia simulator thành các chế độ exterior, interior, powerpack, traction, bogie, cabin và maintenance.
-   - Tạo các panel kỹ thuật đọc dữ liệu trực tiếp từ state và cơ sở dữ liệu.
-   - Thiết lập auto tour 240 giây với 10 beat trong `azuma-film/timeline.json`.
-
-5. **Build trang live và trang film**
-   - Build hai giao diện riêng: `azuma-live` để tương tác và `azuma-film` để quay.
-   - Hai trang dùng chung source code mô hình, state và dữ liệu để tránh sai lệch.
-   - Kết quả build là các trang HTML ngoại tuyến trong `teardown-out/dist/`.
-
-6. **Quay và kiểm tra**
-   - Render từng beat để xem framing, cutaway, nhãn và va chạm.
-   - Sửa mô hình, camera hoặc panel, sau đó build và render lại.
-   - Quay 240 giây ở 60 fps, ghép nhạc procedural đồng bộ timeline và kiểm tra video bằng encoded beat-sheet.
+For now, use the existing `dist/azuma-demo.html` to run the demo and the walkthrough script above only when updating its injected UI. Do not use the package scripts as full build or test commands until the missing source/build pieces are restored.
