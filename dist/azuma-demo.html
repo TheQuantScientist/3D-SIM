@@ -5546,6 +5546,7 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
   let hiddenCabSeat = [];
   let hiddenCoachExterior = null;
   let nativeSetCutaway = null;
+  let coachTransition = null;
 
   function applyAzumaLivery(car) {
     const material = car.shell?.material;
@@ -6216,6 +6217,140 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
     setHeight(1.71);
   }
 
+  function buildAccessibleRestroom(car, group, kit) {
+    if (car.v.coach !== 'A' && car.v.coach !== 'E') return;
+
+    const side = -1;
+    const centerX = car.len / 2 + 2.5;
+    const doorWidth = 2.08;
+    const wallZ = side * 1.19;
+    const faceZ = side * 1.1;
+    const wall = kit.material('#eeede8', {roughness: 0.78});
+    const metal = kit.material('#b7bdc1', {roughness: 0.38, metalness: 0.62});
+    const door = kit.material('#bfc3c4', {roughness: 0.72, metalness: 0.02});
+    const sign = kit.material('#e8eeed', {roughness: 0.7});
+    const icon = kit.material('#183b4b', {roughness: 0.6});
+    const panel = kit.material('#30383e', {roughness: 0.52});
+    const addRound = (name, size, radius, position, material, rotation = [0, 0, 0]) => {
+      const mesh = kit.mesh(kit.roundedBoxGeometry(size, radius), material, name, position, rotation);
+      group.add(mesh);
+      return mesh;
+    };
+    const addCylinder = (name, radius, height, position, material) => {
+      const mesh = kit.mesh(kit.cylinderGeometry(radius, height, 16), material, name, position, [Math.PI / 2, 0, 0]);
+      group.add(mesh);
+      return mesh;
+    };
+
+    addRound('Accessible toilet vestibule wall', [4.08, 1.3, 0.085], 0.025, [centerX, 2.42, wallZ], wall);
+    for (const x of [centerX - doorWidth / 2 - 0.06, centerX + doorWidth / 2 + 0.06]) {
+      addRound('Toilet door surround upright', [0.12, 2.08, 0.14], 0.035, [x, 2.24, faceZ], metal);
+    }
+    addRound('Toilet door header', [doorWidth + 0.24, 0.12, 0.14], 0.035, [centerX, 3.35, faceZ], wall);
+    addRound('Toilet door threshold', [2.28, 0.1, 0.16], 0.035, [centerX, 1.29, faceZ], metal);
+
+    const segmentCount = 9;
+    const segmentWidth = doorWidth / segmentCount;
+    for (let i = 0; i < segmentCount; i++) {
+      const t = (i / (segmentCount - 1)) * 2 - 1;
+      const bulge = 0.11 * (1 - t * t);
+      const x = centerX + (i - (segmentCount - 1) / 2) * segmentWidth;
+      const z = side * (1.12 - bulge);
+      const angle = t * 0.065;
+      addRound(
+        'Curved sliding accessible toilet door',
+        [segmentWidth + 0.018, 1.88, 0.07],
+        0.024,
+        [x, 2.32, z],
+        door,
+        [0, angle, 0],
+      );
+      addRound(
+        'Stainless toilet door kick plate',
+        [segmentWidth + 0.018, 0.16, 0.085],
+        0.018,
+        [x, 1.45, z],
+        metal,
+        [0, angle, 0],
+      );
+    }
+
+    const signZ = side * 0.94;
+    const signX = centerX;
+    addRound('Accessible toilet pictogram plaque', [0.82, 0.4, 0.055], 0.045, [signX, 3.05, signZ], sign);
+    const iconZ = signZ - side * 0.036;
+    const pictogramBox = (name, size, position, rotation = [0, 0, 0]) => {
+      const mesh = kit.mesh(kit.boxGeometry(size), icon, name, position, rotation);
+      group.add(mesh);
+    };
+    addCylinder('Accessible toilet pictogram head', 0.055, 0.03, [signX - 0.13, 3.145, iconZ], icon);
+    pictogramBox('Accessible toilet pictogram torso', [0.075, 0.14, 0.025], [signX - 0.13, 3.035, iconZ]);
+    pictogramBox('Wheelchair pictogram seat', [0.2, 0.045, 0.025], [signX - 0.015, 2.99, iconZ]);
+    pictogramBox('Wheelchair pictogram footrest', [0.12, 0.04, 0.025], [signX + 0.11, 2.91, iconZ]);
+    addCylinder('Wheelchair pictogram wheel', 0.06, 0.025, [signX + 0.11, 2.91, iconZ], icon);
+
+    const controlX = centerX + doorWidth / 2 + 0.28;
+    const controlZ = side * 0.97;
+    addRound('Accessible toilet door control panel', [0.29, 1.08, 0.09], 0.055, [controlX, 2.25, controlZ], panel);
+    addCylinder('Toilet door control button', 0.065, 0.05, [controlX, 2.58, side * 0.91], metal);
+    addCylinder('Toilet door lock button', 0.061, 0.05, [controlX, 2.34, side * 0.91], panel);
+    addCylinder('Toilet door open button', 0.078, 0.05, [controlX, 2.06, side * 0.91], kit.material('#e5bd36', {roughness: 0.48}));
+    addCylinder('Toilet door close button', 0.078, 0.05, [controlX, 1.82, side * 0.91], kit.material('#e5bd36', {roughness: 0.48}));
+    addRound('Toilet vestibule grab rail', [0.055, 0.78, 0.06], 0.026, [centerX + 1.54, 2.27, side * 0.89], metal);
+
+    const room = new car.interior.constructor();
+    room.name = 'Accessible toilet room fittings';
+    const bowl = kit.mesh(kit.cylinderGeometry(0.19, 0.36, 16), kit.material('#e8e9e5', {roughness: 0.42}), 'Accessible toilet bowl', [centerX - 0.48, 1.38, side * 0.55]);
+    const cistern = kit.mesh(kit.boxGeometry([0.16, 0.48, 0.48]), wall, 'Toilet cistern', [centerX - 0.83, 1.65, side * 0.55]);
+    const basin = kit.mesh(kit.roundedBoxGeometry([0.5, 0.13, 0.38], 0.06), kit.material('#f3f3ef', {roughness: 0.34}), 'Accessible washbasin', [centerX + 0.55, 1.93, side * 0.55]);
+    const grab = kit.mesh(kit.roundedBoxGeometry([0.06, 0.62, 0.06], 0.025), metal, 'Accessible toilet grab rail', [centerX + 0.78, 1.75, side * 0.55]);
+    room.add(bowl, cistern, basin, grab);
+    group.add(room);
+  }
+
+  function createIntercarDoor(car, kit, parent, x, localEnd, glass) {
+    const frame = kit.material('#aeb6ba', {roughness: 0.48, metalness: 0.44});
+    const panel = kit.material('#e9e9e5', {roughness: 0.76});
+    const structure = new car.interior.constructor();
+    structure.name = `Automatic inter-car sliding doors ${localEnd}`;
+    const addBox = (name, size, position, material) => {
+      const mesh = kit.mesh(kit.boxGeometry(size), material, name, position);
+      structure.add(mesh);
+    };
+
+    addBox('Inter-car door header', [0.09, 0.12, 1.08], [x, 3.2, 0], frame);
+    addBox('Inter-car door threshold', [0.09, 0.055, 1.08], [x, 1.22, 0], frame);
+    const leaves = [];
+    for (const side of [-1, 1]) {
+      const leaf = new car.interior.constructor();
+      leaf.position.set(0, 0, side * 0.235);
+      const body = kit.mesh(
+        kit.roundedBoxGeometry([0.055, 1.84, 0.47], 0.035),
+        panel,
+        'Automatic inter-car door leaf',
+        [x, 2.25, 0],
+      );
+      const glazing = kit.mesh(
+        kit.roundedBoxGeometry([0.03, 0.47, 0.3], 0.02),
+        glass,
+        'Inter-car door vision panel',
+        [x - 0.035, 2.53, 0],
+      );
+      const stile = kit.mesh(
+        kit.boxGeometry([0.035, 1.74, 0.035]),
+        frame,
+        'Inter-car door inner stile',
+        [x - 0.038, 2.25, side * -0.19],
+      );
+      leaf.add(body, glazing, stile);
+      structure.add(leaf);
+      leaves.push({group: leaf, side, homeZ: side * 0.235});
+    }
+
+    parent.add(structure);
+    return {localEnd, leaves, progress: 0, target: 0};
+  }
+
   function buildWalkthroughEnclosure(car) {
     if (car.interior.userData.walkthroughEnclosure) return;
     const kit = getCabKit(car);
@@ -6230,23 +6365,30 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
     const wall = kit.material('#f0efea', {roughness: 0.76, side: 2});
     const wallInset = kit.material('#e0e0dc', {roughness: 0.72, side: 2});
     const trim = kit.material('#c7ccd0', {roughness: 0.55, metalness: 0.12, side: 2});
-    const windowGlass = kit.material('#a9d2e6', {
+    const windowGlass = kit.material('#43545d', {
       roughness: 0.15,
       metalness: 0.04,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.985,
       depthWrite: false,
       side: 2,
     });
     const ceiling = kit.material('#eeede8', {roughness: 0.84, side: 2});
     const lowerHeight = 0.58;
     const upperHeight = 0.42;
-    const windowHeight = 1.16;
-    const windowWidth = 2.35;
-    const windowY = 2.36;
+    const windowHeight = 0.7;
+    const windowWidth = 0.9;
+    const windowY = 2.42;
     const wallZ = 1.235;
     const windowStart = 1.8;
     const windowPitch = 3.35;
+    const restroomCoach = car.v.coach === 'A' || car.v.coach === 'E';
+    const restroomSide = -1;
+    const restroomCentreX = car.len / 2 + 2.5;
+    const restroomStart = restroomCentreX - 2.07;
+    const restroomEnd = restroomCentreX + 2.07;
+    const windowOpeningBottom = 1.77;
+    const windowOpeningTop = 3.07;
     const windowCentres = [];
     for (let u = windowStart; u < car.len - 1.4; u += windowPitch) windowCentres.push(u);
 
@@ -6273,36 +6415,70 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
       const sills = [];
       const jambs = [];
       const piers = [];
-      windowCentres.forEach((u, index) => {
+      const centres = restroomCoach && side === restroomSide
+        ? windowCentres.filter((u) => u + windowWidth / 2 < restroomStart || u - windowWidth / 2 > restroomEnd)
+        : windowCentres;
+      centres.forEach((u, index) => {
         panes.push({position: [u, windowY, z]});
         heads.push({position: [u, windowY + windowHeight / 2 + 0.035, z]});
         sills.push({position: [u, windowY - windowHeight / 2 - 0.035, z]});
         jambs.push({position: [u - windowWidth / 2 - 0.035, windowY, z]});
         jambs.push({position: [u + windowWidth / 2 + 0.035, windowY, z]});
-        if (index < windowCentres.length - 1) {
-          piers.push({position: [(u + windowCentres[index + 1]) / 2, windowY, z]});
+        if (index < centres.length - 1) {
+          piers.push({position: [(u + centres[index + 1]) / 2, windowY, z]});
         }
       });
 
-      const firstLeft = windowCentres[0] - windowWidth / 2;
+      const lowerInfillHeight = Math.max(0, windowY - windowHeight / 2 - windowOpeningBottom);
+      const upperInfillHeight = Math.max(0, windowOpeningTop - windowY - windowHeight / 2);
+      const pierHeight = windowHeight + lowerInfillHeight + upperInfillHeight;
+      const firstLeft = centres[0] - windowWidth / 2;
       const firstEndWidth = Math.max(0.1, firstLeft - 0.18);
-      piers.push({position: [0.18 + firstEndWidth / 2, windowY, z]});
-      const lastRight = windowCentres[windowCentres.length - 1] + windowWidth / 2;
+      const lastRight = centres[centres.length - 1] + windowWidth / 2;
       const lastEndWidth = Math.max(0.1, car.len - 0.18 - lastRight);
-      piers.push({position: [lastRight + lastEndWidth / 2, windowY, z]});
-
+      if (lowerInfillHeight > 0) {
+        kit.boxInstances(
+          group,
+          `Window lower infill ${side}`,
+          [windowWidth, lowerInfillHeight, 0.09],
+          wallInset,
+          centres.map((u) => ({position: [u, windowOpeningBottom + lowerInfillHeight / 2, z]})),
+        );
+      }
+      if (upperInfillHeight > 0) {
+        kit.boxInstances(
+          group,
+          `Window upper infill ${side}`,
+          [windowWidth, upperInfillHeight, 0.09],
+          wallInset,
+          centres.map((u) => ({position: [u, windowOpeningTop - upperInfillHeight / 2, z]})),
+        );
+      }
       kit.boxInstances(group, `Window panes ${side}`, [windowWidth, windowHeight, 0.025], windowGlass, panes);
       kit.boxInstances(group, `Window headers ${side}`, [windowWidth + 0.14, 0.07, 0.075], wall, heads);
       kit.boxInstances(group, `Window sills ${side}`, [windowWidth + 0.16, 0.09, 0.11], trim, sills);
       kit.boxInstances(group, `Window jambs ${side}`, [0.07, windowHeight + 0.14, 0.075], wall, jambs);
-      kit.boxInstances(group, `Window wall piers ${side}`, [windowPitch - windowWidth, windowHeight, 0.09], wallInset, piers);
+      kit.boxInstances(group, `Window wall piers ${side}`, [windowPitch - windowWidth, pierHeight, 0.09], wallInset, piers);
+      addBox(
+        `Window end wall ${side} low`,
+        [firstEndWidth, pierHeight, 0.09],
+        [0.18 + firstEndWidth / 2, windowY, z],
+        wallInset,
+      );
+      addBox(
+        `Window end wall ${side} high`,
+        [lastEndWidth, pierHeight, 0.09],
+        [lastRight + lastEndWidth / 2, windowY, z],
+        wallInset,
+      );
     }
 
+    buildAccessibleRestroom(car, group, kit);
     const endWall = kit.material('#e9e8e3', {roughness: 0.74, side: 2});
     const endPanels = [];
     const cabEndPanels = [];
     const endHeaders = [];
-    const endGlazing = [];
+    const intercarDoors = {};
     for (const x of [0.18, car.len - 0.18]) {
       const cabWindshield = car.driving && x < car.len / 2;
       for (const z of cabWindshield ? [-1.05, 1.05] : [-0.88, 0.88]) {
@@ -6310,13 +6486,14 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
       }
       if (!cabWindshield) {
         endHeaders.push({position: [x, 3.17, 0]});
-        endGlazing.push({position: [x, 2.22, 0]});
+        const localEnd = x < car.len / 2 ? 'low' : 'high';
+        intercarDoors[localEnd] = createIntercarDoor(car, kit, group, x, localEnd, windowGlass);
       }
     }
     kit.boxInstances(group, 'Coach end wall panels', [0.09, 2.05, 0.72], endWall, endPanels);
     kit.boxInstances(group, 'Cab end wall panels', [0.09, 2.05, 0.42], endWall, cabEndPanels);
     kit.boxInstances(group, 'Coach end wall headers', [0.09, 0.56, 2.48], endWall, endHeaders);
-    kit.boxInstances(group, 'Gangway door glazing', [0.025, 1.82, 0.92], windowGlass, endGlazing);
+    group.userData.intercarDoors = intercarDoors;
     car.interior.add(group);
     car.interior.userData.walkthroughEnclosure = group;
   }
@@ -6505,7 +6682,8 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
     });
   }
 
-  function openCoach(code, cab = false) {
+  function openCoach(code, cab = false, entry = null) {
+    if (!entry) coachTransition = null;
     const car = coachFor(code);
     if (!car) {
       console.error(`The Azuma formation has no coach ${code}.`);
@@ -6543,14 +6721,32 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
     const limit = car.len / 2 - 1.15;
     const cabLocalX = car.flip ? CAB_EYE_X : car.len - CAB_EYE_X;
     const cabSeat = cab ? app.train.worldOf(car.v.id, {x: cabLocalX, y: WALK_EYE_HEIGHT, z: 0}) : null;
+    let restroomYaw = null;
+    let cameraStartX = entry ? entry.worldX : cabSeat ? cabSeat.x : centre.x - 4.5;
+    if (!entry && !cab && (car.v.coach === 'A' || car.v.coach === 'E')) {
+      const restroomX = car.len / 2 + 2.5;
+      const restroomSide = -1;
+      const worldPoint = (x, z) => car.interior.localToWorld(
+        new car.interior.position.constructor(x, 0, z),
+      );
+      const doorWorld = worldPoint(restroomX, 0);
+      const approachWorld = worldPoint(restroomX - 1.5, 0);
+      const sideWorld = worldPoint(restroomX, restroomSide);
+      cameraStartX = approachWorld.x;
+      restroomYaw = Math.atan2(sideWorld.z - doorWorld.z, doorWorld.x - approachWorld.x);
+    }
     app.rig.enterInterior({
-      x: cabSeat ? cabSeat.x + 4.5 : centre.x,
+      x: cameraStartX + 4.5,
       minX: centre.x - limit,
       maxX: centre.x + limit,
     });
     if (cab) {
       const turnToCab = car.flip ? 0 : Math.PI / WALK_DRAG_RADIANS_PER_PIXEL;
       app.rig.drag(turnToCab, CAB_LOOK_DOWN_RADIANS / WALK_DRAG_RADIANS_PER_PIXEL);
+    } else if (entry?.direction < 0) {
+      app.rig.drag(Math.PI / WALK_DRAG_RADIANS_PER_PIXEL, 0);
+    } else if (restroomYaw !== null) {
+      app.rig.drag(restroomYaw / WALK_DRAG_RADIANS_PER_PIXEL, 0);
     }
 
     root.classList.add('walkthrough-active');
@@ -6576,11 +6772,102 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
     app.ui.tour.touch();
   }
 
+  function doorAtWorldEnd(car, direction) {
+    const enclosure = car.interior.userData.walkthroughEnclosure;
+    const highEndWorldDirection = car.flip ? -1 : 1;
+    const localEnd = direction === highEndWorldDirection ? 'high' : 'low';
+    return enclosure?.userData.intercarDoors?.[localEnd] || null;
+  }
+
+  function adjacentCoach(car, direction) {
+    const ordered = app.train.cars
+      .map((candidate) => ({car: candidate, x: app.train.carCentre(candidate.v.id).x}))
+      .sort((a, b) => a.x - b.x);
+    const index = ordered.findIndex((entry) => entry.car === car);
+    return ordered[index + direction]?.car || null;
+  }
+
+  function beginCoachTransition(from, to, direction, automatic) {
+    const fromDoor = doorAtWorldEnd(from, direction);
+    const toDoor = doorAtWorldEnd(to, -direction);
+    if (!fromDoor || !toDoor) {
+      console.error(`The inter-car doorway between coaches ${from.v.coach} and ${to.v.coach} is unavailable.`);
+      return;
+    }
+    coachTransition = {from, to, direction, automatic, fromDoor, toDoor};
+  }
+
+  function updateWalkthrough(dt) {
+    const step = Math.min(Math.max(dt, 0), 0.1);
+    const openDoors = new Set();
+    const current = active && !activeCab ? coachFor(activeCoach) : null;
+    const worldX = app.rig.cur.tx;
+
+    if (coachTransition?.automatic) {
+      const centre = app.train.carCentre(coachTransition.from.v.id);
+      const limit = coachTransition.from.len / 2 - 1.15;
+      const boundary = centre.x + coachTransition.direction * limit;
+      if (Math.abs(worldX - boundary) > 2.35) coachTransition = null;
+    }
+
+    if (current && !coachTransition) {
+      const centre = app.train.carCentre(current.v.id);
+      const limit = current.len / 2 - 1.15;
+      for (const direction of [-1, 1]) {
+        const next = adjacentCoach(current, direction);
+        const boundary = centre.x + direction * limit;
+        if (next && Math.abs(worldX - boundary) <= 2.15) {
+          beginCoachTransition(current, next, direction, true);
+          break;
+        }
+      }
+    }
+
+    if (coachTransition) {
+      openDoors.add(coachTransition.fromDoor);
+      openDoors.add(coachTransition.toDoor);
+    }
+
+    for (const car of app.train.cars) {
+      const doors = Object.values(car.interior.userData.walkthroughEnclosure?.userData.intercarDoors || {});
+      for (const door of doors) {
+        door.target = openDoors.has(door) ? 1 : 0;
+        const delta = Math.min(step * 3.2, Math.abs(door.target - door.progress));
+        door.progress += Math.sign(door.target - door.progress) * delta;
+        door.leaves.forEach(({group, side, homeZ}) => {
+          group.position.z = homeZ + side * 0.56 * door.progress;
+        });
+      }
+    }
+
+    if (!coachTransition) return;
+    const transition = coachTransition;
+    const centre = app.train.carCentre(transition.from.v.id);
+    const limit = transition.from.len / 2 - 1.15;
+    const boundary = centre.x + transition.direction * limit;
+    const atDoor = Math.abs(worldX - boundary) <= 0.18;
+    const doorsReady = transition.fromDoor.progress >= 0.98 && transition.toDoor.progress >= 0.98;
+    if (!doorsReady || (transition.automatic && !atDoor)) return;
+
+    const nextCentre = app.train.carCentre(transition.to.v.id);
+    const nextLimit = transition.to.len / 2 - 1.15;
+    const entryX = nextCentre.x - transition.direction * nextLimit + transition.direction * 1.35;
+    coachTransition = null;
+    openCoach(transition.to.v.coach, false, {worldX: entryX, direction: transition.direction});
+  }
+
   function moveCoach(step) {
+    if (coachTransition) return;
     const coaches = app.train.cars.map((car) => car.v.coach);
     const index = coaches.indexOf(activeCoach);
-    const next = coaches[(index + step + coaches.length) % coaches.length];
-    openCoach(next);
+    const nextIndex = Math.max(0, Math.min(coaches.length - 1, index + step));
+    if (nextIndex === index) return;
+    const from = coachFor(coaches[index]);
+    const to = coachFor(coaches[nextIndex]);
+    const direction = Math.sign(
+      app.train.carCentre(to.v.id).x - app.train.carCentre(from.v.id).x,
+    );
+    beginCoachTransition(from, to, direction, false);
   }
 
   function mount() {
@@ -6657,7 +6944,7 @@ uniform float uBlur;`).replace("#include <opaque_fragment>",`diffuseColor.a *= $
       </div>`;
     root.appendChild(nav);
 
-    app.ui.beforeStep = () => {};
+    app.ui.beforeStep = updateWalkthrough;
     if (app.ui.tour.running) app.ui.tour.stop();
     app.ui.tour.touch();
 
