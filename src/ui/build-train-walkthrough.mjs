@@ -14,6 +14,7 @@ const END = '<!-- AZUMA TRAIN WALKTHROUGH: END -->';
 const AUTO_TOUR = 'new URLSearchParams(location.search).has("notour")||k.start(!0)';
 const MANUAL_TOUR = 'new URLSearchParams(location.search).has("notour")||window.__azumaWalkthroughEnabled||k.start(!0)';
 const WALKTHROUGH_FLAG = '<script>window.__azumaWalkthroughEnabled=true;</script>';
+const IMPORT_MAP = '<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>';
 const SHORT_WALK_CAMERA = 'y:1.72,z:0,minX:';
 const STANDING_WALK_CAMERA = 'y:2.8,z:0,minX:';
 const PANTO_CAMERA_OLD = 'panto:{label:"Pantograph",key:"9",tx:m_,ty:4.3,tz:0,az:142,el:7,d:17,fov:34}';
@@ -24,6 +25,11 @@ function regionFor(start, end) {
 }
 
 let html = fs.readFileSync(HTML_FILE, 'utf8');
+if (!html.includes('"three/addons/"')) {
+  const head = html.match(/<head\b[^>]*>/i);
+  if (!head) throw new Error('Cannot find the head tag for the Three.js import map.');
+  html = html.replace(head[0], `${head[0]}\n${IMPORT_MAP}`);
+}
 if (!html.includes(WALKTHROUGH_FLAG)) {
   const head = html.match(/<head\b[^>]*>/i);
   if (!head) throw new Error('Cannot find the head tag for the walkthrough startup flag.');
@@ -51,7 +57,14 @@ else if (html.includes(SURVEY_START) || html.includes(SURVEY_END)) {
   throw new Error('The previous survey integration markers are incomplete; refusing to alter the demo.');
 }
 
-const block = `${START}\n<style>\n${fs.readFileSync(STYLE_FILE, 'utf8')}\n</style>\n<script>\n${fs.readFileSync(SCRIPT_FILE, 'utf8')}\n</script>\n${END}`;
+const glbPath = path.join(ROOT, 'tripo_projects', 'pantograph', 'export', 'pantograph_realistic.glb');
+const glbBase64 = fs.readFileSync(glbPath).toString('base64');
+let script = fs.readFileSync(SCRIPT_FILE, 'utf8');
+if (!script.includes('__PANTOGRAPH_GLB_BASE64__')) {
+  throw new Error('Cannot find the pantograph GLB placeholder in train-walkthrough.js.');
+}
+script = script.replace('__PANTOGRAPH_GLB_BASE64__', glbBase64);
+const block = `${START}\n<style>\n${fs.readFileSync(STYLE_FILE, 'utf8')}\n</style>\n<script>\n${script}\n</script>\n${END}`;
 const walkthroughRegion = regionFor(START, END);
 if (walkthroughRegion.test(html)) html = html.replace(walkthroughRegion, block);
 else if (html.includes(START) || html.includes(END)) {

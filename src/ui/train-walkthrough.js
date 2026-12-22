@@ -1,4 +1,5 @@
 (() => {
+  const PANTOGRAPH_GLB_BASE64 = '__PANTOGRAPH_GLB_BASE64__';
   const CAB_EYE_X = 4.55;
   const CAB_LOOK_DOWN_RADIANS = Math.PI / 6;
   const WALK_EYE_HEIGHT = 2.8;
@@ -513,12 +514,13 @@
       casing: kit.material('#77838a', {roughness: 0.58, metalness: 0.25}),
       sensor: kit.material('#3e484e', {roughness: 0.76}),
       fuel: kit.material('#b77b48', {roughness: 0.6, metalness: 0.12}),
-      pantographFrame: kit.material('#505a61', {roughness: 0.52, metalness: 0.42}),
-      pantographSteel: kit.material('#aab4ba', {roughness: 0.42, metalness: 0.58}),
-      pantographArm: kit.material('#73977a', {roughness: 0.48, metalness: 0.3}),
-      pantographLink: kit.material('#7f9098', {roughness: 0.52, metalness: 0.32}),
-      pantographInsulator: kit.material('#72564c', {roughness: 0.64, metalness: 0.08}),
-      pantographCarbon: kit.material('#303438', {roughness: 0.78}),
+      pantographFrame: kit.material('#2f363a', {roughness: 0.58, metalness: 0.52}),
+      pantographSteel: kit.material('#4b5357', {roughness: 0.42, metalness: 0.68}),
+      pantographArm: kit.material('#566064', {roughness: 0.48, metalness: 0.60}),
+      pantographLink: kit.material('#3f474b', {roughness: 0.54, metalness: 0.54}),
+      pantographInsulator: kit.material('#4d5254', {roughness: 0.64, metalness: 0.08}),
+      pantographCarbon: kit.material('#171b1d', {roughness: 0.78}),
+      pantographRecess: kit.material('#202529', {roughness: 0.74, metalness: 0.22}),
     };
 
     app.train.cars.forEach((car) => {
@@ -534,7 +536,96 @@
     });
   }
 
+  let pantographGlbPromise;
+
+  async function loadPantographGlb() {
+    if (!pantographGlbPromise) {
+      pantographGlbPromise = (async () => {
+        const [{GLTFLoader}, {MeshoptDecoder}] = await Promise.all([
+          import('https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/loaders/GLTFLoader.js'),
+          import('https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/meshopt_decoder.module.js'),
+        ]);
+        const loader = new GLTFLoader();
+        loader.setMeshoptDecoder(MeshoptDecoder);
+        const binary = atob(PANTOGRAPH_GLB_BASE64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        const gltf = await new Promise((resolve, reject) =>
+          loader.parse(bytes.buffer, '', resolve, reject),
+        );
+        return gltf.scene;
+      })();
+    }
+    return pantographGlbPromise;
+  }
+
   function buildDetailedPantograph(car, kit, material) {
+    const pantograph = car.panto;
+    if (!pantograph?.group || car.roofG.userData.azumaDetailedPantograph) return;
+
+    const oldGroup = pantograph.group;
+    oldGroup.visible = false;
+    const group = new car.roofG.constructor();
+    group.name = 'Single-arm pantograph — realistic GLB';
+    group.position.copy(oldGroup.position);
+    group.rotation.copy(oldGroup.rotation);
+    group.scale.copy(oldGroup.scale);
+    group.userData.tags = ['pantograph'];
+    car.roofG.add(group);
+    car.roofG.userData.azumaDetailedPantograph = group;
+
+    let model;
+    const setHeight = () => {
+      if (!model) return;
+      const extension = Math.max(0, Math.min(1, app.view?.pantoUp ?? 1));
+      model.scale.y = 0.31 + 2.99 * extension;
+    };
+    const originalSetHeight = pantograph.setHeight;
+    pantograph.setHeight = (height) => {
+      originalSetHeight(height);
+      setHeight(height);
+    };
+    group.userData.setHeight = setHeight;
+
+    const recessOuter = kit.mesh(
+      kit.roundedBoxGeometry([2.55, 0.24, 1.55], 0.07),
+      material.pantographRecess,
+      'Pantograph roof recess',
+      [0, -0.12, 0],
+    );
+    recessOuter.userData.tags = ['pantograph'];
+    group.add(recessOuter);
+    const recessInner = kit.mesh(
+      kit.roundedBoxGeometry([2.22, 0.12, 1.22], 0.05),
+      material.pantographFrame,
+      'Pantograph roof recess inner',
+      [0, -0.20, 0],
+    );
+    recessInner.userData.tags = ['pantograph'];
+    group.add(recessInner);
+
+    loadPantographGlb().then((scene) => {
+      model = scene.clone(true);
+      model.name = 'Pantograph realistic GLB';
+      model.scale.set(2.3, 3.3, 2.75);
+      model.traverse((object) => {
+        if (!object.isMesh) return;
+        object.material = material.pantographSteel;
+        object.castShadow = true;
+        object.receiveShadow = true;
+      });
+      group.add(model);
+      setHeight(1.71);
+    }).catch((error) => {
+      console.error('The realistic pantograph GLB could not be loaded.', error);
+      car.roofG.remove(group);
+      car.roofG.userData.azumaDetailedPantograph = null;
+      pantograph.setHeight = originalSetHeight;
+      buildProceduralPantograph(car, kit, material);
+    });
+  }
+
+  function buildProceduralPantograph(car, kit, material) {
     const pantograph = car.panto;
     if (!pantograph?.group || car.roofG.userData.azumaDetailedPantograph) return;
 
