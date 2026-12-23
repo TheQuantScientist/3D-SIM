@@ -1,5 +1,6 @@
 (() => {
   const PANTOGRAPH_GLB_BASE64 = '__PANTOGRAPH_GLB_BASE64__';
+  const ENGINE_GLB_BASE64 = '__ENGINE_GLB_BASE64__';
   const CAB_EYE_X = 4.55;
   const CAB_LOOK_DOWN_RADIANS = Math.PI / 6;
   const WALK_EYE_HEIGHT = 2.8;
@@ -390,6 +391,119 @@
     group.userData.azumaMechanicalDetail = true;
   }
 
+  function buildDetailedEngine(car, kit, material, powerpackGroup) {
+    if (powerpackGroup.userData.azumaEngineGlb) return powerpackGroup.userData.azumaEngineGlb;
+
+    const proceduralNames = [
+      'V12 diesel engine crankcase',
+      'Diesel oil sump',
+      'Cylinder bank cover',
+      'Diesel cylinder heads',
+      'Diesel intake plenum',
+    ];
+    const proceduralEngine = powerpackGroup.children.filter((child) =>
+      proceduralNames.some((name) => child.name?.includes(name)),
+    );
+    const setProceduralVisible = (visible) => {
+      proceduralEngine.forEach((child) => {
+        child.visible = visible;
+      });
+    };
+
+    const glbGroup = new car.root.constructor();
+    glbGroup.name = 'MTU 12V1600 R-family engine — Tripo GLB';
+    glbGroup.position.set(-0.78, 0.38, 0);
+    glbGroup.userData.tags = ['gu', 'engine', 'mtu'];
+    powerpackGroup.add(glbGroup);
+    powerpackGroup.userData.azumaEngineGlb = glbGroup;
+
+    loadEngineGlb().then((scene) => {
+      const model = scene.clone(true);
+      model.name = 'MTU 12V1600 engine — Tripo realistic exterior';
+      const tintEngineMaterial = (sourceMaterial) => {
+        const tintedMaterial = sourceMaterial.clone();
+        const engineMetal = material.pantographArm;
+        if (tintedMaterial.color) tintedMaterial.color.copy(engineMetal.color);
+        tintedMaterial.roughness = engineMetal.roughness;
+        tintedMaterial.metalness = engineMetal.metalness;
+        return tintedMaterial;
+      };
+
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let minY = Infinity;
+      let maxY = -Infinity;
+      let minZ = Infinity;
+      let maxZ = -Infinity;
+      model.updateMatrixWorld(true);
+      model.traverse((object) => {
+        if (!object.isMesh) return;
+        object.castShadow = true;
+        object.receiveShadow = true;
+        object.userData.tags = [...(object.userData.tags || []), 'engine'];
+        object.material = Array.isArray(object.material)
+          ? object.material.map(tintEngineMaterial)
+          : tintEngineMaterial(object.material);
+        object.geometry.computeBoundingBox();
+        const bounds = object.geometry.boundingBox;
+        if (!bounds) return;
+        const points = [
+          [bounds.min.x, bounds.min.y, bounds.min.z],
+          [bounds.max.x, bounds.min.y, bounds.min.z],
+          [bounds.min.x, bounds.max.y, bounds.min.z],
+          [bounds.max.x, bounds.max.y, bounds.min.z],
+          [bounds.min.x, bounds.min.y, bounds.max.z],
+          [bounds.max.x, bounds.min.y, bounds.max.z],
+          [bounds.min.x, bounds.max.y, bounds.max.z],
+          [bounds.max.x, bounds.max.y, bounds.max.z],
+        ];
+        points.forEach(([x, y, z]) => {
+          const p = new kit.Vector3(x, y, z).applyMatrix4(object.matrixWorld);
+          minX = Math.min(minX, p.x);
+          maxX = Math.max(maxX, p.x);
+          minY = Math.min(minY, p.y);
+          maxY = Math.max(maxY, p.y);
+          minZ = Math.min(minZ, p.z);
+          maxZ = Math.max(maxZ, p.z);
+        });
+      });
+
+      const rawSize = {
+        x: maxX - minX,
+        y: maxY - minY,
+        z: maxZ - minZ,
+      };
+      const targetSize = {x: 1.871, y: 1.327, z: 1.228};
+      if (![rawSize.x, rawSize.y, rawSize.z].every((value) => Number.isFinite(value) && value > 0)) {
+        throw new Error('The engine GLB has no measurable mesh bounds.');
+      }
+
+      const scale = {
+        x: targetSize.x / rawSize.x,
+        y: targetSize.y / rawSize.y,
+        z: targetSize.z / rawSize.z,
+      };
+      model.scale.set(scale.x, scale.y, scale.z);
+      model.position.set(
+        -((minX + maxX) * 0.5) * scale.x,
+        -(minY * scale.y),
+        -((minZ + maxZ) * 0.5) * scale.z,
+      );
+      glbGroup.add(model);
+      setProceduralVisible(false);
+      glbGroup.userData.loadedSize = targetSize;
+      glbGroup.userData.sourceSize = rawSize;
+      console.info('Loaded the realistic 12V1600 engine GLB.', {rawSize, targetSize});
+    }).catch((error) => {
+      console.error('The realistic 12V1600 engine GLB could not be loaded.', error);
+      glbGroup.removeFromParent();
+      powerpackGroup.userData.azumaEngineGlb = null;
+      setProceduralVisible(true);
+    });
+
+    return glbGroup;
+  }
+
   function buildDieselPowerpack(car, kit, material) {
     if (car.under.userData.azumaDieselPowerpack) return;
     const envelope = car.under.children.find(
@@ -427,6 +541,7 @@
     }
     hardwareCylinderInstances(kit, group, 'Diesel cylinder heads', 0.09, 0.08, cylinderHeads, material.brightSteel, 12, 'gu');
     hardwareBox(kit, group, 'Diesel intake plenum', [2.12, 0.07, 0.24], [-0.78, 0.96, 0], material.steel, 'gu');
+    buildDetailedEngine(car, kit, material, group);
 
     hardwareBox(kit, group, 'Generator housing', [1.2, 0.62, 0.9], [1.7, 0.62, 0], material.casing, 'gu');
     hardwareCylinder(kit, group, 'Generator rotor casing', 0.29, 1.08, [1.7, 0.62, 0], material.brightSteel, [1, 0, 0], 'gu', 20);
@@ -537,6 +652,7 @@
   }
 
   let pantographGlbPromise;
+  let engineGlbPromise;
 
   async function loadPantographGlb() {
     if (!pantographGlbPromise) {
@@ -557,6 +673,27 @@
       })();
     }
     return pantographGlbPromise;
+  }
+
+  async function loadEngineGlb() {
+    if (!engineGlbPromise) {
+      engineGlbPromise = (async () => {
+        const [{GLTFLoader}, {MeshoptDecoder}] = await Promise.all([
+          import('https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/loaders/GLTFLoader.js'),
+          import('https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/meshopt_decoder.module.js'),
+        ]);
+        const loader = new GLTFLoader();
+        loader.setMeshoptDecoder(MeshoptDecoder);
+        const binary = atob(ENGINE_GLB_BASE64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        const gltf = await new Promise((resolve, reject) =>
+          loader.parse(bytes.buffer, '', resolve, reject),
+        );
+        return gltf.scene;
+      })();
+    }
+    return engineGlbPromise;
   }
 
   function buildDetailedPantograph(car, kit, material) {
