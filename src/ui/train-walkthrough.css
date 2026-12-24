@@ -2,6 +2,10 @@
   color: #4b3157 !important;
 }
 
+.coupler-launch {
+  color: #414c54 !important;
+}
+
 .ui [data-act="tour"] {
   display: none !important;
 }

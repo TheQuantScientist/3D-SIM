@@ -1,5 +1,7 @@
 (() => {
   const PANTOGRAPH_GLB_BASE64 = '__PANTOGRAPH_GLB_BASE64__';
+  const BOGIE_GLB_BASE64 = '__BOGIE_GLB_BASE64__';
+  const DELLNER_COUPLER_GLB_BASE64 = '__DELLNER_COUPLER_GLB_BASE64__';
   const CAB_EYE_X = 4.55;
   const CAB_LOOK_DOWN_RADIANS = Math.PI / 6;
   const WALK_EYE_HEIGHT = 2.8;
@@ -11,6 +13,8 @@
   let active = false;
   let activeCoach = null;
   let activeCab = false;
+  let couplerViewWasPaused = null;
+  let hiddenCouplerObstructions = [];
   let previousMode = 'overview';
   let previousXray = 0;
   let previousInsets = null;
@@ -390,6 +394,116 @@
     group.userData.azumaMechanicalDetail = true;
   }
 
+  function buildRealisticBogie(bogie, kit, material) {
+    const group = bogie.group;
+
+    if (group.userData.azumaRealisticBogie) return;
+
+    group.userData.azumaRealisticBogie = true;
+
+    const originalChildren = [...group.children];
+
+    loadBogieGlb()
+      .then((scene) => {
+        const model = scene.clone(true);
+        model.traverse((object) => {
+          if (!object.isMesh) return;
+
+          console.log('Bogie mesh:', object.name);
+        });
+        model.name = 'Realistic Bogie GLB';
+
+        // Cần hiệu chỉnh theo kích thước thực tế của file GLB.
+        model.scale.set(4, 4, 4);
+        model.rotation.set(0, 0, 0);
+        const wheelsetPivots = ['pivot_wheelset_01', 'pivot_wheelset_02'].map((name) =>
+          model.getObjectByName(name),
+        );
+        if (wheelsetPivots.some((pivot) => !pivot)) {
+          console.error(`Bogie GLB for coach ${bogie.car?.v?.coach ?? 'unknown'} is missing wheelset pivots.`);
+          group.userData.azumaRealisticBogie = false;
+          return;
+        }
+        model.traverse((object) => {
+          if (!object.isMesh) return;
+
+          const name = object.name.toLowerCase();
+
+          let color = '#282a2b';
+
+          if (/wheel|axle|bearing|tripo_part_(2|3|12|20)/i.test(name)) {
+            color = '#343a40';
+          } else if (/spring|suspension|damper/i.test(name)) {
+            color = '#62696d';
+          } else if (/brake|disc/i.test(name)) {
+            color = '#3a3d3f';
+          } else if (/frame|chassis|bogie/i.test(name)) {
+            color = '#16181a';
+          }
+
+          object.material = kit.material(color, {
+            metalness: 0.12,
+            roughness: 0.82,
+            side: 2
+          });
+
+          object.castShadow = true;
+          object.receiveShadow = true;
+        });
+
+        group.add(model);
+        group.userData.azumaWheelsetPivots = wheelsetPivots;
+        const axleRotation = bogie.axles?.[0]?.rotation?.z;
+        if (Number.isFinite(axleRotation)) {
+          wheelsetPivots.forEach((pivot) => {
+            pivot.rotation.z = axleRotation;
+          });
+        }
+
+        // Chỉ ẩn Bogie cũ sau khi model mới load thành công.
+        originalChildren.forEach((child) => {
+          child.visible = false;
+        });
+      })
+      .catch((error) => {
+        console.error('Bogie GLB loading failed:', error);
+        group.userData.azumaRealisticBogie = false;
+      });
+  }
+
+  function bindRealisticBogieWheelAnimation() {
+    const train = app.train;
+    if (train.update.azumaRealisticWheelSync) return;
+
+    const update = train.update;
+    const updateWithWheelSync = function (...args) {
+      const result = update.apply(this, args);
+      train.cars.forEach((car) => {
+        car.bogies.forEach((bogie) => {
+          const pivots = bogie.group.userData.azumaWheelsetPivots;
+          if (!pivots) return;
+
+          const axleRotation = bogie.axles?.[0]?.rotation?.z;
+          if (!Number.isFinite(axleRotation)) {
+            if (!bogie.group.userData.azumaWheelAxisErrorReported) {
+              console.error(`Bogie wheel rotation is unavailable for coach ${car.v.coach}.`);
+              bogie.group.userData.azumaWheelAxisErrorReported = true;
+            }
+            return;
+          }
+
+          pivots.forEach((pivot) => {
+            pivot.rotation.z = axleRotation;
+          });
+        });
+      });
+      return result;
+    };
+
+    updateWithWheelSync.azumaRealisticWheelSync = true;
+    train.update = updateWithWheelSync;
+  }
+
   function buildDieselPowerpack(car, kit, material) {
     if (car.under.userData.azumaDieselPowerpack) return;
     const envelope = car.under.children.find(
@@ -473,13 +587,281 @@
     car.under.userData.azumaDieselPowerpack = group;
   }
 
-  function buildDellnerCoupler(car, kit, material, x, direction, location) {
+  function getWorldBounds(root, kit) {
+    root.updateWorldMatrix(true, true);
+    const bounds = {
+      min: [Infinity, Infinity, Infinity],
+      max: [-Infinity, -Infinity, -Infinity],
+    };
+    const point = new kit.Vector3();
+    root.traverse((object) => {
+      if (!object.isMesh || !object.geometry) return;
+      object.geometry.computeBoundingBox();
+      const box = object.geometry.boundingBox;
+      if (!box) return;
+      for (const x of [box.min.x, box.max.x]) {
+        for (const y of [box.min.y, box.max.y]) {
+          for (const z of [box.min.z, box.max.z]) {
+            point.set(x, y, z).applyMatrix4(object.matrixWorld);
+            const values = [point.x, point.y, point.z];
+            for (let axis = 0; axis < 3; axis++) {
+              bounds.min[axis] = Math.min(bounds.min[axis], values[axis]);
+              bounds.max[axis] = Math.max(bounds.max[axis], values[axis]);
+            }
+          }
+        }
+      }
+    });
+    if (bounds.min.some((value) => !Number.isFinite(value))) {
+      throw new Error(`Object ${root.name || '(unnamed)'} has no measurable mesh geometry.`);
+    }
+    return bounds;
+  }
+
+  function getShellEndProfile(shell, endX, kit) {
+    shell.updateWorldMatrix(true, true);
+    let nearestDistance = Infinity;
+    let bottomY = Infinity;
+    let topY = -Infinity;
+    let minZ = Infinity;
+    let maxZ = -Infinity;
+    const point = new kit.Vector3();
+
+    shell.traverse((object) => {
+      if (!object.isMesh || !object.geometry?.attributes?.position) return;
+      const positions = object.geometry.attributes.position;
+      for (let index = 0; index < positions.count; index++) {
+        point.fromBufferAttribute(positions, index).applyMatrix4(object.matrixWorld);
+        const distance = Math.abs(point.x - endX);
+        if (distance < nearestDistance - 1e-7) {
+          nearestDistance = distance;
+          bottomY = point.y;
+          topY = point.y;
+          minZ = point.z;
+          maxZ = point.z;
+        } else if (Math.abs(distance - nearestDistance) <= 1e-7) {
+          bottomY = Math.min(bottomY, point.y);
+          topY = Math.max(topY, point.y);
+          minZ = Math.min(minZ, point.z);
+          maxZ = Math.max(maxZ, point.z);
+        }
+      }
+    });
+
+    if (![nearestDistance, bottomY, topY, minZ, maxZ].every(Number.isFinite)) {
+      throw new Error(`Could not measure the coach shell connection end at x=${endX}.`);
+    }
+    return {bottomY, topY, centerZ: (minZ + maxZ) / 2, width: maxZ - minZ};
+  }
+
+  function setGroupWorldPose(parent, group, position, yaw, kit) {
+    parent.updateWorldMatrix(true, false);
+    group.position.copy(position);
+    parent.worldToLocal(group.position);
+
+    const parentRotation = new group.quaternion.constructor();
+    parent.getWorldQuaternion(parentRotation);
+    const worldRotation = new group.quaternion.constructor()
+      .setFromAxisAngle(new kit.Vector3(0, 1, 0), yaw);
+    group.quaternion.copy(parentRotation.invert().multiply(worldRotation));
+  }
+
+  function getIntercarCouplerPlacements(cars, kit) {
+    const coaches = cars.map((car) => {
+      if (!car.shell?.isObject3D) {
+        throw new Error(`Coach ${car.v.coach} has no measurable outer shell for coupler placement.`);
+      }
+      const bounds = getWorldBounds(car.shell, kit);
+      return {
+        car,
+        bounds,
+        centerX: (bounds.min[0] + bounds.max[0]) / 2,
+      };
+    }).sort((a, b) => a.centerX - b.centerX);
+
+    const placements = [];
+    for (let index = 0; index < coaches.length - 1; index++) {
+      const left = coaches[index];
+      const right = coaches[index + 1];
+      const leftEndX = left.bounds.max[0];
+      const rightEndX = right.bounds.min[0];
+      const gapLength = rightEndX - leftEndX;
+      if (!Number.isFinite(gapLength) || gapLength <= 0) {
+        console.error(`Coach shells ${left.car.v.coach} and ${right.car.v.coach} overlap; skipping their Dellner coupler.`);
+        continue;
+      }
+
+      const leftProfile = getShellEndProfile(left.car.shell, leftEndX, kit);
+      const rightProfile = getShellEndProfile(right.car.shell, rightEndX, kit);
+      const centerX = (leftEndX + rightEndX) / 2;
+      const centerZ = (leftProfile.centerZ + rightProfile.centerZ) / 2;
+      const bottomY = Math.max(leftProfile.bottomY, rightProfile.bottomY);
+      const topY = Math.min(leftProfile.topY, rightProfile.topY);
+      if (topY <= bottomY) {
+        console.error(`Coach shells ${left.car.v.coach} and ${right.car.v.coach} have no shared vertical coupler area.`);
+        continue;
+      }
+      const yaw = left.centerX < right.centerX ? Math.PI : 0;
+      const couplerHeight = bottomY + (topY - bottomY) * 0.2;
+
+      placements.push({
+        carrier: right.car,
+        leftCarrier: left.car,
+        leftEndX,
+        rightEndX,
+        centerX,
+        centerY: couplerHeight,
+        centerZ,
+        bottomY,
+        topY,
+        connectionWidth: Math.min(leftProfile.width, rightProfile.width),
+        gapLength,
+        yaw,
+      });
+    }
+    return placements;
+  }
+
+  function buildCouplerEndShield(car, placement, worldX, side, kit, material) {
+    const shield = new car.root.constructor();
+    shield.name = `Dellner coach-end shield — ${side}`;
+    shield.visible = false;
+    const plateWidth = placement.connectionWidth - 0.12;
+    const frameBottom = placement.bottomY + 0.04;
+    const frameTop = placement.topY - 0.04;
+    const plateCenterY = (frameBottom + frameTop) / 2;
+    const plateHeight = frameTop - frameBottom;
+    const openingHeight = Math.min(
+      0.72,
+      plateHeight * 0.45,
+      2 * (placement.centerY - frameBottom - 0.05),
+    );
+    const openingWidth = Math.min(0.5, plateWidth * 0.45);
+    if (plateWidth <= 0.05 || plateHeight <= 0.05 || openingHeight <= 0.05 || openingWidth <= 0.05) {
+      console.error(`Invalid Dellner shield dimensions for coach ${car.v.coach}.`);
+      return null;
+    }
+
+    const openingBottom = placement.centerY - openingHeight / 2;
+    const openingTop = placement.centerY + openingHeight / 2;
+    const bottomHeight = openingBottom - frameBottom;
+    const topHeight = frameTop - openingTop;
+    const sideWidth = (plateWidth - openingWidth) / 2;
+    const addPanel = (name, height, width, y, z) => {
+      if (height <= 0.02 || width <= 0.02) return;
+      hardwareBox(
+        kit,
+        shield,
+        name,
+        [0.06, height, width],
+        [0, y - plateCenterY, z],
+        material.couplerShield,
+        'coupler',
+      );
+    };
+
+    addPanel('Lower Dellner shield panel', bottomHeight, plateWidth, (frameBottom + openingBottom) / 2, 0);
+    addPanel('Upper Dellner shield panel', topHeight, plateWidth, (openingTop + frameTop) / 2, 0);
+    addPanel('Left Dellner shield panel', openingHeight, sideWidth, placement.centerY, -(openingWidth + sideWidth) / 2);
+    addPanel('Right Dellner shield panel', openingHeight, sideWidth, placement.centerY, (openingWidth + sideWidth) / 2);
+    hardwareBox(
+      kit,
+      shield,
+      'Dellner shield sealed center panel',
+      [0.06, openingHeight, openingWidth],
+      [0, placement.centerY - plateCenterY, -0.42],
+      material.couplerShield,
+      'coupler',
+    );
+
+    const seal = 0.055;
+    hardwareBox(
+      kit,
+      shield,
+      'Dellner rubber pass-through seal',
+      [0.08, openingHeight, seal],
+      [0, placement.centerY - plateCenterY, -(openingWidth / 2 - seal / 2)],
+      material.rubber,
+      'coupler',
+    );
+    hardwareBox(
+      kit,
+      shield,
+      'Dellner rubber pass-through seal',
+      [0.08, openingHeight, seal],
+      [0, placement.centerY - plateCenterY, openingWidth / 2 - seal / 2],
+      material.rubber,
+      'coupler',
+    );
+    hardwareBox(
+      kit,
+      shield,
+      'Dellner rubber pass-through seal',
+      [0.08, seal, openingWidth],
+      [0, placement.centerY - plateCenterY - (openingHeight / 2 - seal / 2), 0],
+      material.rubber,
+      'coupler',
+    );
+    hardwareBox(
+      kit,
+      shield,
+      'Dellner rubber pass-through seal',
+      [0.08, seal, openingWidth],
+      [0, placement.centerY - plateCenterY + (openingHeight / 2 - seal / 2), 0],
+      material.rubber,
+      'coupler',
+    );
+    for (const xDirection of [-1, 1]) {
+      for (const yDirection of [-1, 1]) {
+        hardwareCylinder(
+          kit,
+          shield,
+          'Coach-end cover fastener',
+          0.022,
+          0.018,
+          [
+            0.042,
+            yDirection * (plateHeight / 2 - 0.07),
+            xDirection * (plateWidth / 2 - 0.07),
+          ],
+          material.brightSteel,
+          [1, 0, 0],
+          'coupler',
+          12,
+        );
+      }
+    }
+
+    setGroupWorldPose(
+      car.under,
+      shield,
+      new kit.Vector3(worldX, plateCenterY, placement.centerZ),
+      0,
+      kit,
+    );
+    car.under.add(shield);
+    return shield;
+  }
+
+  function buildDellnerCoupler(car, kit, material, x, direction, location, placement = null) {
     const couplers = car.under.userData.azumaDellnerCouplers || (car.under.userData.azumaDellnerCouplers = {});
     if (couplers[location]) return couplers[location];
     const group = new car.root.constructor();
-    group.name = `Dellner 10 automatic coupler — ${location}; detail schematic`;
-    group.position.set(x, 0.76, 0);
-    if (direction < 0) group.rotation.y = Math.PI;
+    const isIntercarCoupler = location === 'inter-car connection';
+    group.name = `Dellner 10 automatic coupler — ${location}${isIntercarCoupler ? '' : '; detail schematic'}`;
+    if (placement) {
+      group.userData.dellnerPlacement = placement;
+      setGroupWorldPose(
+        car.under,
+        group,
+        new kit.Vector3(placement.centerX, placement.centerY, placement.centerZ),
+        placement.yaw,
+        kit,
+      );
+    } else {
+      group.position.set(x, 0.76, 0);
+      if (direction < 0) group.rotation.y = Math.PI;
+    }
     group.userData.tags = ['coupler'];
     car.under.add(group);
 
@@ -498,6 +880,80 @@
       hardwareRod(kit, group, 'Coupler connection hose', [-0.08, -0.28, side * 0.3], [0.2, -0.28, side * 0.3], 0.025, material.rubber, 'coupler');
       hardwareRod(kit, group, 'Coupler connection hose', [0.2, -0.28, side * 0.3], [0.34, -0.14, side * 0.3], 0.025, material.rubber, 'coupler');
     }
+    if (isIntercarCoupler) {
+      if (!placement) {
+        console.error('Inter-car Dellner coupler is missing geometry-derived coach connection points.');
+        return null;
+      }
+      const fallbackBounds = getWorldBounds(group, kit);
+      const fallbackPosition = group.getWorldPosition(new kit.Vector3());
+      fallbackPosition.y += placement.centerY - (fallbackBounds.min[1] + fallbackBounds.max[1]) / 2;
+      setGroupWorldPose(car.under, group, fallbackPosition, placement.yaw, kit);
+      group.userData.azumaCoachEndShields = [
+        buildCouplerEndShield(
+          placement.leftCarrier,
+          placement,
+          placement.leftEndX + 0.04,
+          'left',
+          kit,
+          material,
+        ),
+        buildCouplerEndShield(
+          placement.carrier,
+          placement,
+          placement.rightEndX - 0.04,
+          'right',
+          kit,
+          material,
+        ),
+      ].filter(Boolean);
+      loadDellnerCouplerGlb()
+        .then((scene) => {
+          const model = new group.constructor();
+          model.name = 'Dellner Coupler GLB';
+          model.add(scene.clone(true));
+          const sourceBounds = getWorldBounds(model, kit);
+          const sourceSize = sourceBounds.max.map((value, axis) => value - sourceBounds.min[axis]);
+          if (sourceSize[1] >= Math.max(sourceSize[0], sourceSize[2])) {
+            throw new Error('Dellner GLB has no distinct horizontal longitudinal axis.');
+          }
+          model.rotation.y = sourceSize[2] > sourceSize[0] ? Math.PI / 2 : 0;
+          const bounds = getWorldBounds(model, kit);
+          const size = bounds.max.map((value, axis) => value - bounds.min[axis]);
+          const center = bounds.min.map((value, axis) => (value + bounds.max[axis]) / 2);
+          const scale = placement.gapLength / size[0];
+          if (!Number.isFinite(scale) || scale <= 0) {
+            throw new Error(`Invalid Dellner fit scale for the ${placement.gapLength} m coach gap.`);
+          }
+          model.scale.setScalar(scale);
+          model.position.set(-center[0] * scale, -center[1] * scale, -center[2] * scale);
+          model.traverse((object) => {
+            if (!object.isMesh) return;
+            object.material = kit.material('#343a40', {
+              metalness: 0.22,
+              roughness: 0.78,
+              side: 2,
+            });
+            object.castShadow = true;
+            object.receiveShadow = true;
+          });
+
+          const modelCenter = new kit.Vector3(
+            placement.centerX,
+            placement.centerY,
+            placement.centerZ,
+          );
+          setGroupWorldPose(car.under, group, modelCenter, placement.yaw, kit);
+          group.add(model);
+          group.userData.azumaRealisticCoupler = model;
+          group.children.forEach((child) => {
+            if (child !== model) child.visible = false;
+          });
+        })
+        .catch((error) => {
+          console.error(`Dellner coupler GLB loading failed for ${location}.`, error);
+        });
+    }
     couplers[location] = group;
     return group;
   }
@@ -512,6 +968,7 @@
       steel: kit.material('#8c979d', {roughness: 0.48, metalness: 0.34}),
       brightSteel: kit.material('#a5afb4', {roughness: 0.4, metalness: 0.34}),
       casing: kit.material('#77838a', {roughness: 0.58, metalness: 0.25}),
+      couplerShield: kit.material('#737d82', {roughness: 0.66, metalness: 0.42}),
       sensor: kit.material('#3e484e', {roughness: 0.76}),
       fuel: kit.material('#b77b48', {roughness: 0.6, metalness: 0.12}),
       pantographFrame: kit.material('#2f363a', {roughness: 0.58, metalness: 0.52}),
@@ -524,16 +981,210 @@
     };
 
     app.train.cars.forEach((car) => {
-      car.bogies.forEach((bogie) => buildDetailedBogie(bogie, kit, material));
+      car.bogies.forEach((bogie) => buildRealisticBogie(bogie, kit, material));
       if (car.v.gu) buildDieselPowerpack(car, kit, material);
       if (car.driving) buildDellnerCoupler(car, kit, material, -0.58, -1, 'cab nose');
       buildDetailedPantograph(car, kit, material);
     });
-    app.train.cars.slice(0, -1).forEach((car) => {
-      const direction = car.flip ? 1 : -1;
-      const x = car.flip ? car.len + 0.5 : -0.5;
-      buildDellnerCoupler(car, kit, material, x, direction, 'inter-car connection');
+    getIntercarCouplerPlacements(app.train.cars, kit).forEach((placement) => {
+      buildDellnerCoupler(
+        placement.carrier,
+        kit,
+        material,
+        0,
+        1,
+        'inter-car connection',
+        placement,
+      );
     });
+  }
+
+  function focusDellnerCoupler() {
+    const position = new app.train.cars[0].under.position.constructor();
+    const couplers = app.train.cars.flatMap((car) => {
+      const group = car.under.userData.azumaDellnerCouplers?.['inter-car connection'];
+      if (!group) return [];
+      group.getWorldPosition(position);
+      return [{group, x: position.x, y: position.y, z: position.z}];
+    });
+    if (!couplers.length) {
+      console.error('No inter-car Dellner couplers are available to focus.');
+      return;
+    }
+
+    if (couplerViewWasPaused === null) couplerViewWasPaused = app.S.paused;
+    if (!app.S.paused) app.S.cmd.pause();
+
+    const targetX = app.rig.cur.tx;
+    const coupler = couplers.reduce((nearest, candidate) =>
+      Math.abs(candidate.x - targetX) < Math.abs(nearest.x - targetX) ? candidate : nearest,
+    );
+    hideCouplerScreens(coupler.x);
+    const shields = coupler.group.userData.azumaCoachEndShields || [];
+    if (shields.length === 2) {
+      shields.forEach((shield) => {
+        hiddenCouplerObstructions.push({object: shield, visible: shield.visible, focusVisible: true});
+        shield.visible = true;
+      });
+    } else {
+      console.error('Both Dellner coach-end shields are required for the close-up view.');
+    }
+    app.view.xrayTarget = 0;
+    app.rig.focus({
+      tx: coupler.x,
+      ty: coupler.y,
+      tz: coupler.z,
+      az: 0,
+      el: 0,
+      d: 2.0,
+      fov: 32,
+    });
+  }
+
+  function hideCouplerScreens(couplerX) {
+    bindCouplerScreenVisibility();
+    restoreCouplerScreens();
+    const gangway = app.train.gangways?.reduce((nearest, candidate) => {
+      const position = candidate.getWorldPosition(new candidate.position.constructor());
+      const nearestPosition = nearest?.getWorldPosition(new nearest.position.constructor());
+      return !nearest || Math.abs(position.x - couplerX) < Math.abs(nearestPosition.x - couplerX)
+        ? candidate
+        : nearest;
+    }, null);
+    if (gangway) {
+      hiddenCouplerObstructions.push({object: gangway, visible: gangway.visible});
+      gangway.visible = false;
+    } else {
+      console.error('The inter-coach gangway screen for the selected Dellner coupling is unavailable.');
+    }
+
+    const ordered = app.train.cars
+      .map((car) => ({car, x: app.train.carCentre(car.v.id).x}))
+      .sort((a, b) => a.x - b.x);
+    let nearestPair = null;
+    let nearestDistance = Infinity;
+    for (let index = 0; index < ordered.length - 1; index++) {
+      const midpoint = (ordered[index].x + ordered[index + 1].x) / 2;
+      const distance = Math.abs(midpoint - couplerX);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestPair = [ordered[index], ordered[index + 1]];
+      }
+    }
+    if (!nearestPair) {
+      console.error('Could not find the coach pair for the selected Dellner coupling.');
+      return;
+    }
+
+    const [left, right] = nearestPair;
+    for (const [entry, direction] of [[left, 1], [right, -1]]) {
+      const door = doorAtWorldEnd(entry.car, direction);
+      if (!door) {
+        console.error(`The inter-car screen for coach ${entry.car.v.coach} is unavailable.`);
+        continue;
+      }
+      const name = `Automatic inter-car sliding doors ${door.localEnd}`;
+      let screen = null;
+      entry.car.interior.traverse((object) => {
+        if (object.name === name) screen = object;
+      });
+      if (!screen) {
+        console.error(`Could not find ${name} on coach ${entry.car.v.coach}.`);
+        continue;
+      }
+      hiddenCouplerObstructions.push({object: screen, visible: screen.visible});
+      screen.visible = false;
+    }
+  }
+
+  function bindCouplerScreenVisibility() {
+    const train = app.train;
+    if (train.update.azumaCouplerScreenSync) return;
+
+    const update = train.update;
+    const updateWithCouplerScreenSync = function (...args) {
+      const result = update.apply(this, args);
+      hiddenCouplerObstructions.forEach(({object, focusVisible = false}) => {
+        object.visible = focusVisible;
+      });
+      return result;
+    };
+
+    updateWithCouplerScreenSync.azumaCouplerScreenSync = true;
+    train.update = updateWithCouplerScreenSync;
+  }
+
+  function restoreCouplerScreens() {
+    for (const {object, visible} of hiddenCouplerObstructions) {
+      object.visible = visible;
+    }
+    hiddenCouplerObstructions = [];
+  }
+
+  function restoreSimulationAfterCouplerView() {
+    restoreCouplerScreens();
+    if (couplerViewWasPaused === null) return;
+    const wasPaused = couplerViewWasPaused;
+    couplerViewWasPaused = null;
+    if (!wasPaused && app.S.paused) app.S.cmd.pause();
+  }
+
+  let bogieGlbPromise;
+
+  async function loadBogieGlb() {
+    if (!bogieGlbPromise) {
+      bogieGlbPromise = (async () => {
+        const [{GLTFLoader}, {MeshoptDecoder}] = await Promise.all([
+          import('https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/loaders/GLTFLoader.js'),
+          import('https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/meshopt_decoder.module.js'),
+        ]);
+
+        const loader = new GLTFLoader();
+        loader.setMeshoptDecoder(MeshoptDecoder);
+
+        const binary = atob(BOGIE_GLB_BASE64);
+        const bytes = new Uint8Array(binary.length);
+
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+
+        return new Promise((resolve, reject) => {
+          loader.parse(bytes.buffer, '', (gltf) => resolve(gltf.scene), reject);
+        });
+      })();
+    }
+
+    return bogieGlbPromise;
+  }
+
+  let dellnerCouplerGlbPromise;
+
+  async function loadDellnerCouplerGlb() {
+    if (!dellnerCouplerGlbPromise) {
+      dellnerCouplerGlbPromise = (async () => {
+        const [{GLTFLoader}, {MeshoptDecoder}] = await Promise.all([
+          import('https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/loaders/GLTFLoader.js'),
+          import('https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/libs/meshopt_decoder.module.js'),
+        ]);
+
+        const loader = new GLTFLoader();
+        loader.setMeshoptDecoder(MeshoptDecoder);
+
+        const binary = atob(DELLNER_COUPLER_GLB_BASE64);
+        const bytes = new Uint8Array(binary.length);
+
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+
+        return new Promise((resolve, reject) => {
+          loader.parse(bytes.buffer, '', (gltf) => resolve(gltf.scene), reject);
+        });
+      })();
+    }
+
+    return dellnerCouplerGlbPromise;
   }
 
   let pantographGlbPromise;
@@ -1435,10 +2086,12 @@
   function mount() {
     root = document.querySelector('.ui');
     const rail = root?.querySelector('.rail');
-    if (!root || !rail || !app?.train?.carCentre || !app?.rig?.enterInterior) {
+    const views = root?.querySelector('.views');
+    if (!root || !rail || !views || !app?.train?.carCentre || !app?.rig?.enterInterior) {
       console.error('The Azuma walkthrough could not attach to the existing train scene.');
       return;
     }
+    bindRealisticBogieWheelAnimation();
     app.train.cars.forEach(applyAzumaLivery);
     const passengerSeatKit = getCabKit(app.train.cars[0]);
     if (passengerSeatKit) {
@@ -1478,6 +2131,13 @@
     walkButton.title = 'Enter the selected coach and walk around';
     walkButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17l2-7 3-2 3 2 2 7M9 10l-2-2 2-3 3-1 3 2M12 8v4"></path><circle cx="12" cy="3" r="1"></circle></svg><span>Walk</span>';
     rail.prepend(walkButton);
+    const couplerButton = document.createElement('button');
+    couplerButton.className = 'coupler-launch';
+    couplerButton.type = 'button';
+    couplerButton.title = 'Focus on the Dellner coupling between coaches';
+    couplerButton.setAttribute('aria-label', 'View the Dellner coupling between coaches');
+    couplerButton.textContent = 'Dellner';
+    views.appendChild(couplerButton);
 
     nav = document.createElement('nav');
     nav.className = 'walk-nav';
@@ -1539,6 +2199,14 @@
       const element = target.closest('button, [data-act="car"], .hot.car');
       if (!element) return;
 
+      if (couplerViewWasPaused !== null && !element.matches('.coupler-launch')) {
+        if (element.matches('[data-act="pause"], [data-act="hold"], [data-act="estop"]')) {
+          couplerViewWasPaused = null;
+        } else {
+          restoreSimulationAfterCouplerView();
+        }
+      }
+
       if (element.matches('[data-walk-exit]')) {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -1564,6 +2232,12 @@
         openCoach(selected.v.coach);
         return;
       }
+      if (element.matches('.coupler-launch')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        focusDellnerCoupler();
+        return;
+      }
       if (element.closest('[data-mode="devices"], [data-act="tour"]')) {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -1581,6 +2255,9 @@
     }, true);
 
     document.addEventListener('keydown', (event) => {
+      if (couplerViewWasPaused !== null && /^[0-9]$/.test(event.key)) {
+        restoreSimulationAfterCouplerView();
+      }
       if (!active || event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === 'Escape') {
         event.preventDefault();

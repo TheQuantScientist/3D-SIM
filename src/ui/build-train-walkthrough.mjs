@@ -59,11 +59,31 @@ else if (html.includes(SURVEY_START) || html.includes(SURVEY_END)) {
 
 const glbPath = path.join(ROOT, 'tripo_projects', 'pantograph', 'export', 'pantograph_realistic.glb');
 const glbBase64 = fs.readFileSync(glbPath).toString('base64');
+
+const bogieGlbPath = path.join(ROOT, 'tripo_projects', 'bogie', 'export', 'bogie_wheel_rigged.glb');
+const bogieGlbBase64 = fs.readFileSync(bogieGlbPath).toString('base64');
+
+const dellnerCouplerGlbPath = path.join(ROOT, 'tripo_projects', 'dellner_coupler', 'export', 'dellner_coupler_part.glb');
+const dellnerCouplerGlbBase64 = fs.readFileSync(dellnerCouplerGlbPath).toString('base64');
+
 let script = fs.readFileSync(SCRIPT_FILE, 'utf8');
 if (!script.includes('__PANTOGRAPH_GLB_BASE64__')) {
   throw new Error('Cannot find the pantograph GLB placeholder in train-walkthrough.js.');
 }
 script = script.replace('__PANTOGRAPH_GLB_BASE64__', glbBase64);
+
+if (!script.includes('__BOGIE_GLB_BASE64__')) {
+  throw new Error('Cannot find the Bogie GLB placeholder.');
+}
+
+script = script.replace('__BOGIE_GLB_BASE64__', bogieGlbBase64);
+
+if (!script.includes('__DELLNER_COUPLER_GLB_BASE64__')) {
+  throw new Error('Cannot find the Dellner coupler GLB placeholder in train-walkthrough.js.');
+}
+
+script = script.replace('__DELLNER_COUPLER_GLB_BASE64__', dellnerCouplerGlbBase64);
+
 const block = `${START}\n<style>\n${fs.readFileSync(STYLE_FILE, 'utf8')}\n</style>\n<script>\n${script}\n</script>\n${END}`;
 const walkthroughRegion = regionFor(START, END);
 if (walkthroughRegion.test(html)) html = html.replace(walkthroughRegion, block);
