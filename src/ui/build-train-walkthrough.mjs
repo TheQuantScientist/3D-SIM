@@ -84,6 +84,12 @@ if (!script.includes('__DELLNER_COUPLER_GLB_BASE64__')) {
 
 script = script.replace('__DELLNER_COUPLER_GLB_BASE64__', dellnerCouplerGlbBase64);
 
+const engineGlbPath = path.join(ROOT, 'tripo_projects', 'engine', 'export', '12v1600engine_refined.glb');
+const engineGlbBase64 = fs.readFileSync(engineGlbPath).toString('base64');
+if (!script.includes('__ENGINE_GLB_BASE64__')) {
+  throw new Error('Cannot find the engine GLB placeholder in train-walkthrough.js.');
+}
+script = script.replace('__ENGINE_GLB_BASE64__', engineGlbBase64);
 const block = `${START}\n<style>\n${fs.readFileSync(STYLE_FILE, 'utf8')}\n</style>\n<script>\n${script}\n</script>\n${END}`;
 const walkthroughRegion = regionFor(START, END);
 if (walkthroughRegion.test(html)) html = html.replace(walkthroughRegion, block);

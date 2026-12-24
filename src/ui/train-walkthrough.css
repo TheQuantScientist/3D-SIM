@@ -6,6 +6,10 @@
   color: #414c54 !important;
 }
 
+.diesel-launch {
+  color: #76521f !important;
+}
+
 .ui [data-act="tour"] {
   display: none !important;
 }
